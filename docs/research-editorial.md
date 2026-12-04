@@ -21,3 +21,15 @@ published_at y registrar revisión. Revisar todas las páginas del archivo combi
 El logo PNG de 1732×475 se incrusta sin redimensionar el archivo: ancho160pt,
 alto160×475/1732pt y objectFit contain. Evitar cajas que deformen su proporción.
 No subir research ni notas privadas a GitHub; estos campos se guardan en Supabase.
+
+Las figuras del anexo se guardan en la colección privada `charts` de la edición y
+se vinculan mediante `strategyNote.chartIds`. Web y PDF usan la misma partición:
+no duplicarlas en la galería del daily ni en su salida de figuras sin sección.
+`section` indica el título exacto dentro de la nota; una figura sin coincidencia
+se conserva al final del anexo. La nota debe corresponder a la misma rueda.
+
+Una sensibilidad propia requiere precios de igual cierre, moneda y liquidación,
+base nominal y precio sucio confirmados, flujos contrastados y reconciliación de
+rendimiento. Separar retorno a horizonte de repricing instantáneo. Explicar ejes,
+100 pb, cobros, reinversión y supuesto de pagos completos; no presentar la grilla
+como pronóstico ni ocultar el riesgo de incumplimiento.

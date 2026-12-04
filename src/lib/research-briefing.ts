@@ -1,6 +1,6 @@
 export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
-export type StrategyNote = { title: string; market_date: string; date: string; cutoff: string; status: "working"; intro: string; sections: { title: string; text: string }[] };
+export type StrategyNote = { title: string; market_date: string; date: string; cutoff: string; status: "working"; intro: string; sections: { title: string; text: string }[]; chartIds?: string[] };
 export type Briefing = { version: 1; cutoff?: string; intro: string; metrics: { label: string; value: string; context: string }[]; yesterday: BriefCard[]; today: BriefCard[]; strategyNote?: StrategyNote; macroSeries?: string[] };
 export type MacroSeries = { id: string; name: string; unit: string; provider: string; sourceUrl: string; retrievedAt: string; note: string; derived: boolean; retained: boolean; points: { date: string; value: number }[] };
 export type MacroContext = { generatedAt: string; source: string; failures: string[]; series: MacroSeries[] };
@@ -39,7 +39,14 @@ export function getStrategyNote(edition: ResearchEdition): StrategyNote | null {
       !Number.isFinite(Date.parse(note.cutoff)) || !Array.isArray(note.sections) ||
       !note.sections.length || note.sections.length > 6 ||
       !note.sections.every(s => s && typeof s.title === "string" && s.title.trim() && s.title.length <= 120 && typeof s.text === "string" && s.text.trim() && s.text.length <= 3500)) return null;
+  if (note.chartIds !== undefined && (!Array.isArray(note.chartIds) || note.chartIds.length > 8 || !note.chartIds.every(id => typeof id === "string" && id.length > 0 && id.length <= 120))) return null;
   return note;
+}
+// One private image collection, with explicit placement; never duplicate an annex
+// chart in the daily's context gallery or in its unmatched-figure fallback.
+export function researchChartGroups(edition: ResearchEdition) {
+  const charts = validCharts(edition.charts), ids = new Set(getStrategyNote(edition)?.chartIds || []);
+  return { daily: charts.filter(c => !ids.has(c.id)), strategy: charts.filter(c => ids.has(c.id)) };
 }
 // Undefined keeps older editions unchanged; an explicit empty selection omits Macro Lab.
 export function selectedMacro(edition: ResearchEdition): MacroContext | null {

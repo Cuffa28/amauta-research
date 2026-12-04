@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { dateTimeART, editionDate, getBriefing, getStrategyNote, selectedMacro, researchSections, shortDate, validCharts, type ResearchChart, type ResearchEdition } from "@/lib/research-briefing";
+import { dateTimeART, editionDate, getBriefing, getStrategyNote, researchChartGroups, selectedMacro, researchSections, shortDate, type ResearchChart, type ResearchEdition } from "@/lib/research-briefing";
 import MacroChart from "./MacroChart";
 import styles from "./research.module.css";
 
@@ -10,7 +10,7 @@ export default function ResearchVisual({ edition }: { edition: ResearchEdition }
   const [tab, setTab] = useState(0);
   const [expanded, setExpanded] = useState<ResearchChart | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const briefing = getBriefing(edition), note = getStrategyNote(edition), macro = selectedMacro(edition), charts = validCharts(edition.charts), publication = editionDate(edition);
+  const briefing = getBriefing(edition), note = getStrategyNote(edition), macro = selectedMacro(edition), groups = researchChartGroups(edition), charts = groups.daily, publication = editionDate(edition);
   const tabs = ["En una mirada", "Agenda de la edición", "Informe completo"];
   function openChart(chart: ResearchChart) { setExpanded(chart); dialog.current?.showModal(); }
   return <>
@@ -35,7 +35,7 @@ export default function ResearchVisual({ edition }: { edition: ResearchEdition }
     <section id="research-panel-2" role="tabpanel" aria-labelledby="research-tab-2" hidden={tab !== 2} className={styles.body}>
       {researchSections(edition.body).map((s, i) => <details key={i} open={i === 0}><summary>{s.title}</summary><ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>, img: () => null }}>{s.blocks.join("\n\n")}</ReactMarkdown></details>)}
     </section>
-    {note&&<section className={styles.body}><details><summary>Escenarios y riesgos · Nota de trabajo</summary><p>{note.intro}</p><p className={styles.caption}>Información al {dateTimeART(note.cutoff)} ART</p>{note.sections.map((section,i)=><section key={i}><h3>{section.title}</h3><p>{section.text}</p></section>)}</details></section>}
+    {note&&<section className={styles.body}><details><summary>Escenarios y riesgos · Nota de trabajo</summary><p>{note.intro}</p><p className={styles.caption}>Información al {dateTimeART(note.cutoff)} ART</p>{note.sections.map((section,i)=><section key={i}><h3>{section.title}</h3>{section.text.split(/\n\s*\n/).map((text,j)=><p key={j}>{text}</p>)}</section>)}{groups.strategy.map(c=><figure className={styles.chartCard} key={c.id}><button aria-label={`Ampliar: ${c.title}`} onClick={()=>openChart(c)}><img src={c.image} alt={c.title} width={c.width} height={c.height}/><span>Ampliar gráfico ↗</span></button><figcaption>{c.caption} <a href={c.source} target="_blank" rel="noopener noreferrer">Datos de referencia · {c.date} ↗</a></figcaption></figure>)}</details></section>}
     {macro?.series.length ? <section className={styles.macroSection}><div className={styles.sectionHeader}><h2>Macro Lab · contexto del informe</h2><a href="/macro">Explorar Macro Lab ↗</a></div>
       <p className={styles.caption}>Snapshot disponible al publicar: {dateTimeART(macro.generatedAt)} ART. Cada serie conserva su fecha observada; no son precios en vivo.</p><div className={styles.macroGrid}>{macro.series.map(s => <MacroChart key={s.id} series={s} />)}</div>{macro.failures.length > 0 && <p className={styles.caption}>El snapshot registra descargas fallidas. Las series retenidas se identifican junto a cada dato.</p>}
     </section>:null}

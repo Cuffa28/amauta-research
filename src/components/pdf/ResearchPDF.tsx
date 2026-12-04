@@ -2,7 +2,7 @@ import React from "react";
 import { Document, Page, Text, View, Image, StyleSheet, Svg, Polyline, Circle, Link } from "@react-pdf/renderer";
 import path from "node:path";
 import { readFileSync } from "node:fs";
-import { dateTimeART, editionDate, getBriefing, getStrategyNote, selectedMacro, numberLabel, plotPoints, shortDate, validCharts, type ResearchEdition, type ResearchChart, type MacroSeries } from "../../lib/research-briefing";
+import { dateTimeART, editionDate, getBriefing, getStrategyNote, researchChartGroups, selectedMacro, numberLabel, plotPoints, shortDate, type ResearchEdition, type ResearchChart, type MacroSeries } from "../../lib/research-briefing";
 import { pdfText, pdfParagraph, pdfSections } from "../../lib/research-pdf-layout";
 export type { ResearchEdition } from "../../lib/research-briefing";
 const s=StyleSheet.create({
@@ -22,7 +22,7 @@ const s=StyleSheet.create({
 });
 function Figure({chart}:{chart:ResearchChart}) {
  const height=Math.min(chart.height>chart.width?410:260,495*chart.height/chart.width);
- return <View style={s.figure} wrap={false}><Text style={s.label}>{pdfText(chart.title)}</Text><Image src={{data:Buffer.from(chart.image.split(",")[1],"base64"),format:"png"}} style={[s.chart,{height,width:height*chart.width/chart.height}]}/><Text style={s.caption}>{pdfText(chart.caption)}</Text><Link src={chart.source} style={s.caption}>Original · {chart.date}{chart.page?` · p. ${chart.page}`:""}</Link></View>;
+ return <View style={s.figure} wrap={false}><Text style={s.label}>{pdfText(chart.title)}</Text><Image src={{data:Buffer.from(chart.image.split(",")[1],"base64"),format:"png"}} style={[s.chart,{height,width:height*chart.width/chart.height}]}/><Text style={s.caption}>{pdfText(chart.caption)}</Text><Link src={chart.source} style={s.caption}>{chart.page ? "Original" : "Datos de referencia"} · {chart.date}{chart.page?` · p. ${chart.page}`:""}</Link></View>;
 }
 function MacroFigure({series}:{series:MacroSeries}) {
  const last=series.points[series.points.length-1];if(!last)return null;
@@ -35,7 +35,7 @@ function MacroFigure({series}:{series:MacroSeries}) {
 function Header({edition}:{edition:ResearchEdition}) {return <View fixed style={s.header}><Image src={{data:readFileSync(path.join(process.cwd(),"public/assets/amauta-logo-horizontal.png")),format:"png"}} style={s.logo}/><View><Text style={s.label}>FA RESEARCH · AMAUTA</Text><Text style={s.sub}>Edición {shortDate(editionDate(edition))} · Rueda {shortDate(edition.market_date)}</Text></View></View>;}
 function Footer(){return <Text fixed style={{position:"absolute",bottom:20,left:32,right:32,fontSize:7,color:"#70686C"}} render={({pageNumber,totalPages})=>`FA Research · Amauta Inversiones Financieras                         ${pageNumber} / ${totalPages}`}/>;}
 export function ResearchPDF({edition}:{edition:ResearchEdition}) {
- const brief=getBriefing(edition),note=getStrategyNote(edition),macro=selectedMacro(edition),charts=validCharts(edition.charts),sections=pdfSections(edition.body),matched=new Set(sections.map(s=>s.title));
+ const brief=getBriefing(edition),note=getStrategyNote(edition),macro=selectedMacro(edition),groups=researchChartGroups(edition),charts=groups.daily,sections=pdfSections(edition.body),matched=new Set(sections.map(s=>s.title));
  return <Document title={`Amauta Research ${editionDate(edition)}`} author="Facundo Argañaraz · Research & Strategy"><Page size="A4" style={s.page} wrap>
  <Header edition={edition}/><Footer/>
  <Text style={s.title}>Qué pasó y qué mirar</Text><Text style={s.sub}>{pdfText(edition.title)}{brief.cutoff?` · Corte ${dateTimeART(brief.cutoff)} ART`:""}</Text><Text style={s.lead}>{pdfText(brief.intro)}</Text>
@@ -45,7 +45,7 @@ export function ResearchPDF({edition}:{edition:ResearchEdition}) {
  {sections.map((section,i)=><React.Fragment key={i}>{charts.filter(c=>c.section===section.title&&c.height>c.width).map(c=><Figure key={c.id} chart={c}/>)}{section.title&&<Text style={s.heading} minPresenceAhead={40}>{pdfText(section.title)}</Text>}{section.paragraphs.map((paragraph,j)=><Text key={j} style={s.paragraph} orphans={3} widows={3}>{pdfParagraph(paragraph)}</Text>)}{charts.filter(c=>c.section===section.title&&c.height<=c.width).map(c=><Figure key={c.id} chart={c}/>)}</React.Fragment>)}
  {charts.filter(c=>!matched.has(c.section)).map(c=><Figure key={c.id} chart={c}/>)}
  {macro?.series.length ? <><Text style={s.heading} minPresenceAhead={140}>Macro Lab · contexto con fecha</Text><Text style={s.sub}>Snapshot disponible al publicar: {dateTimeART(macro.generatedAt)} ART. Cada serie conserva su fecha observada; no son cotizaciones en vivo.</Text><View style={s.cards}>{macro.series.map(series=><MacroFigure key={series.id} series={series}/>)}</View>{macro.failures.length>0&&<Text style={s.caption}>Las series retenidas conservan su fecha y están identificadas.</Text>}</>:null}
- </Page>{note&&<Page size="A4" style={s.page} wrap><Header edition={edition}/><Footer/><Text style={s.label}>ANEXO · NOTA DE TRABAJO</Text><Text style={[s.title,{marginTop:7}]}>{pdfText(note.title)}</Text><Text style={s.sub}>{shortDate(note.date)} · Información al {dateTimeART(note.cutoff)} ART</Text><Text style={s.lead}>{pdfText(note.intro)}</Text>{note.sections.map((section,i)=><React.Fragment key={i}><Text style={s.heading} minPresenceAhead={40}>{pdfText(section.title)}</Text><Text style={s.paragraph} orphans={3} widows={3}>{pdfParagraph(section.text)}</Text></React.Fragment>)}</Page>}</Document>;
+ </Page>{note&&<Page size="A4" style={s.page} wrap><Header edition={edition}/><Footer/><Text style={s.label}>ANEXO · NOTA DE TRABAJO</Text><Text style={[s.title,{marginTop:7}]}>{pdfText(note.title)}</Text><Text style={s.sub}>{shortDate(note.date)} · Información al {dateTimeART(note.cutoff)} ART</Text><Text style={s.lead}>{pdfText(note.intro)}</Text>{note.sections.map((section,i)=><React.Fragment key={i}><Text style={s.heading} minPresenceAhead={40}>{pdfText(section.title)}</Text><Text style={s.paragraph} orphans={3} widows={3}>{pdfParagraph(section.text)}</Text>{groups.strategy.filter(c=>c.section===section.title).map(c=><Figure key={c.id} chart={c}/>)}</React.Fragment>)}{groups.strategy.filter(c=>!note.sections.some(section=>section.title===c.section)).map(c=><Figure key={c.id} chart={c}/>)}</Page>}</Document>;
 }
 
 
