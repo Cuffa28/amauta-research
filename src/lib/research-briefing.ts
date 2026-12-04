@@ -1,6 +1,7 @@
 export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
-export type Briefing = { version: 1; cutoff?: string; intro: string; metrics: { label: string; value: string; context: string }[]; yesterday: BriefCard[]; today: BriefCard[] };
+export type StrategyNote = { title: string; market_date: string; date: string; cutoff: string; status: "working"; intro: string; sections: { title: string; text: string }[] };
+export type Briefing = { version: 1; cutoff?: string; intro: string; metrics: { label: string; value: string; context: string }[]; yesterday: BriefCard[]; today: BriefCard[]; strategyNote?: StrategyNote; macroSeries?: string[] };
 export type MacroSeries = { id: string; name: string; unit: string; provider: string; sourceUrl: string; retrievedAt: string; note: string; derived: boolean; retained: boolean; points: { date: string; value: number }[] };
 export type MacroContext = { generatedAt: string; source: string; failures: string[]; series: MacroSeries[] };
 export type ResearchEdition = { id?: string; market_date: string; published_at?: string; title: string; summary: string; body: string; coverage: string; sources: { title: string; provider: string; url: string; observed_on: string; status: string }[]; charts?: ResearchChart[]; briefing?: Briefing | null; macro?: MacroContext | null };
@@ -27,6 +28,26 @@ export function getBriefing(edition: ResearchEdition): Briefing {
 }
 export function validCharts(charts: ResearchChart[] = []) {
   return charts.filter(c => /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0).slice(0, 8);
+}
+// A note belongs to one wheel. Missing or malformed notes never create a blank annex.
+export function getStrategyNote(edition: ResearchEdition): StrategyNote | null {
+  const note = edition.briefing?.strategyNote;
+  if (!note || note.status !== "working" || note.market_date !== edition.market_date ||
+      typeof note.title !== "string" || !note.title.trim() || note.title.length > 120 ||
+      typeof note.intro !== "string" || note.intro.length > 1200 ||
+      typeof note.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(note.date) ||
+      !Number.isFinite(Date.parse(note.cutoff)) || !Array.isArray(note.sections) ||
+      !note.sections.length || note.sections.length > 6 ||
+      !note.sections.every(s => s && typeof s.title === "string" && s.title.trim() && s.title.length <= 120 && typeof s.text === "string" && s.text.trim() && s.text.length <= 3500)) return null;
+  return note;
+}
+// Undefined keeps older editions unchanged; an explicit empty selection omits Macro Lab.
+export function selectedMacro(edition: ResearchEdition): MacroContext | null {
+  if (!edition.macro) return null;
+  const ids = edition.briefing?.macroSeries;
+  if (!Array.isArray(ids)) return edition.macro;
+  const series = edition.macro.series.filter(s => ids.includes(s.id));
+  return series.length ? { ...edition.macro, series } : null;
 }
 export function numberLabel(value: number) { return new Intl.NumberFormat("es-AR", { maximumFractionDigits: 4 }).format(value); }
 export function shortDate(value: string) { return value.slice(0, 10).split("-").reverse().join("/"); }
