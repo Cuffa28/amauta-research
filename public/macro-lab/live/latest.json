@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T22:25:28.694225+00:00",
+  "generatedAt": "2026-12-09T07:42:13.365398+00:00",
   "series": [
     {
       "id": "crianza0",
@@ -10,7 +10,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-08T22:24:50.506613+00:00",
+      "retrievedAt": "2026-12-09T07:41:44.016573+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -351,7 +351,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-08T22:24:50.506937+00:00",
+      "retrievedAt": "2026-12-09T07:41:44.016859+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -692,7 +692,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-08T22:24:50.507095+00:00",
+      "retrievedAt": "2026-12-09T07:41:44.016977+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1033,7 +1033,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-08T22:24:50.507260+00:00",
+      "retrievedAt": "2026-12-09T07:41:44.017091+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1374,7 +1374,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/1",
-      "retrievedAt": "2026-12-08T22:24:56.038023+00:00",
+      "retrievedAt": "2026-12-09T07:41:46.323849+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Reservas internacionales brutas; no netas ni de libre disponibilidad.",
       "points": [
         {
@@ -4287,7 +4287,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78",
-      "retrievedAt": "2026-12-08T22:24:56.352761+00:00",
+      "retrievedAt": "2026-12-09T07:41:46.600506+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Factor de variación de reservas por compra de divisas; conservar fecha de observación y metodología. No equivale a la variación total de reservas ni necesariamente al momento de concertación de la intervención.",
       "points": [
         {
@@ -7196,7 +7196,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27",
-      "retrievedAt": "2026-12-08T22:24:57.254086+00:00",
+      "retrievedAt": "2026-12-09T07:41:46.859075+00:00",
       "note": "IPC publicado por BCRA, variable 27. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -8355,7 +8355,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/28",
-      "retrievedAt": "2026-12-08T22:24:57.549687+00:00",
+      "retrievedAt": "2026-12-09T07:41:47.398632+00:00",
       "note": "IPC publicado por BCRA, variable 28. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -9515,7 +9515,7 @@
       "frequency": "D",
       "official": false,
       "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
-      "retrievedAt": "2026-12-08T22:24:58.433604+00:00",
+      "retrievedAt": "2026-12-09T07:41:47.908806+00:00",
       "note": "Referencia de riesgo país distribuida por ArgentinaDatos, que identifica a Ámbito como fuente. Servicio no oficial; no es una conexión directa al EMBI de J.P. Morgan. No se mezcla con la estimación propia de BondTerminal. Fecha de observación diaria; puede tener rezago. Datos: https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais",
       "points": [
         {
@@ -40561,6 +40561,10 @@
         {
           "date": "2026-12-07",
           "value": 951
+        },
+        {
+          "date": "2026-12-08",
+          "value": 898
         }
       ]
     },
@@ -40573,7 +40577,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipc_nacional?descripcion=ilike.%2Ageneral%2A&region=ilike.%2Anacional%2A&tipo_de_indicador=eq.Indice&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:24:59.943113+00:00",
+      "retrievedAt": "2026-12-09T07:41:49.229688+00:00",
       "dimensions": {},
       "note": "INDEC · IPC nacional · nivel general. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -41060,7 +41064,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:01.901260+00:00",
+      "retrievedAt": "2026-12-09T07:41:50.975106+00:00",
       "dimensions": {
         "codigo": "0"
       },
@@ -41545,7 +41549,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:01.901975+00:00",
+      "retrievedAt": "2026-12-09T07:41:50.975647+00:00",
       "dimensions": {
         "codigo": "100"
       },
@@ -42030,7 +42034,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:01.902656+00:00",
+      "retrievedAt": "2026-12-09T07:41:50.976146+00:00",
       "dimensions": {
         "codigo": "110"
       },
@@ -42515,7 +42519,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:01.903339+00:00",
+      "retrievedAt": "2026-12-09T07:41:50.976618+00:00",
       "dimensions": {
         "codigo": "120"
       },
@@ -43000,7 +43004,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:01.903999+00:00",
+      "retrievedAt": "2026-12-09T07:41:50.977112+00:00",
       "dimensions": {
         "codigo": "200"
       },
@@ -43485,7 +43489,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+desestacionalizada",
-      "retrievedAt": "2026-12-08T22:25:03.475431+00:00",
+      "retrievedAt": "2026-12-09T07:41:52.350545+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie desestacionalizada"
       },
@@ -44594,7 +44598,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+original",
-      "retrievedAt": "2026-12-08T22:25:03.476543+00:00",
+      "retrievedAt": "2026-12-09T07:41:52.351407+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie original"
       },
@@ -45703,7 +45707,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipi_manufacturero?descripcion=eq.IPI+Manufacturero+-+Nivel+general&tipo_de_indicador=eq.%C3%8Dndice&serie=eq.Serie+desestacionalizada&periodo=gte.201601",
-      "retrievedAt": "2026-12-08T22:25:05.016315+00:00",
+      "retrievedAt": "2026-12-09T07:41:53.190339+00:00",
       "dimensions": {},
       "note": "INDEC · Industria · desestacionalizada. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -46234,7 +46238,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.A",
-      "retrievedAt": "2026-12-08T22:25:08.053216+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.943356+00:00",
       "dimensions": {
         "codigo": "A"
       },
@@ -46719,7 +46723,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.B",
-      "retrievedAt": "2026-12-08T22:25:08.055032+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.944637+00:00",
       "dimensions": {
         "codigo": "B"
       },
@@ -47204,7 +47208,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.C",
-      "retrievedAt": "2026-12-08T22:25:08.056787+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.945908+00:00",
       "dimensions": {
         "codigo": "C"
       },
@@ -47689,7 +47693,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.D",
-      "retrievedAt": "2026-12-08T22:25:08.058523+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.947150+00:00",
       "dimensions": {
         "codigo": "D"
       },
@@ -48174,7 +48178,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.E",
-      "retrievedAt": "2026-12-08T22:25:08.060262+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.948448+00:00",
       "dimensions": {
         "codigo": "E"
       },
@@ -48659,7 +48663,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.F",
-      "retrievedAt": "2026-12-08T22:25:08.061986+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.949683+00:00",
       "dimensions": {
         "codigo": "F"
       },
@@ -49144,7 +49148,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.G",
-      "retrievedAt": "2026-12-08T22:25:08.063738+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.950923+00:00",
       "dimensions": {
         "codigo": "G"
       },
@@ -49629,7 +49633,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.H",
-      "retrievedAt": "2026-12-08T22:25:08.065470+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.952144+00:00",
       "dimensions": {
         "codigo": "H"
       },
@@ -50114,7 +50118,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.I",
-      "retrievedAt": "2026-12-08T22:25:08.067197+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.953349+00:00",
       "dimensions": {
         "codigo": "I"
       },
@@ -50599,7 +50603,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.J",
-      "retrievedAt": "2026-12-08T22:25:08.068940+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.954559+00:00",
       "dimensions": {
         "codigo": "J"
       },
@@ -51084,7 +51088,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.K",
-      "retrievedAt": "2026-12-08T22:25:08.070674+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.955780+00:00",
       "dimensions": {
         "codigo": "K"
       },
@@ -51569,7 +51573,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.L",
-      "retrievedAt": "2026-12-08T22:25:08.072401+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.956991+00:00",
       "dimensions": {
         "codigo": "L"
       },
@@ -52054,7 +52058,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.M",
-      "retrievedAt": "2026-12-08T22:25:08.074151+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.958211+00:00",
       "dimensions": {
         "codigo": "M"
       },
@@ -52539,7 +52543,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.N",
-      "retrievedAt": "2026-12-08T22:25:08.075893+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.959444+00:00",
       "dimensions": {
         "codigo": "N"
       },
@@ -53024,7 +53028,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.O",
-      "retrievedAt": "2026-12-08T22:25:08.077637+00:00",
+      "retrievedAt": "2026-12-09T07:41:56.960644+00:00",
       "dimensions": {
         "codigo": "O"
       },
@@ -53509,7 +53513,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA&tipo_de_indicador=eq.CBA&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.654812+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.413954+00:00",
       "dimensions": {
         "codigo": "CBA",
         "tipo_de_indicador": "CBA"
@@ -53999,7 +54003,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT&tipo_de_indicador=eq.CBT&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.655480+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.414434+00:00",
       "dimensions": {
         "codigo": "CBT",
         "tipo_de_indicador": "CBT"
@@ -54489,7 +54493,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.656081+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.415093+00:00",
       "dimensions": {
         "codigo": "CBA H2",
         "tipo_de_indicador": "Hogar 2"
@@ -54979,7 +54983,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.657395+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.416256+00:00",
       "dimensions": {
         "codigo": "CBT H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55470,7 +55474,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.657783+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.416568+00:00",
       "inputs": [
         "salarios",
         "ipc"
@@ -55958,7 +55962,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.657848+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.416624+00:00",
       "inputs": [
         "salarios_reg",
         "ipc"
@@ -56446,7 +56450,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.657907+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.416699+00:00",
       "inputs": [
         "salarios_priv",
         "ipc"
@@ -56934,7 +56938,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.657963+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.416746+00:00",
       "inputs": [
         "salarios_pub",
         "ipc"
@@ -57422,7 +57426,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-08T22:25:09.658016+00:00",
+      "retrievedAt": "2026-12-09T07:42:00.416791+00:00",
       "inputs": [
         "salarios_no_reg",
         "ipc"
@@ -57908,7 +57912,7 @@
       "unit": "Pesos argentinos por dólar estadounidense",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/5",
-      "retrievedAt": "2026-12-08T22:24:58.155539+00:00",
+      "retrievedAt": "2026-12-09T07:41:47.741675+00:00",
       "note": "Tipo de cambio mayorista de referencia del BCRA (Comunicación A 3500), pesos por dólar. Fecha de observación diaria. Fuente: API Monetarias v4 del BCRA, variable 5.",
       "points": [
         {
@@ -67572,7 +67576,7 @@
   "expectations": {
     "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/rem/ultimo",
     "provider": "BCRA REM vía ArgentinaDatos",
-    "retrievedAt": "2026-12-08T22:25:09.851833+00:00",
+    "retrievedAt": "2026-12-09T07:42:00.555683+00:00",
     "rows": [
       {
         "informe": "2026-10",
@@ -71012,7 +71016,7 @@
   "monitor": {
     "provider": "Monitor Argy",
     "sourceUrl": "https://monitorargy.com",
-    "retrievedAt": "2026-12-08T22:25:09.851857+00:00",
+    "retrievedAt": "2026-12-09T07:42:00.555706+00:00",
     "attribution": "Monitor Argy (monitorargy.com), con datos de los organismos indicados en cada serie. Cálculos propios de Monitor Argy: CC BY 4.0.",
     "errors": [],
     "catalog": {
@@ -152167,7 +152171,7 @@
         }
       ],
       "amautaExtra": {
-        "generado": "2026-12-08T22:25:28.694190+00:00",
+        "generado": "2026-12-09T07:42:13.365371+00:00",
         "conteo": 124,
         "tipos": [
           "eeuu",
@@ -172918,8 +172922,8 @@
       }
     },
     "sync": {
-      "attemptedAt": "2026-12-08T22:24:48.949423+00:00",
-      "catalogReceivedAt": "2026-12-08T22:25:09.851857+00:00",
+      "attemptedAt": "2026-12-09T07:41:42.804345+00:00",
+      "catalogReceivedAt": "2026-12-09T07:42:00.555706+00:00",
       "addedIds": [],
       "removedIds": [],
       "camePresent": [
@@ -172933,6 +172937,6 @@
       "cameMissing": []
     }
   },
-  "collectionStartedAt": "2026-12-08T22:24:48.949423+00:00",
+  "collectionStartedAt": "2026-12-09T07:41:42.804345+00:00",
   "retainedSeries": []
 }
