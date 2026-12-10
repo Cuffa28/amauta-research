@@ -16,14 +16,19 @@ export function researchSections(body: string) {
     if (/^#{1,6}\s/.test(block)) sections.push({ title: cleanResearch(block.replace(/^#{1,6}\s/, "")), blocks: [] });
     else sections[sections.length - 1].blocks.push(block);
   }
-  return sections.filter(s => !/fuentes|cobertura/i.test(s.title));
+  return sections.filter(s => !/fuentes|cobertura/i.test(s.title) && s.blocks.some(block => cleanResearch(block).trim()));
 }
 export function getBriefing(edition: ResearchEdition): Briefing {
-  if (edition.briefing?.version === 1 && Array.isArray(edition.briefing.yesterday) && Array.isArray(edition.briefing.today) && Array.isArray(edition.briefing.metrics) && typeof edition.briefing.intro === "string") return edition.briefing;
   const sections = researchSections(edition.body);
+  const yesterday = sections.filter(s => !/agenda|qué mirar|que mirar/i.test(s.title)).slice(0, 3).map(s => ({ title: s.title, text: cleanResearch(s.blocks.find(block => cleanResearch(block).trim()) || "") }));
+  if (edition.briefing?.version === 1 && Array.isArray(edition.briefing.yesterday) && Array.isArray(edition.briefing.today) && Array.isArray(edition.briefing.metrics) && typeof edition.briefing.intro === "string") {
+    const cards = edition.briefing.yesterday.filter(card => card.text?.trim());
+    // Missing opening cards reuse source paragraphs; no new market claims.
+    return { ...edition.briefing, yesterday: cards.length ? cards : yesterday };
+  }
   // Older editions retain their actual paragraphs, without synthesizing numbers or forecasts.
   return { version: 1, intro: cleanResearch(edition.summary), metrics: [],
-    yesterday: sections.filter(s => !/agenda|qué mirar|que mirar/i.test(s.title)).slice(0, 4).map(s => ({ title: s.title, text: cleanResearch(s.blocks[0] || "") })),
+    yesterday,
     today: sections.filter(s => /agenda|qué mirar|que mirar/i.test(s.title)).flatMap(s => s.blocks.map(text => ({ title: s.title, text: cleanResearch(text) }))) };
 }
 export function validCharts(charts: ResearchChart[] = []) {

@@ -9,7 +9,7 @@ function load(file) {
   new Function('require', 'module', 'exports', output)(name => name.endsWith('.json') ? JSON.parse(fs.readFileSync('src/lib/' + name.replace('./', ''), 'utf8')) : require(name), module, module.exports);
   return module.exports;
 }
-const { dateTimeART, editionDate, macroWindow, getBriefing, plotPoints, validCharts } = load('src/lib/research-briefing.ts');
+const { dateTimeART, editionDate, macroWindow, getBriefing, researchSections, plotPoints, validCharts } = load('src/lib/research-briefing.ts');
 const { macroAtPublication } = load('src/lib/research-macro.ts');
 const snapshots = JSON.parse(fs.readFileSync('src/lib/research-macro-snapshots.json', 'utf8'));
 test('Historical editions never receive a future snapshot, including revised observations', () => {
@@ -61,4 +61,21 @@ test('Macro range uses latest observation, preserves values and does not invent 
   assert.deepEqual(macroWindow(points,365),points.slice(1));
   assert.equal(macroWindow(points,null),points);
   assert.deepEqual(macroWindow([],90),[]);
+});
+
+
+test('Heading-first daily omits the empty opening accordion and recovers missing wheel cards', () => {
+ const body='## Bonos\n\nLos Globales cerraron -0,5%.\n\n## Dólar\n\nCompras del BCRA por USD 65 M.\n\n## Qué mirar hoy\n\nIPC a las 10:30.\n\n## Vacía';
+ const briefing={version:1,intro:'Resumen',metrics:[{label:'Dato',value:'65',context:'9/12'}],yesterday:[],today:[{title:'IPC',text:'10:30'}],macroSeries:[]};
+ const e={body,summary:'Resumen',briefing};
+ assert.deepEqual(researchSections(body).map(s=>s.title),['Bonos','Dólar','Qué mirar hoy']);
+ const b=getBriefing(e);
+ assert.deepEqual(b.yesterday,[{title:'Bonos',text:'Los Globales cerraron -0,5%.'},{title:'Dólar',text:'Compras del BCRA por USD 65 M.'}]);
+ assert.deepEqual(b.today,briefing.today);
+ assert.deepEqual(b.metrics,briefing.metrics);
+ assert.deepEqual(b.macroSeries,[]);
+ assert.deepEqual(briefing.yesterday,[]);
+ const explicit={...briefing,yesterday:[{title:'Selección editorial',text:'Texto aprobado.'}]};
+ assert.deepEqual(getBriefing({...e,briefing:explicit}).yesterday,explicit.yesterday);
+ assert.deepEqual(researchSections('## Sólo imagen\n\n![figura](https://example.com/a.png)'),[]);
 });
