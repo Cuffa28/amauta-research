@@ -100,8 +100,8 @@ export default function DailyResearch() {
         {edition && <article><div className={styles.actions}><button onClick={downloadPdf} disabled={downloading}>{downloading ? "Preparando PDF…" : "Descargar PDF"}</button><span>{getStrategyNote(edition) ? "Daily + escenarios y riesgos" : "Para guardar o compartir"}</span></div>{downloadError && <p role="alert">{downloadError}</p>}<div className={styles.meta}><span>RUEDA DEL {date(edition.market_date)}</span></div><h2 className={styles.title}>{edition.title}</h2><p className={styles.published}>Publicado el {date(edition.published_at)} a las {new Date(edition.published_at).toLocaleTimeString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hourCycle: "h23", hour: "2-digit", minute: "2-digit" })}. Datos históricos de la rueda indicada.{edition.briefing?.cutoff ? ` Corte de fuentes: ${new Date(edition.briefing.cutoff).toLocaleTimeString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hourCycle: "h23", hour: "2-digit", minute: "2-digit" })} ART.` : ""}</p>
           {detailLoading && <p role="status">Cargando gráficos y contexto macro…</p>}
           {detailError && <p role="alert">{detailError} <button onClick={() => setRetry(v => v + 1)}>Reintentar</button></p>}
-          {!detailError && detail?.id === selected && <ResearchVisual key={selected} edition={detail} />}
-          <ResearchHistory key={edition.id} />
+          {!detailError && detail?.id === selected && <ResearchVisual key={`visual-${selected}`} edition={detail} />}
+          <ResearchHistory key={`history-${edition.id}`} />
           <footer className={styles.signature}><img src="/assets/amauta-logo-horizontal.png" alt="Amauta" /><div><strong>Facundo Argañaraz</strong><span>Research &amp; Strategy</span><span>Amauta Inversiones Financieras</span><small>Preservamos su legado familiar</small></div></footer>
         </article>}
       </main>
