@@ -13,7 +13,7 @@ export default function ResearchVisual({ edition }: { edition: ResearchEdition }
   const briefing = getBriefing(edition), note = getStrategyNote(edition), macro = selectedMacro(edition), groups = researchChartGroups(edition), charts = groups.daily, publication = editionDate(edition);
   const tabs = ["En una mirada", "Agenda de la edición", "Informe completo"];
   function openChart(chart: ResearchChart) { setExpanded(chart); dialog.current?.showModal(); }
-  return <>
+  return <div data-research-visual>
     <div className={styles.tabs} role="tablist" aria-label="Vistas del informe">{tabs.map((label, i) => <button key={label} id={`research-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`research-panel-${i}`} tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)} onKeyDown={e => {
       const next = e.key === "ArrowRight" ? (i + 1) % 3 : e.key === "ArrowLeft" ? (i + 2) % 3 : e.key === "Home" ? 0 : e.key === "End" ? 2 : null;
       if (next !== null) { e.preventDefault(); setTab(next); document.getElementById(`research-tab-${next}`)?.focus(); }
@@ -40,5 +40,5 @@ export default function ResearchVisual({ edition }: { edition: ResearchEdition }
       <p className={styles.caption}>Snapshot disponible al publicar: {dateTimeART(macro.generatedAt)} ART. Cada serie conserva su fecha observada; no son precios en vivo.</p><div className={styles.macroGrid}>{macro.series.map(s => <MacroChart key={s.id} series={s} />)}</div>{macro.failures.length > 0 && <p className={styles.caption}>El snapshot registra descargas fallidas. Las series retenidas se identifican junto a cada dato.</p>}
     </section>:null}
     <dialog ref={dialog} className={styles.dialog} onClose={() => setExpanded(null)} aria-label={expanded?.title || "Gráfico ampliado"}><button className={styles.closeDialog} onClick={() => dialog.current?.close()} autoFocus>Cerrar gráfico ×</button>{expanded && <><h2>{expanded.title}</h2><img src={expanded.image} alt={expanded.title} /><p>{expanded.caption}</p><a href={expanded.source} target="_blank" rel="noopener noreferrer">Documento original ↗</a></>}</dialog>
-  </>;
+  </div>;
 }
