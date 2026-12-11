@@ -108,7 +108,7 @@ test('Editorial control flags a press-summary daily and passes a research daily'
     body: '## Pesos\n\n' + Array.from({ length: 10 }, () => 'El dato según PPI subió; StoneX lo ubica igual. La variación no equivale a compras. Es una estimación, no un dato. ' + words(60)).join('\n\n'),
     briefing: { version: 1, intro: 'x', metrics: [], yesterday: [], today: [], strategyNote: { ...note, thesis: undefined, positioning: undefined } } };
   const rules = lintEdition(dirty).filter(f => f.level === 'error').map(f => f.rule);
-  for (const r of ['extension', 'voz-propia', 'aclaraciones', 'lectura', 'grafico-no-nativo']) assert.ok(rules.includes(r), r);
+  for (const r of ['voz-propia', 'aclaraciones', 'lectura', 'grafico-no-nativo']) assert.ok(rules.includes(r), r);
   const clean = { ...dirty, charts: [{ ...curve, section: 'Pesos' }], body: '## Pesos\n\n' + ['La curva de tasa fija paga más que la caución.', words(60)].join(' ') + '\n\n' + Array.from({ length: 6 }, () => 'Seguimos prefiriendo plazo. ' + words(60)).join('\n\n'), briefing: { ...dirty.briefing, strategyNote: note } };
   assert.deepEqual(lintEdition(clean).filter(f => f.level === 'error'), []);
 });
@@ -136,13 +136,14 @@ test('A chart whose section does not match a body heading exactly is an orphan',
   assert.ok(!rules(base(body, { charts: [{ ...curve, section: 'Pesos: tasas, fondeo y dólar' }, inNote], briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-10', chartIds: ['lectura'] } } })).includes('grafico-huerfano'));
 });
 
-test('Length limit is 600 words, 800 on Monday editions (same numbers as the prompt)', () => {
+test('Length is a 600-word reference (800 on Mondays): a warning that never blocks the queue', () => {
   assert.equal(EDITORIAL_LIMITS.bodyWords.max, 600); assert.equal(EDITORIAL_LIMITS.bodyWords.mondayMax, 800);
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /400 a 600 palabras/); assert.match(prompt, /Lunes: hasta 800/);
+  assert.match(prompt, /400–600 palabras \(lunes hasta 800\)/);
   const body = '## Pesos\n\n' + words(700);
-  assert.ok(rules(base(body)).includes('extension'));
+  assert.ok(!rules(base(body)).includes('extension'));
+  assert.ok(lintEdition(base(body)).some(f => f.level === 'aviso' && f.rule === 'extension'));
   assert.ok(isMondayEdition({ market_date: '2026-12-11', published_at: '2026-12-14T11:45:00Z' }));
   assert.ok(isMondayEdition({ market_date: '2026-12-11' }));
-  assert.ok(!rules(base(body, { market_date: '2026-12-11', published_at: '2026-12-14T11:45:00Z', briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-11' } } })).includes('extension'));
+  assert.ok(!lintEdition(base(body, { market_date: '2026-12-11', published_at: '2026-12-14T11:45:00Z', briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-11' } } })).some(f => f.rule === 'extension'));
 });

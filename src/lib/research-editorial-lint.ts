@@ -8,7 +8,7 @@ export type LintLevel = "error" | "aviso";
 export type LintFinding = { level: LintLevel; rule: string; detail: string };
 
 export const EDITORIAL_LIMITS = {
-  // Same limits as docs/research-editorial-prompt.md. Monday editions cover the weekend too.
+  // Same reference as docs/research-editorial-prompt.md (a warning, not a block). Monday editions cover the weekend too.
   bodyWords: { min: 400, max: 600, mondayMax: 800 },
   // Market data goes unattributed in the text (the source stays in `sources`).
   attributionsPer100Words: 1.2,
@@ -43,7 +43,8 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   const text = paragraphs.join("\n\n"), total = words(text);
 
   const max = isMondayEdition(edition) ? EDITORIAL_LIMITS.bodyWords.mondayMax : EDITORIAL_LIMITS.bodyWords.max;
-  if (total > max) add("error", "extension", `El cuerpo tiene ${total} palabras; el máximo es ${max}${max === EDITORIAL_LIMITS.bodyWords.mondayMax ? " (edición de lunes)" : ""}. Cortar temas que no cambian una decisión.`);
+  // Reference, not a cap: material verified information is never cut to fit (criterion of 10/12).
+  if (total > max) add("aviso", "extension", `El cuerpo tiene ${total} palabras; la referencia es ${max}${max === EDITORIAL_LIMITS.bodyWords.mondayMax ? " (edición de lunes)" : ""}. Superarla solo para conservar información material verificada, sin repeticiones, y registrar el motivo internamente.`);
   if (total && total < EDITORIAL_LIMITS.bodyWords.min) add("aviso", "extension", `El cuerpo tiene ${total} palabras; la referencia mínima es ${EDITORIAL_LIMITS.bodyWords.min}.`);
 
   const mentions = HOUSES.map(h => [h, (text.match(new RegExp(`\\b${h.replace(/ /g, "\\s+")}\\b`, "g")) || []).length] as const).filter(([, n]) => n > 0);
@@ -58,6 +59,7 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
 
   paragraphs.forEach((p, i) => { const n = words(p); if (n > EDITORIAL_LIMITS.paragraphWords) add("aviso", "densidad", `El párrafo ${i + 1} tiene ${n} palabras (máximo ${EDITORIAL_LIMITS.paragraphWords}).`); });
 
+  if (!(edition.briefing?.yesterday || []).some(c => c.text?.trim())) add("aviso", "lo-central", "Faltan las tarjetas de «Lo central» (briefing.yesterday): dos o tres síntesis propias, sin copiar la primera oración del cuerpo.");
   const bodyTickers = findTickers([edition.title, edition.summary, text, edition.briefing?.intro || "", ...(edition.briefing?.metrics || []).flatMap(m => [m.label, m.value, m.context]), ...(edition.briefing?.today || []).flatMap(c => [c.title, c.text]), ...(edition.briefing?.yesterday || []).flatMap(c => [c.title, c.text])].join(" "));
   if (bodyTickers.length) add("error", "tickers", `El texto nombra instrumentos por ticker (${bodyTickers.join(", ")}). Nombrarlos por tipo y vencimiento: «Lecap a febrero 2027», «Boncer 2028», «Global 2030».`);
 
