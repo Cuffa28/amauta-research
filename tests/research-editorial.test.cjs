@@ -113,6 +113,89 @@ test('Editorial control flags a press-summary daily and passes a research daily'
   assert.deepEqual(lintEdition(clean).filter(f => f.level === 'error'), []);
 });
 
+
+// Caución vs. money market funds (TNA): long names, horizontal ranking.
+const mm = { ...curve, id: 'mm', kind: 'hbar', decimals: 1, references: [{ value: 24.2, label: 'Caución 1 día' }], series: [{ name: 'TNA', points: [['Lombard Renta en Pesos', 23.1], ['One618 Money Market', 22.4], ['FIMA Premium', 21.9], ['FBA Renta Pesos', 21.5, true]].map(([label, y, highlight]) => ({ label, y, highlight })) }] };
+// REM path: median with 25-75 percentile band, plus INDEC observed.
+const rem = { ...curve, id: 'rem', kind: 'range', decimals: 1, rangeLabel: 'REM percentil 25–75', series: [
+  { name: 'REM mediana', points: [['nov-26', 1.8, 1.7, 1.9], ['dic-26', 1.9, 1.8, 2.0], ['ene-27', 1.8, 1.7, 1.9], ['feb-27', 1.7, 1.6, 1.8], ['mar-27', 1.8, 1.7, 2.0], ['abr-27', 1.7, 1.6, 1.8], ['may-27', 1.6, 1.5, 1.7]].map(([label, y, low, high]) => ({ label, y, low, high })) },
+  { name: 'INDEC', points: [{ label: 'nov-26', y: 2.0 }] }] };
+// Maturity menu with an event marker.
+const menu = { ...curve, id: 'menu', kind: 'timeline', decimals: 2, events: [{ date: '2027-10-24', label: 'Elecciones' }], references: [{ value: 2.0, label: 'Caución' }], series: [{ name: 'Lecaps y Boncaps', points: [['2027-02-16', 2.12, '16 feb'], ['2027-04-30', 2.29, '30 abr'], ['2027-07-16', 2.46, '16 jul'], ['2027-10-29', 2.55, '29 oct']].map(([x, y, label]) => ({ x, y, label })) }] };
+
+test('New chart kinds (hbar, range, timeline, annotated line with events) validate; malformed ones are rejected', () => {
+  const ann = { ...curve, id: 'ann', kind: 'line', annotate: ['max', 'min'], events: [{ date: '2026-10-26', label: 'Elecciones' }], series: [{ name: 'Riesgo país', points: [{ x: '2026-09-01', y: 1100 }, { x: '2026-10-01', y: 1300 }, { x: '2026-11-01', y: 700 }, { x: '2026-12-10', y: 620 }] }] };
+  assert.deepEqual(validCharts([mm, rem, menu, ann]).map(c => c.id), ['mm', 'rem', 'menu', 'ann']);
+  const bad = [
+    { ...rem, series: [{ name: 'x', points: [{ label: 'nov', y: 2, low: 2.1, high: 2.3 }] }] }, // y outside the range
+    { ...rem, series: [rem.series[0], { name: 'obs', points: [{ label: 'jun-27', y: 1 }] }] }, // unknown category
+    { ...mm, events: [{ date: '2027-10-24', label: 'x' }] }, // events only on dated axes
+    { ...menu, events: [{ date: '24/10/2027', label: 'x' }] },
+    { ...menu, annotate: ['max'] }, // annotations only on lines
+    { ...mm, series: [mm.series[0], mm.series[0]] },
+  ];
+  for (const b of bad) assert.deepEqual(validCharts([b]), [], JSON.stringify(b).slice(0, 80));
+});
+
+test('Horizontal bars: categories on the left, values right of the bar, reference as a vertical line', () => {
+  const l = dataChartLayout(mm, 446, 160, 6.6);
+  assert.deepEqual(l.yTicks.map(t => t.text), mm.series[0].points.map(p => p.label));
+  assert.deepEqual(l.labels.map(x => x.text), ['23,1%', '22,4%', '21,9%', '21,5%']);
+  const r0 = l.references[0].line.x1;
+  for (const lab of l.labels) assert.ok(!(r0 >= lab.box.x && r0 <= lab.box.x + lab.box.w), `${lab.text} crosses the reference`);
+  assert.ok(l.bars[3].highlight);
+  const r = l.references[0];
+  assert.equal(r.line.x1, r.line.x2); assert.ok(r.line.x1 > l.bars[0].x + l.bars[0].w);
+  assert.ok(r.label.box.y + r.label.box.h <= l.plot.top + 1, 'reference label above the plot');
+  for (let i = 1; i < l.bars.length; i++) assert.ok(l.bars[i].y >= l.bars[i - 1].y + l.bars[i - 1].h);
+});
+
+test('Range chart: one band per category containing its median, labels clear of each other', () => {
+  const l = dataChartLayout(rem, 446, 187, 6.6);
+  assert.equal(l.bands.length, 7);
+  l.series[0].points.forEach((p, i) => assert.ok(l.bands[i].y <= p.cy && p.cy <= l.bands[i].y + l.bands[i].h));
+  assert.equal(l.series[1].points[0].cx, l.series[0].points[0].cx);
+  assert.equal(l.labels.length, 8);
+  for (let i = 0; i < l.labels.length; i++) for (let j = i + 1; j < l.labels.length; j++) assert.ok(!boxesOverlap(l.labels[i].box, l.labels[j].box), `${l.labels[i].text} / ${l.labels[j].text}`);
+});
+
+test('Timeline: stems from the axis, event marker inside the plot, labels never overlap', () => {
+  const l = dataChartLayout(menu, 446, 170, 6.6);
+  assert.equal(l.stems.length, 4); assert.equal(l.series[0].connect, false);
+  assert.ok(l.stems.every(s => s.y1 === l.plot.bottom && s.x1 === s.x2));
+  const e = l.events[0];
+  assert.ok(e.line.x1 > l.series[0].points[2].cx && e.line.x1 < l.series[0].points[3].cx);
+  assert.ok(e.label.box.y + e.label.box.h <= l.plot.top + 1);
+  assert.deepEqual(l.xTicks.map(t => t.text), ['16 feb', '30 abr', '16 jul', '29 oct']);
+  assert.equal(l.labels[0].text, '2,12%');
+  const boxes = [...l.labels.map(x => x.box), l.references[0].label.box];
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) assert.ok(!boxesOverlap(boxes[i], boxes[j]));
+});
+
+test('Caución is a reference only against money market funds, never on the fixed-rate curve', () => {
+  const body = '## Pesos\n\n' + 'palabra '.repeat(450);
+  const ed = { market_date: '2026-12-10', title: 't', summary: 's', body, coverage: '', sources: [], charts: [{ ...menu, section: 'Pesos' }, { ...mm, section: 'Pesos' }] };
+  const r = lintEdition(ed).filter(f => f.rule === 'caucion');
+  assert.equal(r.length, 1); assert.match(r[0].detail, /menu/);
+  assert.equal(lintEdition({ ...ed, charts: [{ ...mm, section: 'Pesos' }] }).filter(f => f.rule === 'caucion').length, 0);
+});
+
+test('Narrow charts stay readable: category labels that collide drop a row', () => {
+  const { pairable, dataChartHeight } = load('./research-chart');
+  const bar = { ...curve, kind: 'bar', series: [{ name: 'IPCBA', points: ['Estacionales', 'Bienes', 'Nivel general', 'Resto IPCBA', 'Servicios', 'Regulados'].map((label, i) => ({ label, y: i - 2 })) }] };
+  const l = dataChartLayout(bar, 211, dataChartHeight(bar, 211, 6), 6);
+  const ticks = l.xTicks;
+  for (let i = 1; i < ticks.length; i++) if (!ticks[i].dy && !ticks[i - 1].dy) assert.ok(ticks[i].at - ticks[i - 1].at > 0);
+  assert.ok(ticks.some(t => t.dy > 0));
+  assert.ok(pairable(bar) && pairable(rem) && pairable(menu) && !pairable(lecaps));
+});
+
+test('Annotated line labels max and min besides the last value', () => {
+  const line = { ...curve, kind: 'line', decimals: 0, unit: ' pb', annotate: ['max', 'min'], series: [{ name: 'Riesgo país', points: [1100, 1300, 900, 700, 800].map((y, i) => ({ x: `2026-0${i + 4}-01`, y })) }] };
+  const l = dataChartLayout(line, 446, 187, 6.6);
+  assert.deepEqual(l.labels.map(x => x.text).sort(), ['800 pb', 'máx. 1.300 pb', 'mín. 700 pb'].sort());
+});
+
 const { findTickers, isMondayEdition, EDITORIAL_LIMITS } = load('./research-editorial-lint');
 const words = n => Array.from({ length: n }, (_, i) => 'palabra' + i).join(' ');
 const base = (body, extra = {}) => ({ market_date: '2026-12-10', published_at: '2026-12-11T11:45:00Z', title: 'Tesis', summary: '', coverage: '', sources: [], charts: [{ ...curve, section: 'Pesos' }], body, briefing: { version: 1, intro: 'x', metrics: [], yesterday: [], today: [], strategyNote: { ...note, market_date: '2026-12-10' } }, ...extra });
@@ -137,7 +220,7 @@ test('A chart whose section does not match a body heading exactly is an orphan',
 });
 
 test('Length is a 600-word reference (800 on Mondays): a warning that never blocks the queue', () => {
-  assert.equal(EDITORIAL_LIMITS.bodyWords.max, 600); assert.equal(EDITORIAL_LIMITS.bodyWords.mondayMax, 800);
+  assert.equal(EDITORIAL_LIMITS.bodyWords.max, 600); assert.equal(EDITORIAL_LIMITS.bodyWords.mondayMax, 800); assert.equal(EDITORIAL_LIMITS.charts.max, 5);
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
   assert.match(prompt, /400–600 palabras \(lunes hasta 800\)/);
   const body = '## Pesos\n\n' + words(700);
@@ -158,10 +241,14 @@ test('Front-page metrics without their change are flagged; with it they pass', (
 
 test('The guide states the 30-day convention and the break-even formula used in the reading', () => {
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /v2\.3/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
+  assert.match(prompt, /v2\.4/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
   // 2,12% to 16/2 (67 days) and 2,46% to 16/7 (217 days) from the 11/12 settlement: 2,61% every 30 days.
   const be = Math.pow(Math.pow(1.0246, 217 / 30) / Math.pow(1.0212, 67 / 30), 30 / 150) - 1;
   assert.equal(Math.round(be * 10000) / 100, 2.61);
+  // REM de noviembre: dic-26..may-27 monthly medians and 23,5% for the next 12 months leave 1,80% a month for jun..nov-27.
+  const covered = [1.9, 1.8, 1.7, 1.8, 1.7, 1.6].reduce((a, m) => a * (1 + m / 100), 1);
+  assert.equal(Math.round((Math.pow(1.235 / covered, 1 / 6) - 1) * 10000) / 100, 1.8);
+  assert.match(prompt, /1,80% por mes de junio a noviembre 2027/);
 });
 
 test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () => {

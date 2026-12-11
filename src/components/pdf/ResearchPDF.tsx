@@ -4,7 +4,7 @@ import path from "node:path";
 import { readFileSync } from "node:fs";
 import { dateTimeART, editionDate, getBriefing, getStrategyNote, researchChartGroups, selectedMacro, numberLabel, plotPoints, shortDate, isDataChart, isPublicSource, printableCharts, CNV_DISCLAIMER, type ResearchEdition, type ResearchChart, type MacroSeries, type StrategyNote, type BriefCard } from "../../lib/research-briefing";
 import { pdfText, pdfParagraph, pdfSections, isAgendaSection } from "../../lib/research-pdf-layout";
-import { dataChartLayout } from "../../lib/research-chart";
+import { dataChartLayout, dataChartHeight, chartKind, pairable } from "../../lib/research-chart";
 export type { ResearchEdition } from "../../lib/research-briefing";
 
 Font.register({ family: "AmautaReport", fonts: [
@@ -78,43 +78,82 @@ function Narrative({ text }: { text: string }) {
 // Editorial chart: tinted panel, title, legend at top right, Amauta palette. Drawn from data
 // with the same geometry as the web (research-chart.ts), so labels and scales match.
 const SERIES = ["#621044", "#231F20", "#8C6A7E", "#B8A9B0"];
-const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11";
+const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11", BAND = "#EADDE4";
 const LABEL_SIZE = 6.6;
 function Legend({ chart }: { chart: ResearchChart }) {
+  const kind = chartKind(chart);
   const items = [
-    ...(chart.kind === "bar" ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={SERIES[i % 4]} strokeWidth={1.6}/><Circle cx={7} cy={3.5} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg> }))),
+    ...(kind === "bar" || kind === "hbar" ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: kind === "timeline"
+      ? <Svg width={14} height={7}><Line x1={7} x2={7} y1={7} y2={3} stroke={SERIES[i % 4]} strokeWidth={1}/><Circle cx={7} cy={3} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg>
+      : <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={SERIES[i % 4]} strokeWidth={1.6}/><Circle cx={7} cy={3.5} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg> }))),
+    ...(kind === "range" ? [{ name: chart.rangeLabel || "Rango esperado", swatch: <Svg width={14} height={7}><Rect x={4} y={0.5} width={6} height={6} fill={BAND} stroke={SERIES[0]} strokeWidth={0.5} strokeDasharray="1.5 1"/></Svg> }] : []),
     ...(chart.references || []).map(r => ({ name: r.label, swatch: <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={REF} strokeWidth={1.4} strokeDasharray="3 2"/></Svg> })),
   ];
   if (!items.length) return null;
-  return <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 10, marginTop: 2, marginBottom: 4 }}>{items.map((it, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>{it.swatch}<Text style={{ fontSize: 6.8, color: MUTED }}>{pdfText(it.name)}</Text></View>)}</View>;
+  return <View style={{ flexDirection: "row", justifyContent: "flex-end", flexWrap: "wrap", gap: 8, marginTop: 1, marginBottom: 2 }}>{items.map((it, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>{it.swatch}<Text style={{ fontSize: 6.8, color: MUTED }}>{pdfText(it.name)}</Text></View>)}</View>;
 }
-function DataChart({ chart, width }: { chart: ResearchChart; width: number }) {
-  const height = Math.round(width * (chart.kind === "bar" ? 0.36 : 0.42)), layout = dataChartLayout(chart, width, height, LABEL_SIZE);
+function DataChart({ chart, width, size = LABEL_SIZE }: { chart: ResearchChart; width: number; size?: number }) {
+  const LABEL_SIZE = size, height = dataChartHeight(chart, width, size), layout = dataChartLayout(chart, width, height, size);
   if (!layout) return null;
   const t = (size: number, fill: string, anchor: "start" | "middle" | "end" = "start", weight = 400) => ({ fontFamily: "AmautaReport", fontSize: size, fill, textAnchor: anchor, fontWeight: weight });
   return <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-    {layout.yTicks.map(y => <React.Fragment key={y.text}><Line x1={layout.plot.left} x2={layout.plot.right} y1={y.at} y2={y.at} stroke={GRID} strokeWidth={0.5}/><Text x={layout.plot.left - 5} y={y.at + 2.2} style={t(6.4, MUTED, "end")}>{pdfText(y.text)}</Text></React.Fragment>)}
-    <Line x1={layout.plot.left} x2={layout.plot.right} y1={layout.zero ?? layout.plot.bottom} y2={layout.zero ?? layout.plot.bottom} stroke={INK} strokeWidth={0.7}/>
-    {layout.xTicks.map((x, i) => <Text key={i} x={x.at} y={layout.plot.bottom + 10} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
-    {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={layout.plot.left} x2={layout.plot.right} y1={r.y} y2={r.y} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
+    {layout.grid.map((g, i) => <Line key={`g${i}`} x1={g.x1} x2={g.x2} y1={g.y1} y2={g.y2} stroke={GRID} strokeWidth={0.5}/>)}
+    {layout.yTicks.map((y, i) => <Text key={`y${i}`} x={layout.plot.left - 5} y={y.at + 2.2} style={t(6.4, layout.kind === "hbar" ? INK : MUTED, "end")}>{pdfText(y.text)}</Text>)}
+    {layout.xTicks.map((x, i) => <Text key={`x${i}`} x={x.at} y={layout.plot.bottom + 10 + (x.dy || 0)} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
+    {layout.events.map((e, i) => <React.Fragment key={`e${i}`}><Line x1={e.line.x1} x2={e.line.x2} y1={e.line.y1} y2={e.line.y2} stroke={MUTED} strokeWidth={0.8} strokeDasharray="2 2"/><Text x={e.label.x} y={e.label.y} style={t(LABEL_SIZE, MUTED, e.label.anchor, 700)}>{pdfText(e.text)}</Text></React.Fragment>)}
+    {layout.bands.map((b, i) => <Rect key={`d${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={BAND} stroke={SERIES[0]} strokeWidth={0.5} strokeDasharray="2 1.5"/>)}
     {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]}/>)}
+    <Line x1={layout.axis.x1} x2={layout.axis.x2} y1={layout.axis.y1} y2={layout.axis.y2} stroke={INK} strokeWidth={0.7}/>
+    {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={r.line.x1} x2={r.line.x2} y1={r.line.y1} y2={r.line.y2} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
+    {layout.stems.map((st, i) => <Line key={`t${i}`} x1={st.x1} x2={st.x2} y1={st.y1} y2={st.y2} stroke={SERIES[0]} strokeWidth={1}/>)}
     {layout.series.map((x, i) => <React.Fragment key={`s${i}`}>
-      {x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
-      {(layout.kind === "curve" || x.points.length <= 24) && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}
+      {x.connect && x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
+      {x.markers && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}
     </React.Fragment>)}
-    {layout.labels.map((l, i) => <Text key={`l${i}`} x={l.x} y={l.y} style={t(LABEL_SIZE, INK, l.anchor)}>{pdfText(l.text)}</Text>)}
+    {layout.labels.map((l, i) => <Text key={`l${i}`} x={l.x} y={l.y} style={t(LABEL_SIZE, l.inverse ? "#FFFFFF" : INK, l.anchor)}>{pdfText(l.text)}</Text>)}
   </Svg>;
 }
-function Figure({ chart, width = 470 }: { chart: ResearchChart; width?: number }) {
+// Two charts of one section that fit half width share a row; the rest go full width.
+// Layout of a section's charts: two narrow charts share a row; a narrow chart alone sits beside
+// the next paragraph; curves and wide charts go full width. Text between rows fills the space a
+// chart leaves when it moves to the next page.
+function groupRows(charts: ResearchChart[]) {
+  const rows: ResearchChart[][] = [];
+  for (let i = 0; i < charts.length; i++) {
+    if (i + 1 < charts.length && isDataChart(charts[i]) && isDataChart(charts[i + 1]) && pairable(charts[i]) && pairable(charts[i + 1])) { rows.push([charts[i], charts[i + 1]]); i++; }
+    else rows.push([charts[i]]);
+  }
+  return rows;
+}
+const ROW = { flexDirection: "row" as const, gap: 8, marginTop: 2, marginBottom: 10 };
+function FigureRow({ row }: { row: ResearchChart[] }) {
+  return row.length === 1 ? <Figure chart={row[0]}/> : <View style={ROW} wrap={false}>{row.map(c => <Figure key={c.id} chart={c} width={231} half grow/>)}</View>;
+}
+function Figures({ charts }: { charts: ResearchChart[] }) { return <>{groupRows(charts).map(row => <FigureRow key={row[0].id} row={row}/>)}</>; }
+function SectionBody({ paragraphs, charts }: { paragraphs: string[]; charts: ResearchChart[] }) {
+  const out: React.ReactNode[] = [];
+  let p = 0;
+  if (paragraphs.length) out.push(<Narrative key="p0" text={paragraphs[p++]}/>);
+  groupRows(charts).forEach(row => {
+    const single = row.length === 1 && isDataChart(row[0]) && pairable(row[0]);
+    if (single && p < paragraphs.length) {
+      out.push(<View key={row[0].id} style={ROW} wrap={false}><View style={{ width: 231 }}><Figure chart={row[0]} width={231} half/></View><View style={{ flex: 1, paddingLeft: 4 }}><Narrative text={paragraphs[p++]}/></View></View>);
+    } else out.push(<FigureRow key={row[0].id} row={row}/>);
+    if (p < paragraphs.length) out.push(<Narrative key={`p${p}`} text={paragraphs[p++]}/>);
+  });
+  while (p < paragraphs.length) out.push(<Narrative key={`p${p}`} text={paragraphs[p++]}/>);
+  return <>{out}</>;
+}
+function Figure({ chart, width = 470, half = false, grow = false }: { chart: ResearchChart; width?: number; half?: boolean; grow?: boolean }) {
   if (isDataChart(chart)) {
-    const inner = width - 24, label = `Elaboración FA Research · datos al ${chart.date.split("-").reverse().join("/")}`;
-    return <View style={{ marginTop: 4, marginBottom: 14, padding: 12, backgroundColor: "#FAF8F9", borderWidth: 0.75, borderColor: "#EAE5E7" }} wrap={false}>
-      <Text style={[s.figureTitle, { marginBottom: 0 }]}>{pdfText(chart.title)}</Text>
+    const inner = width - 20, label = `Elaboración FA Research · datos al ${chart.date.split("-").reverse().join("/")}`;
+    return <View style={{ marginTop: half ? 0 : 2, marginBottom: half ? 0 : 10, padding: 10, backgroundColor: "#FAF8F9", borderWidth: 0.75, borderColor: "#EAE5E7", ...(grow ? { flex: 1 } : {}) }} wrap={false}>
+      <Text style={[s.figureTitle, { marginBottom: 0, fontSize: half ? 8.2 : 9 }]}>{pdfText(chart.title)}</Text>
       <Legend chart={chart}/>
-      <DataChart chart={chart} width={inner}/>
+      <DataChart chart={chart} width={inner} size={half ? 6 : LABEL_SIZE}/>
       {chart.xLabel ? <Text style={[s.caption, { textAlign: "right", marginTop: 0 }]}>{pdfText(chart.xLabel)}</Text> : null}
-      <Text style={[s.caption, { marginTop: 5 }]}>{pdfText(chart.caption)}</Text>
-      {chart.source && isPublicSource(chart.source) ? <Link src={chart.source} style={s.source}>{label}</Link> : <Text style={s.source}>{label}</Text>}
+      <Text style={[s.caption, { marginTop: 3, fontSize: half ? 6.8 : 7.5 }]}>{pdfText(chart.caption)}</Text>
+      {chart.source && isPublicSource(chart.source) ? <Link src={chart.source} style={[s.source, { marginTop: 2 }]}>{label}</Link> : <Text style={[s.source, { marginTop: 2 }]}>{label}</Text>}
     </View>;
   }
   const height = Math.min(440, width * chart.height / chart.width);
@@ -156,13 +195,19 @@ function Bullets({ items }: { items: string[] }) {
 // what would change the view. Two-column grids made readers zigzag between blocks.
 // `closing` (the CNV notice) travels with the last block of the reading: if both do not fit,
 // they move to the next page together and the notice never sits alone on a page.
-function StrategyReading({ note, closing }: { note: StrategyNote; closing?: React.ReactNode }) {
+function PrefRow({ p }: { p: NonNullable<StrategyNote["positioning"]>[number] }) {
+  return <View style={s.tr} wrap={false}><Text style={[s.td, { width: 128, fontWeight: 700 }]}>{pdfText(p.asset)}</Text><View style={{ width: 82 }}><Text style={[s.stance, STANCE_STYLE[p.stance]]}>{p.stance}</Text></View><Text style={[s.td, { width: 88 }]}>{pdfText(p.tenor)}</Text><Text style={[s.td, { flex: 1 }]}>{pdfText(p.why)}</Text></View>;
+}
+function StrategyReading({ note, closing, figures }: { note: StrategyNote; closing?: React.ReactNode; figures?: React.ReactNode }) {
   return <View>
     {note.thesis && <Text style={[s.noteIntro, { marginTop: 4 }]}><Text style={{ fontWeight: 700 }}>La tesis. </Text>{pdfParagraph(note.thesis)}</Text>}
-    {note.positioning?.length ? <View wrap={false}><Text style={s.blockTitle}>Preferencias de trabajo</Text><Text style={[s.caption, { marginTop: 0 }]}>Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.</Text><View style={s.table}>
-      <View style={s.tr}><Text style={[s.th, { width: 128 }]}>CLASE DE ACTIVO</Text><Text style={[s.th, { width: 82 }]}>PREFERENCIA</Text><Text style={[s.th, { width: 88 }]}>PLAZO</Text><Text style={[s.th, { flex: 1 }]}>POR QUÉ</Text></View>
-      {note.positioning.map((p, i) => <View key={i} style={s.tr} wrap={false}><Text style={[s.td, { width: 128, fontWeight: 700 }]}>{pdfText(p.asset)}</Text><View style={{ width: 82 }}><Text style={[s.stance, STANCE_STYLE[p.stance]]}>{p.stance}</Text></View><Text style={[s.td, { width: 88 }]}>{pdfText(p.tenor)}</Text><Text style={[s.td, { flex: 1 }]}>{pdfText(p.why)}</Text></View>)}
-    </View></View> : null}
+    {note.positioning?.length ? <View style={{ marginBottom: 12 }}>
+      <View wrap={false}><Text style={s.blockTitle}>Preferencias de trabajo</Text><Text style={[s.caption, { marginTop: 0 }]}>Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.</Text>
+      <View style={[s.table, { marginBottom: 0 }]}><View style={s.tr}><Text style={[s.th, { width: 128 }]}>CLASE DE ACTIVO</Text><Text style={[s.th, { width: 82 }]}>PREFERENCIA</Text><Text style={[s.th, { width: 88 }]}>PLAZO</Text><Text style={[s.th, { flex: 1 }]}>POR QUÉ</Text></View>
+      <PrefRow p={note.positioning[0]}/></View></View>
+      {note.positioning.slice(1).map((p, i) => <PrefRow key={i} p={p}/>)}
+    </View> : null}
+    {figures}
     {note.scenarios?.length ? <View style={{ marginBottom: 12 }}>
       <View wrap={false}><Text style={s.blockTitle}>Escenarios</Text><View style={[s.table, { marginBottom: 0 }]}>
         <View style={s.tr}><Text style={[s.th, { width: 64 }]}>ESCENARIO</Text><Text style={[s.th, { width: 236 }]}>QUÉ TIENE QUE PASAR</Text><Text style={[s.th, { flex: 1 }]}>QUÉ HACEMOS</Text></View>
@@ -217,16 +262,19 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
       const keepFigureGroup = figures.length===0 && section.paragraphs.join(" ").length<1500;
       return <View key={i} wrap={!keepFigureGroup}>
         {section.title && <Text id={`research-section-${i}`} style={s.sectionHeading} minPresenceAhead={i === 0 ? 260 : lateral ? 190 : 60}><Text style={s.number}>{String(i + 1).padStart(2,"0")}  </Text>{pdfText(section.title)}</Text>}
-        {lateral ? <><View style={s.columns} wrap={false}><View style={s.chartColumn}><Figure chart={figures[0]} width={247}/></View><View style={s.textColumn}>{section.paragraphs.slice(0,2).map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}</View></View>{section.paragraphs.slice(2).map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}</> : <>{section.paragraphs.map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}{figures.map(chart => <Figure key={chart.id} chart={chart}/>)}</>}
+        {lateral ? <><View style={s.columns} wrap={false}><View style={s.chartColumn}><Figure chart={figures[0]} width={247}/></View><View style={s.textColumn}>{section.paragraphs.slice(0,2).map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}</View></View>{section.paragraphs.slice(2).map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}</> : <><SectionBody paragraphs={section.paragraphs} charts={figures}/></>}
       </View>;
     })}
     {charts.filter(chart => !matched.has(chart.section)).map(chart => <Figure key={chart.id} chart={chart}/>)}
     {macro?.series.length ? <><Text style={s.sectionHeading} minPresenceAhead={140}>Macro Lab · contexto con fecha</Text><Text style={s.muted}>Snapshot disponible al publicar: {dateTimeART(macro.generatedAt)} ART. Cada serie conserva su fecha observada; no son cotizaciones en vivo.</Text><View style={s.noteGrid}>{macro.series.map(series => <MacroFigure key={series.id} series={series}/>)}</View>{macro.failures.length > 0 && <Text style={s.caption}>Las series retenidas conservan su fecha y están identificadas.</Text>}</> : null}
     {!note && <Disclaimer/>}
-    </Page>{note && <Page size="A4" style={s.page} wrap><Header edition={edition}/><Footer/>
-      <View style={s.noteStart} minPresenceAhead={180}><Text style={s.label}>NUESTRA LECTURA · FA RESEARCH</Text><Text id="research-strategy" style={s.noteTitle}>{pdfText(note.title)}</Text><Text style={s.muted}>Información al {dateTimeART(note.cutoff)} ART · Cierre {shortDate(edition.market_date)}</Text>{!note.thesis && <Text style={s.noteIntro}>{pdfText(note.intro)}</Text>}</View>
-      <StrategyReading note={note} closing={strategyCharts.length ? undefined : <Disclaimer/>}/>
-      {strategyCharts.map((chart, i) => i === strategyCharts.length - 1 ? <View key={chart.id} wrap={false}><Figure chart={chart}/><Disclaimer/></View> : <Figure key={chart.id} chart={chart}/>)}
-    </Page>}
+    {/* The reading follows the analysis on the same page (bordó rule on top) instead of a forced
+        page break that left the previous page half empty. */}
+    {note && <>
+      <View style={s.noteStart} minPresenceAhead={150}><Text style={s.label}>NUESTRA LECTURA · FA RESEARCH</Text><Text id="research-strategy" style={s.noteTitle}>{pdfText(note.title)}</Text><Text style={s.muted}>Información al {dateTimeART(note.cutoff)} ART · Cierre {shortDate(edition.market_date)}</Text>{!note.thesis && <Text style={s.noteIntro}>{pdfText(note.intro)}</Text>}</View>
+      {/* Charts of the reading go right after the preferences they support; the notice closes the last block. */}
+      <StrategyReading note={note} closing={<Disclaimer/>} figures={strategyCharts.length ? <Figures charts={strategyCharts}/> : null}/>
+    </>}
+    </Page>
   </Document>;
 }

@@ -1,13 +1,18 @@
 // Charts are drawn by Amauta from data, never pasted from other documents:
 // "curve" = tenor/yield points; "line" = a dated series (x is an ISO date);
-// "bar" = one value per category (label). `references` draws dashed levels (e.g. caución).
+// "bar" = one value per category (label); "hbar" = the same, horizontal, for rankings with long
+// names (caución vs. money market funds); "range" = central value with an expected range per
+// category (REM median and percentiles); "timeline" = values on a date axis without a joining
+// line (maturity menu). `references` draws dashed levels (e.g. caución); `events` marks dates
+// (elections, auctions) on dated charts; `annotate` labels the max/min of a line.
 // `origin` only classifies legacy image charts kept in the web archive.
 export type ChartOrigin = "amauta" | "oficial" | "tercero";
-export type DataKind = "curve" | "line" | "bar";
-export type DataPoint = { x?: number | string; y: number; label?: string; highlight?: boolean };
+export type DataKind = "curve" | "line" | "bar" | "hbar" | "range" | "timeline";
+export type DataPoint = { x?: number | string; y: number; label?: string; highlight?: boolean; low?: number; high?: number };
 export type DataSeries = { name: string; points: DataPoint[] };
 export type ChartReference = { value: number; label: string };
-export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[] };
+export type ChartEvent = { date: string; label: string };
+export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[]; events?: ChartEvent[]; annotate?: ("max" | "min")[]; rangeLabel?: string };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
 export type Stance = "Sobreponderar" | "Neutral" | "Subponderar";
 // Positioning is by asset class, tenor and currency. Tickers are rejected (CNV framework).
@@ -48,16 +53,29 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 function validPoint(kind: DataKind, p: DataPoint) {
   if (!p || !Number.isFinite(p.y)) return false;
   if (kind === "curve") return typeof p.x === "number" && Number.isFinite(p.x);
-  if (kind === "line") return typeof p.x === "string" && ISO_DATE.test(p.x) && Number.isFinite(Date.parse(p.x));
+  if (kind === "line" || kind === "timeline") return typeof p.x === "string" && ISO_DATE.test(p.x) && Number.isFinite(Date.parse(p.x));
   return typeof p.label === "string" && p.label.trim().length > 0 && p.label.length <= 40;
 }
+const LIMITS: Record<DataKind, { series: number; points: number }> = { curve: { series: 4, points: 40 }, line: { series: 4, points: 400 }, bar: { series: 1, points: 40 }, hbar: { series: 1, points: 12 }, range: { series: 2, points: 24 }, timeline: { series: 1, points: 24 } };
 export function isDataChart(c: ResearchChart) {
-  const kind = c.kind;
-  if (kind !== "curve" && kind !== "line" && kind !== "bar") return false;
-  const max = kind === "line" ? 400 : 40;
-  return Array.isArray(c.series) && c.series.length > 0 && c.series.length <= (kind === "bar" ? 1 : 4) &&
-    c.series.every(s => s && typeof s.name === "string" && Array.isArray(s.points) && s.points.length > 0 && s.points.length <= max && s.points.every(p => validPoint(kind, p))) &&
-    (c.references === undefined || (Array.isArray(c.references) && c.references.length <= 3 && c.references.every(r => r && Number.isFinite(r.value) && typeof r.label === "string" && r.label.length <= 60)));
+  const kind = c.kind as DataKind;
+  if (!LIMITS[kind]) return false;
+  const lim = LIMITS[kind];
+  if (!(Array.isArray(c.series) && c.series.length > 0 && c.series.length <= lim.series &&
+    c.series.every(s => s && typeof s.name === "string" && Array.isArray(s.points) && s.points.length > 0 && s.points.length <= lim.points && s.points.every(p => validPoint(kind, p))))) return false;
+  if (c.references !== undefined && !(Array.isArray(c.references) && c.references.length <= 3 && c.references.every(r => r && Number.isFinite(r.value) && typeof r.label === "string" && r.label.length <= 60))) return false;
+  // Events only on dated axes; annotations only on lines.
+  if (c.events !== undefined && !((kind === "line" || kind === "timeline") && Array.isArray(c.events) && c.events.length <= 3 && c.events.every(e => e && typeof e.date === "string" && ISO_DATE.test(e.date) && Number.isFinite(Date.parse(e.date)) && typeof e.label === "string" && e.label.trim().length > 0 && e.label.length <= 40))) return false;
+  if (c.annotate !== undefined && !(kind === "line" && Array.isArray(c.annotate) && c.annotate.every(a => a === "max" || a === "min"))) return false;
+  // A range chart needs low <= y <= high on its first series; a second series (observed) has to
+  // use the same categories.
+  if (kind === "range") {
+    const [expected, observed] = c.series;
+    if (!expected.points.every(p => Number.isFinite(p.low) && Number.isFinite(p.high) && (p.low as number) <= p.y && p.y <= (p.high as number))) return false;
+    const cats = new Set(expected.points.map(p => p.label));
+    if (observed && !observed.points.every(p => cats.has(p.label))) return false;
+  }
+  return true;
 }
 export function validCharts(charts: ResearchChart[] = []) {
   return charts.filter(c => isDataChart(c) || (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0)).slice(0, 8);
