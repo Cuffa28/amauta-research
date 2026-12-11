@@ -112,13 +112,16 @@ mismas respuestas.
   y pasada a mensual. Conclusión por tramo: "la fija paga más si la inflación promedio
   queda debajo de X% mensual; el REM espera Y%: preferimos [fija/CER] por Z pp". Usar
   pares de vencimiento parecido y la misma liquidación. Sin certezas: es contra el REM.
-- CAUCIÓN VS MONEY MARKET. La caución se compara con fondos money market (T+0), nunca con
-  plazo fijo ni cuentas remuneradas. Fondos de referencia: Lombard Renta en Pesos y el
-  T+0 de One618 (ex Consultatio), contra los money market de FIMA, FBA, Allaria y
-  Balanz. TNA de los últimos 7 días, misma fecha, de CAFCI o fonditos.ar (los datos del
-  Radar de FCI). El FCI ya rinde neto de honorarios; la caución se compara neta de
-  aranceles si el dato está. Es un piso de tasa para la liquidez, no una recomendación
-  de fondo. Sin dato fechado, no hay comparación ni gráfico.
+- CAUCIÓN VS MONEY MARKET. La caución se compara solo con fondos money market (T+0):
+  nunca con Lecaps, Boncaps ni la curva de tasa fija, ni con plazo fijo o cuentas
+  remuneradas. Tres fondos y su promedio: Lombard Renta en Pesos, el T+0 de One618 (ex
+  Consultatio) y FIMA Premium (Galicia). TNA de los últimos 7 días, misma fecha, de
+  CAFCI o fonditos.ar (los datos del Radar de FCI). En el gráfico `hbar`: los tres
+  fondos, el promedio resaltado y la caución como `references`, con nombres cortos
+  ("Lombard", "One618 T+0", "FIMA Premium", "Promedio"). El FCI ya rinde neto
+  de honorarios; la caución se compara neta de aranceles si el dato está. Es un piso de
+  tasa para la liquidez, no una recomendación de fondo. Sin dato fechado, no hay
+  comparación ni gráfico.
 - DÍAS DE LICITACIÓN DEL TESORO. Comparar cada plazo ofrecido con el bono del mercado
   secundario de vencimiento más cercano, a igual liquidación (interpolar entre los dos
   más cercanos si no hay uno parecido), y no con otros plazos. En "Para nosotros", dar
@@ -153,7 +156,7 @@ GRÁFICOS
   · `bar`: categorías verticales, `{label, y, highlight?}`, admite negativos (IPC por
     componente con el núcleo o el resto resaltado).
   · `hbar`: ranking horizontal con nombres largos, `{label, y, highlight?}`, hasta 12
-    filas (caución vs money market, con la caución como `references`).
+    filas (money market contra caución, con la caución como `references`).
   · `range`: valor central con rango, `{label, y, low, high}` (mediana del REM y
     percentiles 25–75 del Excel de resultados del REM, nunca leídos del gráfico del
     BCRA); segunda serie opcional con el dato observado en las mismas categorías;
@@ -163,8 +166,15 @@ GRÁFICOS
 - `events: [{date, label}]` en `line` y `timeline`, hasta tres: fechas que cambian la
   lectura (elecciones generales del 24/10/2027 según el cronograma oficial, licitación,
   dato del INDEC).
-- `references: [{value, label}]` para niveles de referencia punteados (caución,
-  inflación implícita), en lugar de puntos sueltos.
+- `references: [{value, label}]` para niveles de referencia punteados (inflación de
+  empate, inflación esperada por el REM, techo de la banda), en lugar de puntos
+  sueltos. La caución va como referencia solo en el gráfico de money market; nunca en
+  curvas o vencimientos de tasa fija.
+- Hasta dos gráficos por sección. Dos gráficos de la misma sección que no sean `curve`
+  se imprimen lado a lado: preferir para ellos `bar`, `range`, `line`, `timeline` de
+  hasta 8 vencimientos o `hbar` de hasta 5 filas con nombres de hasta 14 caracteres,
+  con títulos cortos (hasta 60 caracteres). Un gráfico así, solo, va al lado del
+  párrafo siguiente; las curvas van a todo el ancho.
 - `unit` (por defecto "%") y `decimals` (2 en curvas, 1 en el resto).
 - `source`: URL pública del dato original; nunca Gmail, ChatGPT, Drive ni Claude.
 - Macro Lab solo cuando aporte al argumento, con la fecha del dato.
@@ -190,7 +200,8 @@ AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
     estacionales junto al nivel general, con la lectura de la tendencia del núcleo?
 12. Si se compara tasa fija con CER: ¿la inflación esperada sale del último REM, con la
     ventana del CER y la inflación de empate por tramo? Si se habla de caución: ¿se
-    compara con money market y no con plazo fijo?
+    compara solo con money market (tres fondos y su promedio), nunca con Lecaps ni plazo
+    fijo?
 Después exportar la fila candidata a work/edicion.json, correr
   node web/scripts/lint-research-edition.mjs work/edicion.json
 y no encolar si da algún ERROR. Los avisos se corrigen o se registra el motivo.

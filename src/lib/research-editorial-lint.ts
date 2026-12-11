@@ -74,6 +74,9 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   charts.filter(c => !strategyIds.has(c.id) && !headings.has(c.section)).forEach(c => add("error", "grafico-huerfano", `El gráfico ${c.id} tiene section «${c.section}», que no coincide con ningún encabezado del cuerpo (${titles.map(t => `«${t}»`).join(", ")}). Copiar el texto del encabezado carácter por carácter.`));
   const chartTickers = findTickers(charts.flatMap(c => [c.title, c.caption, ...(c.series || []).flatMap(x => [x.name, ...x.points.map(p => p.label || "")]), ...(c.references || []).map(r => r.label), ...(c.events || []).map(e => e.label), c.rangeLabel || ""]).join(" "));
   if (chartTickers.length) add("error", "tickers", `Los gráficos usan tickers (${chartTickers.join(", ")}). Etiquetar por vencimiento («16 feb») o tipo.`);
+  charts.filter(c => c.kind !== "hbar" && (c.references || []).some(r => /cauci/i.test(r.label))).forEach(c => add("error", "caucion", `El gráfico ${c.id} usa la caución como referencia. La caución se compara solo con fondos money market (gráfico hbar), nunca con la curva de tasa fija.`));
+  const perSection = new Map<string, number>(); charts.filter(c => !strategyIds.has(c.id)).forEach(c => perSection.set(c.section, (perSection.get(c.section) || 0) + 1));
+  [...perSection].filter(([, n]) => n > 2).forEach(([sec, n]) => add("aviso", "graficos", `La sección «${sec}» tiene ${n} gráficos; el máximo es dos por sección.`));
   const images = charts.filter(c => !isDataChart(c));
   if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva gráficos dibujados por Amauta con datos: kind "curve", "line" o "bar".`);
   if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");

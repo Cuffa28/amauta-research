@@ -172,6 +172,24 @@ test('Timeline: stems from the axis, event marker inside the plot, labels never 
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) assert.ok(!boxesOverlap(boxes[i], boxes[j]));
 });
 
+test('Caución is a reference only against money market funds, never on the fixed-rate curve', () => {
+  const body = '## Pesos\n\n' + 'palabra '.repeat(450);
+  const ed = { market_date: '2026-12-10', title: 't', summary: 's', body, coverage: '', sources: [], charts: [{ ...menu, section: 'Pesos' }, { ...mm, section: 'Pesos' }] };
+  const r = lintEdition(ed).filter(f => f.rule === 'caucion');
+  assert.equal(r.length, 1); assert.match(r[0].detail, /menu/);
+  assert.equal(lintEdition({ ...ed, charts: [{ ...mm, section: 'Pesos' }] }).filter(f => f.rule === 'caucion').length, 0);
+});
+
+test('Narrow charts stay readable: category labels that collide drop a row', () => {
+  const { pairable, dataChartHeight } = load('./research-chart');
+  const bar = { ...curve, kind: 'bar', series: [{ name: 'IPCBA', points: ['Estacionales', 'Bienes', 'Nivel general', 'Resto IPCBA', 'Servicios', 'Regulados'].map((label, i) => ({ label, y: i - 2 })) }] };
+  const l = dataChartLayout(bar, 211, dataChartHeight(bar, 211, 6), 6);
+  const ticks = l.xTicks;
+  for (let i = 1; i < ticks.length; i++) if (!ticks[i].dy && !ticks[i - 1].dy) assert.ok(ticks[i].at - ticks[i - 1].at > 0);
+  assert.ok(ticks.some(t => t.dy > 0));
+  assert.ok(pairable(bar) && pairable(rem) && pairable(menu) && !pairable(lecaps));
+});
+
 test('Annotated line labels max and min besides the last value', () => {
   const line = { ...curve, kind: 'line', decimals: 0, unit: ' pb', annotate: ['max', 'min'], series: [{ name: 'Riesgo país', points: [1100, 1300, 900, 700, 800].map((y, i) => ({ x: `2026-0${i + 4}-01`, y })) }] };
   const l = dataChartLayout(line, 446, 187, 6.6);

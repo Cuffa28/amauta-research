@@ -107,7 +107,20 @@ export function dataChartHeight(chart: ResearchChart, width: number, size: numbe
     const rows = chart.series?.[0]?.points?.length || 1;
     return Math.round(Math.max(width * 0.22, rows * size * 3.1 + size * 3 + (chart.references?.length ? size * 1.8 : 0)));
   }
-  return Math.round(width * (kind === "bar" ? 0.36 : kind === "timeline" ? 0.38 : 0.42));
+  // Compact so two figures and their text fit a page; narrow (side-by-side) charts get taller.
+  const ratio = kind === "bar" ? 0.3 : kind === "timeline" ? 0.32 : 0.36;
+  return Math.round(width * (width < 300 ? ratio + 0.16 : ratio));
+}
+// Charts that can share a row with another one in the PDF.
+export function pairable(chart: ResearchChart) {
+  const kind = chartKind(chart), n = Math.max(0, ...(chart.series || []).map(x => x.points?.length || 0));
+  return kind === "bar" || kind === "range" || kind === "line" || (kind === "timeline" && n <= 8) || (kind === "hbar" && n <= 5 && (chart.series?.[0]?.points || []).every(p => (p.label || "").length <= 14));
+}
+// A category label that would touch the previous one drops a row.
+function stagger(ticks: { at: number; text: string; dy?: number }[], size: number) {
+  let lastRight = -Infinity, lastDy = 0;
+  return ticks.map(t => { const w = textWidth(t.text, size), left = t.at - w / 2;
+    const dy = left < lastRight + 3 && lastDy === 0 ? size * 1.2 : 0; if (dy === 0 || left >= lastRight + 3) lastRight = t.at + w / 2; lastDy = dy; return { ...t, dy }; });
 }
 
 // About five month ticks between two instants, ending on the last month.
@@ -163,7 +176,8 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
   const yStep = niceStep(Math.max(...ys) - Math.min(...ys) || 1);
   const y0 = Math.floor(Math.min(...ys) / yStep) * yStep, y1 = Math.ceil(Math.max(...ys) / yStep) * yStep + (kind === "bar" || kind === "timeline" ? yStep * 0.3 : 0) || y0 + yStep;
   const td = tickDecimals(yStep), tickText = (v: number) => fmt(v, td);
-  const pad = { l: Math.max(...[y0, y1].map(v => textWidth(tickText(v), size))) + 8, r: 10, t: 8 + (events.length ? hh + 4 : 0), b: size * (kind === "timeline" ? 3.6 : 2.4) };
+  const pad = { l: Math.max(...[y0, y1].map(v => textWidth(tickText(v), size))) + 8, r: 10, t: 8 + (events.length ? hh + 4 : 0), b: size * 2.4 };
+  if (kind === "timeline" || (categorical && (() => { const n = series[0].points.length, band = (width - pad.l - pad.r) / n; return series[0].points.some(p => textWidth(p.label || "", size) > band - 3); })())) pad.b = size * 3.6;
   const plot = { left: pad.l, right: width - pad.r, top: pad.t, bottom: height - pad.b };
   const sy = (y: number) => plot.bottom - (y - y0) / (y1 - y0 || 1) * (plot.bottom - plot.top);
   const yTicks: ChartLayout["yTicks"] = [];
@@ -174,7 +188,7 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
   const pointText: { cx: number; cy: number; text: string }[] = [];
   if (categorical) {
     const cats = series[0].points.map(p => p.label || ""), band = (plot.right - plot.left) / cats.length, at = (label?: string) => plot.left + band * (Math.max(0, cats.indexOf(label || "")) + 0.5);
-    xTicks = cats.map(c => ({ at: at(c), text: c }));
+    xTicks = stagger(cats.map(c => ({ at: at(c), text: c })), size);
     if (kind === "bar") {
       const w = Math.min(band * 0.62, 46);
       bars = series[0].points.map(p => { const cx = at(p.label), top = sy(Math.max(0, p.y)), bottom = sy(Math.min(0, p.y));
@@ -198,10 +212,8 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
     placedSeries = series.map(s => ({ name: s.name, connect: kind !== "timeline", markers: kind !== "line" || s.points.length <= 24, points: [...s.points].sort((a, b) => toX(a) - toX(b)).map(p => ({ ...p, cx: sx(toX(p)), cy: sy(p.y) })) }));
     if (kind === "timeline") {
       stems = placedSeries.flatMap(s => s.points.map(p => ({ x1: p.cx, y1: plot.bottom, x2: p.cx, y2: p.cy })));
-      // The axis names each maturity; a label that would touch the previous one drops a row.
-      let lastRight = -Infinity, lastDy = 0;
-      xTicks = placedSeries[0].points.filter(p => p.label).map(p => { const w = textWidth(p.label as string, size), left = p.cx - w / 2;
-        const dy = left < lastRight + 3 && lastDy === 0 ? size * 1.2 : 0; if (dy === 0 || left >= lastRight + 3) lastRight = p.cx + w / 2; lastDy = dy; return { at: p.cx, text: p.label as string, dy }; });
+      // The axis names each maturity.
+      xTicks = stagger(placedSeries[0].points.filter(p => p.label).map(p => ({ at: p.cx, text: p.label as string })), size);
     }
   }
   // What gets a value label: every point of a curve, a timeline and a range chart; the last value
@@ -245,9 +257,27 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
   });
   let labels: PlacedLabel[];
   if (kind === "bar") labels = bars.map(b => { const text = fixed(b.value, vd) + unit, w = textWidth(text, size), y = b.negative ? b.y + b.h + size + 1 : b.y - 3; return { text, x: b.x + b.w / 2, y, anchor: "middle" as const, box: { x: b.x + b.w / 2 - w / 2, y: y - size, w, h: size } }; });
-  else if (kind === "range") labels = placedSeries.flatMap((s, si) => s.points.map(p => { const text = fmt(p.y, vd), w = textWidth(text, size), half = Math.min((plot.right - plot.left) / series[0].points.length * 0.4, size * 2.4) / 2, y = p.cy + size * 0.36;
-    // Central value to the right of the band; a second series (observed) to the left.
-    return si === 0 ? { text, x: p.cx + half + 3, y, anchor: "start" as const, box: { x: p.cx + half + 3, y: y - size, w, h: hh } } : { text, x: p.cx - half - 3, y, anchor: "end" as const, box: { x: p.cx - half - 3 - w, y: y - size, w, h: hh } }; }));
+  else if (kind === "range") {
+    // Each value tries: right of its band, left of it, above the band, below it; keeps the first
+    // spot clear of the joining lines, the bands and the labels already placed.
+    const placed: PlacedLabel[] = [], segs = placedSeries.flatMap(x => segmentBoxes(x.points));
+    placedSeries.forEach((ser, si) => ser.points.forEach((p, i) => {
+      const text = fmt(p.y, vd), w = textWidth(text, size), band = bands[series[0].points.findIndex(q => q.label === p.label)] || bands[i], half = band.w / 2, y = p.cy + size * 0.36;
+      const spots: PlacedLabel[] = [
+        { text, x: p.cx + half + 3, y, anchor: "start", box: { x: p.cx + half + 3, y: y - size, w, h: hh } },
+        { text, x: p.cx - half - 3, y, anchor: "end", box: { x: p.cx - half - 3 - w, y: y - size, w, h: hh } },
+        { text, x: p.cx, y: band.y - 3, anchor: "middle", box: { x: p.cx - w / 2, y: band.y - 3 - size, w, h: hh } },
+        { text, x: p.cx, y: band.y + band.h + size + 1, anchor: "middle", box: { x: p.cx - w / 2, y: band.y + band.h + 1, w, h: hh } },
+      ];
+      if (si > 0) spots.unshift(spots.splice(1, 1)[0]);
+      const obstacles = [...segs, ...bands, ...placed.map(l => l.box), ...references.map(r => r.label.box)];
+      const inside = (c: Box) => c.x >= plot.left && c.x + c.w <= plot.right + 2 && c.y >= plot.top - 2 && c.y + c.h <= plot.bottom ? 0 : 1e6;
+      let best = spots[0], bestCost = Infinity;
+      for (const c of spots) { const k = cost(c.box, obstacles) + inside(c.box); if (k === 0) { best = c; break; } if (k < bestCost) { best = c; bestCost = k; } }
+      placed.push(best);
+    }));
+    labels = placed;
+  }
   else labels = placeLabels(pointText, plot, size, [
     ...references.flatMap(r => [r.label.box, { x: plot.left, y: r.y - 1.5, w: plot.right - plot.left, h: 3 }]),
     ...placedSeries.filter(x => x.connect).flatMap(x => segmentBoxes(x.points)), ...stemBoxes, ...eventBoxes,
