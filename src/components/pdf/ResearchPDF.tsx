@@ -21,18 +21,20 @@ const s = StyleSheet.create({
   label: { fontSize: 7.4, letterSpacing: 1.1, color: "#621044", fontWeight: 700 },
   muted: { fontSize: 7.5, color: "#756D71", lineHeight: 1.4 },
   title: { fontSize: 26, fontWeight: 700, lineHeight: 1.14, marginTop: 7, marginBottom: 17, maxWidth: 490 },
-  opening: { flexDirection: "row", gap: 22, marginBottom: 22 },
-  rail: { width: 121, borderRightWidth: 1, borderRightColor: "#DDD5D9", paddingRight: 16 },
+  // The rail is pinned to the first page; the overview flows on its own, so when the opening
+  // is long it continues on the next page instead of jumping there whole.
+  opening: { position: "relative", marginBottom: 22 },
+  rail: { position: "absolute", left: 0, top: 0, width: 121, borderRightWidth: 1, borderRightColor: "#DDD5D9", paddingRight: 16 },
   railLink: { fontSize: 8.5, lineHeight: 1.35, color: "#231F20", textDecoration: "none", borderBottomWidth: 1, borderBottomColor: "#EAE5E7", paddingVertical: 8 },
   railSignature: { marginTop: 19, paddingTop: 10, borderTopWidth: 2, borderTopColor: "#F3CF11" },
-  overview: { width: 372 },
-  lead: { fontSize: 13, lineHeight: 1.42, marginBottom: 14, color: "#231F20" },
-  metrics: { flexDirection: "row", flexWrap: "wrap", borderTopWidth: 1, borderTopColor: "#DDD5D9", marginBottom: 15 },
-  metric: { width: "50%", paddingTop: 8, paddingBottom: 9, paddingRight: 12, borderBottomWidth: 1, borderBottomColor: "#DDD5D9" },
+  overview: { marginLeft: 143, width: 372 },
+  lead: { fontSize: 12.5, lineHeight: 1.4, marginBottom: 10, color: "#231F20" },
+  metrics: { flexDirection: "row", flexWrap: "wrap", borderTopWidth: 1, borderTopColor: "#DDD5D9", marginBottom: 12 },
+  metric: { width: "50%", paddingTop: 6, paddingBottom: 6, paddingRight: 12, borderBottomWidth: 1, borderBottomColor: "#DDD5D9" },
   metricLabel: { fontSize: 7.5, color: "#756D71" },
-  value: { fontSize: 19, fontWeight: 700, lineHeight: 1.2, marginTop: 3, marginBottom: 3 },
-  agendaItem: { paddingTop: 7, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: "#EAE5E7" },
-  agendaTitle: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3, marginBottom: 3 },
+  value: { fontSize: 18, fontWeight: 700, lineHeight: 1.15, marginTop: 2, marginBottom: 2 },
+  agendaItem: { paddingTop: 5, paddingBottom: 5, borderBottomWidth: 1, borderBottomColor: "#EAE5E7" },
+  agendaTitle: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3, marginBottom: 1 },
   agendaText: { fontSize: 8.5, lineHeight: 1.4, color: "#51494D" },
   sectionHeading: { fontSize: 15, fontWeight: 700, lineHeight: 1.25, marginTop: 12, marginBottom: 11, color: "#231F20" },
   number: { color: "#621044", fontSize: 10, fontWeight: 700 },
@@ -54,9 +56,9 @@ const s = StyleSheet.create({
   macro: { width: 247, marginTop: 12, paddingTop: 9, borderTopWidth: 1, borderTopColor: "#DDD5D9" },
   macroValue: { fontSize: 17, fontWeight: 700, marginTop: 4 },
   range: { flexDirection: "row", justifyContent: "space-between", fontSize: 7, color: "#756D71" },
-  thesisBox: { marginTop: 2, marginBottom: 15, paddingVertical: 9, paddingHorizontal: 11, borderLeftWidth: 3, borderLeftColor: "#621044", backgroundColor: "#F8F5F6" },
-  thesisText: { fontSize: 9.5, lineHeight: 1.42, marginTop: 4 },
-  agendaGroup: { fontSize: 7.4, letterSpacing: 1.1, color: "#756D71", fontWeight: 700, marginTop: 10 },
+  thesisBox: { marginTop: 0, marginBottom: 12, paddingVertical: 7, paddingHorizontal: 10, borderLeftWidth: 3, borderLeftColor: "#621044", backgroundColor: "#F8F5F6" },
+  thesisText: { fontSize: 9.5, lineHeight: 1.38, marginTop: 3 },
+  agendaGroup: { fontSize: 7.4, letterSpacing: 1.1, color: "#756D71", fontWeight: 700, marginTop: 7 },
   table: { borderTopWidth: 1, borderTopColor: "#231F20", marginTop: 6, marginBottom: 12 },
   tr: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: "#EAE5E7", paddingVertical: 4 },
   th: { fontSize: 7.4, fontWeight: 700, color: "#621044", letterSpacing: 0.4 },
@@ -204,16 +206,17 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
         <Text id="research-agenda" style={s.label}>AGENDA</Text>
         {today.length > 0 && <><Text style={s.agendaGroup}>HOY · {shortDate(publication)}</Text>{today.map((card,i) => <AgendaCard key={i} card={card}/>)}</>}
         {upcoming.length > 0 && <><Text style={s.agendaGroup}>PRÓXIMOS DÍAS</Text>{upcoming.map((card,i) => <AgendaCard key={i} card={card}/>)}</>}
-        {centralCards.length>0&&<View style={{marginTop:16}}><Text style={s.label}>LO CENTRAL</Text>{centralCards.map((card,i)=><View key={i} style={{marginTop:9}}><Text style={s.agendaTitle}>{pdfText(card.title)}</Text><Text style={s.agendaText}>{pdfText(card.text)}</Text></View>)}</View>}
+        {centralCards.length>0&&<View style={{marginTop:11}}><Text style={s.label} minPresenceAhead={40}>LO CENTRAL</Text>{centralCards.map((card,i)=><Text key={i} style={[s.agendaText,{marginTop:4}]} wrap={false}><Text style={{fontWeight:700,color:"#231F20"}}>{pdfText(card.title)}. </Text>{pdfText(card.text)}</Text>)}</View>}
       </View>
     </View>
-    </Page><Page size="A4" style={s.page} wrap><Header edition={edition}/><Footer/>
+    {/* No forced page break: when the opening runs long, the analysis continues right after it
+        instead of leaving a near-empty page. The first section needs room or it moves to the next page. */}
     {sections.map((section,i) => {
       const figures = charts.filter(chart => chart.section === section.title);
       const lateral = figures.length === 1 && !isDataChart(figures[0]) && figures[0].width / figures[0].height >= 1.8 && section.paragraphs.slice(0,2).join(" ").length <= 1100;
       const keepFigureGroup = figures.length===0 && section.paragraphs.join(" ").length<1500;
       return <View key={i} wrap={!keepFigureGroup}>
-        {section.title && <Text id={`research-section-${i}`} style={s.sectionHeading} minPresenceAhead={lateral ? 190 : 60}><Text style={s.number}>{String(i + 1).padStart(2,"0")}  </Text>{pdfText(section.title)}</Text>}
+        {section.title && <Text id={`research-section-${i}`} style={s.sectionHeading} minPresenceAhead={i === 0 ? 260 : lateral ? 190 : 60}><Text style={s.number}>{String(i + 1).padStart(2,"0")}  </Text>{pdfText(section.title)}</Text>}
         {lateral ? <><View style={s.columns} wrap={false}><View style={s.chartColumn}><Figure chart={figures[0]} width={247}/></View><View style={s.textColumn}>{section.paragraphs.slice(0,2).map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}</View></View>{section.paragraphs.slice(2).map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}</> : <>{section.paragraphs.map((paragraph,j) => <Narrative key={j} text={paragraph}/>)}{figures.map(chart => <Figure key={chart.id} chart={chart}/>)}</>}
       </View>;
     })}
