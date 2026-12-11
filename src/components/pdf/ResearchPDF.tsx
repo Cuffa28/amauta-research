@@ -1,10 +1,10 @@
 import React from "react";
-import { Document, Page, Text, View, Image, StyleSheet, Svg, Polyline, Circle, Line, Link, Font } from "@react-pdf/renderer";
+import { Document, Page, Text, View, Image, StyleSheet, Svg, Polyline, Circle, Line, Rect, Link, Font } from "@react-pdf/renderer";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { dateTimeART, editionDate, getBriefing, getStrategyNote, researchChartGroups, selectedMacro, numberLabel, plotPoints, shortDate, isDataChart, isPublicSource, printableCharts, CNV_DISCLAIMER, type ResearchEdition, type ResearchChart, type MacroSeries, type StrategyNote, type BriefCard } from "../../lib/research-briefing";
 import { pdfText, pdfParagraph, pdfSections, isAgendaSection } from "../../lib/research-pdf-layout";
-import { curveLayout } from "../../lib/research-chart";
+import { dataChartLayout } from "../../lib/research-chart";
 export type { ResearchEdition } from "../../lib/research-briefing";
 
 Font.register({ family: "AmautaReport", fonts: [
@@ -73,35 +73,53 @@ function Narrative({ text }: { text: string }) {
   const value = pdfParagraph(text), lead = value.match(/^(.{25,170}?[.!?])\s+([\s\S]*)$/);
   return <Text style={s.paragraph} orphans={3} widows={3}>{lead ? <><Text style={{ fontWeight: 700 }}>{lead[1]}</Text>{" "}{lead[2]}</> : value}</Text>;
 }
-const SERIES = [{ fill: "#621044", stroke: "#621044" }, { fill: "#F3CF11", stroke: "#231F20" }, { fill: "#231F20", stroke: "#231F20" }, { fill: "#FFFFFF", stroke: "#621044" }];
-const pct = (v: number) => numberLabel(v).replace(/(,\d)\d+$/, "$1") + "%";
-function CurveFigure({ chart, width }: { chart: ResearchChart; width: number }) {
-  const height = Math.round(width * 0.4), layout = curveLayout(chart.series || [], width, height);
+// Editorial chart: tinted panel, title, legend at top right, Amauta palette. Drawn from data
+// with the same geometry as the web (research-chart.ts), so labels and scales match.
+const SERIES = ["#621044", "#231F20", "#8C6A7E", "#B8A9B0"];
+const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11";
+const LABEL_SIZE = 6.6;
+function Legend({ chart }: { chart: ResearchChart }) {
+  const items = [
+    ...(chart.kind === "bar" ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={SERIES[i % 4]} strokeWidth={1.6}/><Circle cx={7} cy={3.5} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg> }))),
+    ...(chart.references || []).map(r => ({ name: r.label, swatch: <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={REF} strokeWidth={1.4} strokeDasharray="3 2"/></Svg> })),
+  ];
+  if (!items.length) return null;
+  return <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 10, marginTop: 2, marginBottom: 4 }}>{items.map((it, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>{it.swatch}<Text style={{ fontSize: 6.8, color: MUTED }}>{pdfText(it.name)}</Text></View>)}</View>;
+}
+function DataChart({ chart, width }: { chart: ResearchChart; width: number }) {
+  const height = Math.round(width * (chart.kind === "bar" ? 0.36 : 0.42)), layout = dataChartLayout(chart, width, height, LABEL_SIZE);
   if (!layout) return null;
-  const axis = { fontFamily: "AmautaReport", fontSize: 6.5, fill: "#756D71" } as const;
-  return <View>
-    <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-      {layout.yTicks.map(t => <React.Fragment key={`y${t.v}`}><Line x1={layout.plot.left} x2={layout.plot.right} y1={t.at} y2={t.at} stroke="#EAE5E7" strokeWidth={0.6}/><Text x={layout.plot.left - 4} y={t.at + 2} style={{ ...axis, textAnchor: "end" }}>{pct(t.v)}</Text></React.Fragment>)}
-      {layout.xTicks.map(t => <Text key={`x${t.v}`} x={t.at} y={layout.plot.bottom + 10} style={{ ...axis, textAnchor: "middle" }}>{numberLabel(t.v)}</Text>)}
-      <Line x1={layout.plot.left} x2={layout.plot.right} y1={layout.plot.bottom} y2={layout.plot.bottom} stroke="#231F20" strokeWidth={0.8}/>
-      {layout.series.map((pts, i) => <React.Fragment key={i}>
-        {pts.length > 1 && <Polyline points={pts.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4].stroke} strokeWidth={0.8} strokeOpacity={0.45}/>}
-        {pts.map((p, j) => <React.Fragment key={j}><Circle cx={p.cx} cy={p.cy} r={2.8} fill={SERIES[i % 4].fill} stroke={SERIES[i % 4].stroke} strokeWidth={0.8}/>{p.label && <Text x={p.cx + 4} y={p.cy - 4} style={{ fontFamily: "AmautaReport", fontSize: 6.3, fill: "#231F20" }}>{pdfText(p.label)}</Text>}</React.Fragment>)}
-      </React.Fragment>)}
-    </Svg>
-    <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 2 }}>
-      <Text style={s.caption}>{pdfText(chart.xLabel || "")}</Text>
-      {(chart.series || []).length > 1 && <View style={{ flexDirection: "row", gap: 10 }}>{(chart.series || []).map((x, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}><Svg width={7} height={7}><Circle cx={3.5} cy={3.5} r={2.8} fill={SERIES[i % 4].fill} stroke={SERIES[i % 4].stroke} strokeWidth={0.8}/></Svg><Text style={s.caption}>{pdfText(x.name)}</Text></View>)}</View>}
-    </View>
-  </View>;
+  const t = (size: number, fill: string, anchor: "start" | "middle" | "end" = "start", weight = 400) => ({ fontFamily: "AmautaReport", fontSize: size, fill, textAnchor: anchor, fontWeight: weight });
+  return <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+    {layout.yTicks.map(y => <React.Fragment key={y.text}><Line x1={layout.plot.left} x2={layout.plot.right} y1={y.at} y2={y.at} stroke={GRID} strokeWidth={0.5}/><Text x={layout.plot.left - 5} y={y.at + 2.2} style={t(6.4, MUTED, "end")}>{pdfText(y.text)}</Text></React.Fragment>)}
+    <Line x1={layout.plot.left} x2={layout.plot.right} y1={layout.zero ?? layout.plot.bottom} y2={layout.zero ?? layout.plot.bottom} stroke={INK} strokeWidth={0.7}/>
+    {layout.xTicks.map((x, i) => <Text key={i} x={x.at} y={layout.plot.bottom + 10} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
+    {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={layout.plot.left} x2={layout.plot.right} y1={r.y} y2={r.y} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
+    {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]} stroke={b.highlight ? INK : SERIES[0]} strokeWidth={b.highlight ? 0.6 : 0}/>)}
+    {layout.series.map((x, i) => <React.Fragment key={`s${i}`}>
+      {x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
+      {(layout.kind === "curve" || x.points.length <= 24) && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}
+    </React.Fragment>)}
+    {layout.labels.map((l, i) => <Text key={`l${i}`} x={l.x} y={l.y} style={t(LABEL_SIZE, INK, l.anchor)}>{pdfText(l.text)}</Text>)}
+  </Svg>;
 }
 function Figure({ chart, width = 470 }: { chart: ResearchChart; width?: number }) {
-  const data = isDataChart(chart), height = data ? 0 : Math.min(440, width * chart.height / chart.width);
-  const label = data ? `Elaboración FA Research · ${chart.date}` : `${chart.page ? "Original" : "Datos de referencia"} · ${chart.date}${chart.page ? ` · p. ${chart.page}` : ""}`;
+  if (isDataChart(chart)) {
+    const inner = width - 24, label = `Elaboración FA Research · datos al ${chart.date.split("-").reverse().join("/")}`;
+    return <View style={{ marginTop: 4, marginBottom: 14, padding: 12, backgroundColor: "#FAF8F9", borderWidth: 0.75, borderColor: "#EAE5E7" }} wrap={false}>
+      <Text style={[s.figureTitle, { marginBottom: 0 }]}>{pdfText(chart.title)}</Text>
+      <Legend chart={chart}/>
+      <DataChart chart={chart} width={inner}/>
+      {chart.xLabel ? <Text style={[s.caption, { textAlign: "right", marginTop: 0 }]}>{pdfText(chart.xLabel)}</Text> : null}
+      <Text style={[s.caption, { marginTop: 5 }]}>{pdfText(chart.caption)}</Text>
+      {chart.source && isPublicSource(chart.source) ? <Link src={chart.source} style={s.source}>{label}</Link> : <Text style={s.source}>{label}</Text>}
+    </View>;
+  }
+  const height = Math.min(440, width * chart.height / chart.width);
   return <View style={s.figure} wrap={false}><Text style={s.figureTitle}>{pdfText(chart.title)}</Text>
-    {data ? <CurveFigure chart={chart} width={width}/> : <Image src={chart.image} style={[s.image, { height, width: height * chart.width / chart.height }]} />}
+    <Image src={chart.image} style={[s.image, { height, width: height * chart.width / chart.height }]} />
     <Text style={s.caption}>{pdfText(chart.caption)}</Text>
-    {chart.source && isPublicSource(chart.source) ? <Link src={chart.source} style={s.source}>{label}</Link> : <Text style={s.source}>{label}</Text>}
+    {chart.source && isPublicSource(chart.source) ? <Link src={chart.source} style={s.source}>{`${chart.page ? "Original" : "Datos de referencia"} · ${chart.date}${chart.page ? ` · p. ${chart.page}` : ""}`}</Link> : null}
   </View>;
 }
 function Header({ edition }: { edition: ResearchEdition }) {

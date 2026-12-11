@@ -77,13 +77,16 @@ devaluación implícita en futuros vs tasa fija; diferencial de legislación en 
 Verificá cada cálculo y dejá la fórmula en `sources` como "Comparación derivada".
 
 GRÁFICOS
-- No pegues capturas de brokers ni de research de terceros: tienen su logo, sus contactos
-  y restricciones de uso. El PDF no las imprime.
-- Graficá datos con `kind: "curve"`: `{id, kind:"curve", section, title, caption,
-  source, date, xLabel, series:[{name, points:[{x, y, label}]}]}`. Ejemplo: tasa efectiva
-  mensual por meses al vencimiento, con la caución como punto de referencia. Etiquetá con
-  el mes de vencimiento, no con el ticker.
-- Estadísticas oficiales (INDEC, BCRA, Estadística Ciudad) se pueden recortar, con
-  `origin: "oficial"`, pero preferí redibujarlas.
-- `source` siempre una URL pública. Nunca enlaces de Gmail, ChatGPT, Drive o Claude.
+- Todos los gráficos los dibuja Amauta con datos. Nunca imágenes: ni capturas de brokers
+  ni recortes de PDFs oficiales. El control marca error y el PDF no imprime imágenes.
+- `kind: "curve"` (plazo / rendimiento): `series:[{name, points:[{x, y, label}]}]`.
+  Etiquetá con la fecha de vencimiento ("16 feb"), no con el ticker; el valor se agrega solo.
+- `kind: "line"` (serie temporal): `points:[{x:"2026-10-01", y}]`; se etiqueta el último
+  valor y los puntos que traigan `label`.
+- `kind: "bar"` (un valor por categoría): `points:[{label, y, highlight?}]`; admite
+  negativos. Ej.: IPCBA del mes por componente, con el nivel general destacado.
+- `references:[{value, label}]` dibuja niveles de referencia punteados (caución, inflación
+  implícita). Úsalo en lugar de puntos sueltos.
+- `unit` (por defecto "%") y `decimals` (2 en curvas, 1 en el resto).
+- `source` siempre una URL pública del dato original. Nunca Gmail, ChatGPT, Drive o Claude.
 ```

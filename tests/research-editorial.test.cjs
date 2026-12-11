@@ -12,7 +12,7 @@ function load(name) {
   return mod.exports;
 }
 const { chartOrigin, printableCharts, isPublicSource, validCharts, getStrategyNote, CNV_DISCLAIMER } = load('./research-briefing');
-const { curveLayout, niceStep } = load('./research-chart');
+const { dataChartLayout, niceStep, fixed } = load('./research-chart');
 const { lintEdition } = load('./research-editorial-lint');
 const { isAgendaSection } = load('./research-pdf-layout');
 
@@ -20,11 +20,10 @@ const png = 'data:image/png;base64,AAAA';
 const capture = (id, source) => ({ id, source, image: png, width: 1200, height: 600, title: id, caption: '', date: '2026-12-10', page: 9, section: '' });
 const curve = { id: 'fa-curve', kind: 'curve', title: 'Tasa fija', caption: '', source: 'https://www.byma.com.ar/', date: '2026-12-10', page: 0, image: '', width: 0, height: 0, section: '', series: [{ name: 'Lecaps', points: [{ x: 2.2, y: 2.12, label: 'feb-27' }, { x: 7.2, y: 2.46, label: 'jul-27' }] }] };
 
-test('Broker captures are kept in the web archive but never printed in the PDF', () => {
+test('The PDF prints only charts drawn from data, never images (brokers or official PDFs)', () => {
   const charts = [capture('ppi', 'https://cdn1.portfoliopersonal.com/Attachs/24907.pdf'), capture('ipcba', 'https://www.estadisticaciudad.gob.ar/x.pdf'), curve];
   assert.deepEqual(charts.map(chartOrigin), ['tercero', 'oficial', 'amauta']);
-  assert.deepEqual(printableCharts(charts).map(c => c.id), ['ipcba', 'fa-curve']);
-  assert.equal(chartOrigin({ ...capture('x', 'https://cdn1.portfoliopersonal.com/a.pdf'), origin: 'oficial' }), 'oficial');
+  assert.deepEqual(printableCharts(charts).map(c => c.id), ['fa-curve']);
 });
 
 test('Private links (Gmail, ChatGPT, Drive) are never treated as public sources', () => {
@@ -33,19 +32,50 @@ test('Private links (Gmail, ChatGPT, Drive) are never treated as public sources'
   assert.equal(chartOrigin(capture('gmail', 'https://mail.google.com/mail/u/#all/1')), 'tercero');
 });
 
-test('Amauta data charts are valid without an image; malformed series are rejected', () => {
-  assert.deepEqual(validCharts([curve]).map(c => c.id), ['fa-curve']);
-  assert.deepEqual(validCharts([{ ...curve, series: [{ name: 'x', points: [{ x: 'a', y: 1 }] }] }]), []);
-  assert.deepEqual(validCharts([{ ...curve, series: [] }]), []);
+test('Data charts of every kind validate; malformed ones are rejected', () => {
+  const line = { ...curve, id: 'l', kind: 'line', series: [{ name: 'IPC', points: [{ x: '2026-09-01', y: 1.9 }, { x: '2026-10-01', y: 2.2 }] }] };
+  const bar = { ...curve, id: 'b', kind: 'bar', series: [{ name: 'IPCBA', points: [{ label: 'Estacionales', y: -4.4 }, { label: 'Nivel general', y: 1.6, highlight: true }] }] };
+  assert.deepEqual(validCharts([curve, line, bar]).map(c => c.id), ['fa-curve', 'l', 'b']);
+  for (const bad of [{ ...curve, series: [{ name: 'x', points: [{ x: 'a', y: 1 }] }] }, { ...curve, series: [] }, { ...line, series: [{ name: 'x', points: [{ x: '10/2026', y: 1 }] }] }, { ...bar, series: [{ name: 'x', points: [{ y: 1 }] }] }, { ...curve, references: [{ value: 'x', label: 'c' }] }])
+    assert.deepEqual(validCharts([bad]), []);
 });
 
-test('Curve geometry uses round ticks that contain every point', () => {
+const lecaps = { ...curve, decimals: 2, references: [{ value: 1.99, label: 'Caución 1 día' }], series: [{ name: 'Lecaps', points: [['15 ene', 1.1, 2.02], ['29 ene', 1.6, 2.08], ['16 feb', 2.2, 2.12], ['26 feb', 2.5, 2.12], ['30 abr', 4.6, 2.29], ['31 may', 5.7, 2.39], ['30 jun', 6.7, 2.40], ['16 jul', 7.2, 2.46]].map(([label, x, y]) => ({ label, x, y })) }] };
+const boxesOverlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+test('Curve labels carry the value, never overlap each other, and stay inside the plot', () => {
+  const l = dataChartLayout(lecaps, 446, 187, 6.6);
+  assert.equal(l.labels.length, 8);
+  assert.equal(l.labels[2].text, '16 feb (2,12%)');
+  for (let i = 0; i < l.labels.length; i++) for (let j = i + 1; j < l.labels.length; j++) assert.ok(!boxesOverlap(l.labels[i].box, l.labels[j].box), `${l.labels[i].text} / ${l.labels[j].text}`);
+  for (const lab of l.labels) { assert.ok(lab.box.x >= l.plot.left && lab.box.x + lab.box.w <= l.plot.right + 1); assert.ok(!boxesOverlap(lab.box, l.references[0].label.box)); }
+});
+
+test('Y ticks use one fixed decimal and the reference level is a line, not a point', () => {
+  const l = dataChartLayout(lecaps, 446, 187, 6.6);
+  assert.ok(l.yTicks.every(t => /^\d+,\d%$/.test(t.text)), l.yTicks.map(t => t.text).join(' '));
+  assert.ok(l.yTicks.some(t => t.text === '2,0%'));
+  assert.equal(l.references[0].text, 'Caución 1 día · 2,0%');
+  assert.ok(l.references[0].y > l.series[0].points[0].cy);
+  assert.equal(fixed(2, 1), '2,0');
+});
+
+test('Bars start at zero, support negatives and label every value', () => {
+  const bar = { ...curve, kind: 'bar', decimals: 1, series: [{ name: 'IPCBA', points: [{ label: 'Estacionales', y: -4.4 }, { label: 'Bienes', y: 0.5 }, { label: 'Nivel general', y: 1.6, highlight: true }] }] };
+  const l = dataChartLayout(bar, 446, 160, 6.6);
+  assert.equal(l.bars.length, 3); assert.ok(l.bars[0].negative); assert.ok(l.bars[2].highlight);
+  assert.ok(Math.abs(l.bars[1].y + l.bars[1].h - l.zero) < 0.01 && Math.abs(l.bars[0].y - l.zero) < 0.01);
+  assert.deepEqual(l.labels.map(x => x.text), ['-4,4%', '0,5%', '1,6%']);
+  assert.deepEqual(l.xTicks.map(x => x.text), ['Estacionales', 'Bienes', 'Nivel general']);
+});
+
+test('Dated lines place month ticks and label the last observation', () => {
+  const line = { ...curve, kind: 'line', decimals: 1, series: [{ name: 'IPC', points: Array.from({ length: 13 }, (_, i) => ({ x: new Date(Date.UTC(2025, 9 + i, 1)).toISOString().slice(0, 10), y: 2 + Math.sin(i) / 2 })) }] };
+  const l = dataChartLayout(line, 446, 187, 6.6);
+  assert.equal(l.xTicks[l.xTicks.length - 1].text, 'oct-26'); assert.equal(l.xTicks[0].text, 'oct-25');
+  assert.equal(l.labels.length, 1);
+  assert.equal(dataChartLayout({ ...curve, series: [] }, 100, 100, 6), null);
   assert.equal(niceStep(0.44), 0.1);
-  const layout = curveLayout(curve.series, 470, 190);
-  const ys = layout.yTicks.map(t => t.v);
-  assert.ok(ys[0] <= 2.12 && ys[ys.length - 1] >= 2.46);
-  for (const p of layout.series[0]) { assert.ok(p.cx >= layout.plot.left && p.cx <= layout.plot.right); assert.ok(p.cy >= layout.plot.top && p.cy <= layout.plot.bottom); }
-  assert.equal(curveLayout([], 100, 100), null);
 });
 
 const note = { title: 'Extender tasa fija', market_date: '2026-12-10', date: '2026-12-11', cutoff: '2026-12-11T13:22:00Z', status: 'working', intro: 'Lectura.', sections: [{ title: 'Por qué ahora', text: 'Texto.' }],
@@ -78,7 +108,7 @@ test('Editorial control flags a press-summary daily and passes a research daily'
     body: '## Pesos\n\n' + Array.from({ length: 10 }, () => 'El dato según PPI subió; StoneX lo ubica igual. La variación no equivale a compras. Es una estimación, no un dato. ' + words(60)).join('\n\n'),
     briefing: { version: 1, intro: 'x', metrics: [], yesterday: [], today: [], strategyNote: { ...note, thesis: undefined, positioning: undefined } } };
   const rules = lintEdition(dirty).filter(f => f.level === 'error').map(f => f.rule);
-  for (const r of ['extension', 'voz-propia', 'aclaraciones', 'lectura']) assert.ok(rules.includes(r), r);
+  for (const r of ['extension', 'voz-propia', 'aclaraciones', 'lectura', 'grafico-no-nativo']) assert.ok(rules.includes(r), r);
   const clean = { ...dirty, charts: [curve], body: '## Pesos\n\n' + ['La curva de tasa fija paga más que la caución.', words(60)].join(' ') + '\n\n' + Array.from({ length: 6 }, () => 'Seguimos prefiriendo plazo. ' + words(60)).join('\n\n'), briefing: { ...dirty.briefing, strategyNote: note } };
   assert.deepEqual(lintEdition(clean).filter(f => f.level === 'error'), []);
 });

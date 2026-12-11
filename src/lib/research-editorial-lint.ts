@@ -1,4 +1,4 @@
-import { chartOrigin, getStrategyNote, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
+import { getStrategyNote, isDataChart, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
 
 // Editorial control for the daily, run by the editorial task before queueing a draft.
 // It does not judge the analysis: it measures the habits that made the daily read like a
@@ -20,6 +20,7 @@ export const EDITORIAL_LIMITS = {
 const HOUSES = ["PPI", "StoneX", "Mariva", "Alberdi", "One618", "MNH", "Allaria", "Cohen", "MEGAQM", "Outlier", "1816", "Research for Traders", "Balanz", "Consultatio", "Delphos", "Facimex", "Adcap"];
 const DEFENSIVE = /\b(?:no (?:equivale|implica|sustituye|determina|elimina|asegura|permite|permiten|garantiza)|(?:,|:) (?:es|son) [^.,;:]{3,60}, no (?:un|una|el|la|los|las|de|toda|todo)|, no (?:un|una|el|la|toda|todo) (?:dato|resultado|rendimiento|tasa|ley|comparaci[oó]n))\b/gi;
 
+function host(url: string) { try { return new URL(url).hostname; } catch { return "dirección inválida"; } }
 export function words(text: string) { return (text.match(/[\p{L}\p{N}][\p{L}\p{N},.%$-]*/gu) || []).length; }
 
 function prose(body: string) {
@@ -51,10 +52,10 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   if (edition.briefing?.today?.length && titles.some(t => /qu[eé] mirar|agenda/i.test(t))) add("aviso", "repeticion", "El cuerpo tiene una sección de agenda y el briefing ya trae la agenda: se imprimiría dos veces.");
 
   const charts = validCharts(edition.charts);
-  const third = charts.filter(c => chartOrigin(c) === "tercero");
-  if (third.length) add("aviso", "graficos", `${third.length} gráfico(s) de terceros (${third.map(c => c.id).join(", ")}) no se imprimen en el PDF. Graficar los datos con un gráfico de tipo curve.`);
-  if (charts.length - third.length < 1) add("aviso", "graficos", "El PDF quedaría sin gráficos propios ni oficiales.");
-  charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${new URL(c.source).hostname}).`));
+  const images = charts.filter(c => !isDataChart(c));
+  if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva gráficos dibujados por Amauta con datos: kind "curve", "line" o "bar".`);
+  if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");
+  charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${host(c.source)}).`));
 
   const note = getStrategyNote(edition);
   if (edition.briefing?.strategyNote && !note) add("error", "lectura", "La nota de lectura no pasa la validación (tickers en el posicionamiento, campos vacíos o rueda distinta): no se imprimiría.");

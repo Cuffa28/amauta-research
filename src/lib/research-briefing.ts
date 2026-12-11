@@ -1,8 +1,13 @@
-// `kind: "curve"` charts are drawn by Amauta from data (tenor/yield points), never pasted.
-// `origin` separates own and official material from third-party captures (brokers, banks).
+// Charts are drawn by Amauta from data, never pasted from other documents:
+// "curve" = tenor/yield points; "line" = a dated series (x is an ISO date);
+// "bar" = one value per category (label). `references` draws dashed levels (e.g. caución).
+// `origin` only classifies legacy image charts kept in the web archive.
 export type ChartOrigin = "amauta" | "oficial" | "tercero";
-export type DataSeries = { name: string; color?: string; points: { x: number; y: number; label?: string }[] };
-export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | "curve"; xLabel?: string; yLabel?: string; series?: DataSeries[] };
+export type DataKind = "curve" | "line" | "bar";
+export type DataPoint = { x?: number | string; y: number; label?: string; highlight?: boolean };
+export type DataSeries = { name: string; points: DataPoint[] };
+export type ChartReference = { value: number; label: string };
+export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[] };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
 export type Stance = "Sobreponderar" | "Neutral" | "Subponderar";
 // Positioning is by asset class, tenor and currency. Tickers are rejected (CNV framework).
@@ -39,10 +44,20 @@ export function getBriefing(edition: ResearchEdition): Briefing {
     yesterday,
     today: sections.filter(s => /agenda|qué mirar|que mirar/i.test(s.title)).flatMap(s => s.blocks.map(text => ({ title: s.title, text: cleanResearch(text) }))) };
 }
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function validPoint(kind: DataKind, p: DataPoint) {
+  if (!p || !Number.isFinite(p.y)) return false;
+  if (kind === "curve") return typeof p.x === "number" && Number.isFinite(p.x);
+  if (kind === "line") return typeof p.x === "string" && ISO_DATE.test(p.x) && Number.isFinite(Date.parse(p.x));
+  return typeof p.label === "string" && p.label.trim().length > 0 && p.label.length <= 40;
+}
 export function isDataChart(c: ResearchChart) {
-  return c.kind === "curve" && Array.isArray(c.series) && c.series.length > 0 && c.series.length <= 6 &&
-    c.series.every(s => s && typeof s.name === "string" && Array.isArray(s.points) && s.points.length > 0 && s.points.length <= 60 &&
-      s.points.every(p => Number.isFinite(p?.x) && Number.isFinite(p?.y)));
+  const kind = c.kind;
+  if (kind !== "curve" && kind !== "line" && kind !== "bar") return false;
+  const max = kind === "line" ? 400 : 40;
+  return Array.isArray(c.series) && c.series.length > 0 && c.series.length <= (kind === "bar" ? 1 : 4) &&
+    c.series.every(s => s && typeof s.name === "string" && Array.isArray(s.points) && s.points.length > 0 && s.points.length <= max && s.points.every(p => validPoint(kind, p))) &&
+    (c.references === undefined || (Array.isArray(c.references) && c.references.length <= 3 && c.references.every(r => r && Number.isFinite(r.value) && typeof r.label === "string" && r.label.length <= 60)));
 }
 export function validCharts(charts: ResearchChart[] = []) {
   return charts.filter(c => isDataChart(c) || (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0)).slice(0, 8);
@@ -60,9 +75,9 @@ export function chartOrigin(c: ResearchChart): ChartOrigin {
   if (!isPublicSource(c.source) || THIRD_PARTY_HOSTS.test(h)) return "tercero";
   return "oficial";
 }
-// Third-party captures stay in the private web archive; the PDF that circulates prints only
-// Amauta's own figures and official statistics.
-export function printableCharts(charts: ResearchChart[]) { return charts.filter(c => chartOrigin(c) !== "tercero"); }
+// The PDF that circulates prints only charts Amauta draws from data. Image charts of older
+// editions (brokers or official PDFs) stay in the private web archive.
+export function printableCharts(charts: ResearchChart[]) { return charts.filter(isDataChart); }
 export const TICKER_PATTERN = /\b(?:S\d{2}[A-Z]\d|T\d{2}[A-Z]\d|T[XZ][A-Z0-9]{2,4}|TZV[A-Z0-9]{2,3}|D\d{2}[A-Z]\d|M\d{2}[A-Z]\d|TM[A-Z]\d{2}|[AG][DLE]\d{2}[CD]?|AO\d{2}|AN\d{2}|BP[A-Z0-9]{2,4})\b/;
 // Wording to be validated by compliance before the first client-facing distribution.
 export const CNV_DISCLAIMER = "Amauta Inversiones Financieras · CNV Matrícula N° 1029. Este informe tiene fines exclusivamente informativos y no constituye una oferta, solicitud o recomendación de compra o venta de valores negociables. Las preferencias por clase de activo, plazo y moneda expresan una visión general y no consideran el perfil, los objetivos ni la situación de ningún inversor en particular; la decisión corresponde a cada cliente junto con su asesor. Rendimientos pasados no garantizan rendimientos futuros. Los datos provienen de fuentes públicas consideradas confiables, sin garantía de exactitud.";

@@ -46,9 +46,10 @@ Subponderar, plazo, por qué; sin tickers), `scenarios`, `triggers` y `risks`. E
 imprime la lectura en una sola columna (tesis, posicionamiento, escenarios, disparadores)
 y repite la tesis en la portada. Las notas sin estos campos se siguen imprimiendo.
 
-Gráficos: `kind: "curve"` dibuja datos propios con la paleta Amauta (web y PDF). Las
-capturas de brokers (`origin: "tercero"` o dominio de un broker) quedan en el archivo web
-y no se imprimen. Los enlaces privados (Gmail, ChatGPT, Drive) no se publican.
+Gráficos: todos nativos, dibujados con datos y la paleta Amauta (web y PDF): `curve`
+(plazo/rendimiento), `line` (serie temporal) y `bar` (categorías), con `references`
+punteadas. El PDF no imprime imágenes; las de ediciones anteriores quedan en el archivo
+web. El control marca error ante una imagen o un enlace privado (Gmail, ChatGPT, Drive).
 
 El PDF cierra con el aviso CNV 1029 (`CNV_DISCLAIMER`). Su texto debe validarlo
 cumplimiento antes de distribuir el PDF a clientes.
