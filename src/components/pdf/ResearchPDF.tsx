@@ -152,7 +152,9 @@ function Bullets({ items }: { items: string[] }) {
 }
 // The reading is a single column read top to bottom: thesis, positioning, scenarios,
 // what would change the view. Two-column grids made readers zigzag between blocks.
-function StrategyReading({ note }: { note: StrategyNote }) {
+// `closing` (the CNV notice) travels with the last block of the reading: if both do not fit,
+// they move to the next page together and the notice never sits alone on a page.
+function StrategyReading({ note, closing }: { note: StrategyNote; closing?: React.ReactNode }) {
   return <View>
     {note.thesis && <Text style={[s.noteIntro, { marginTop: 4 }]}><Text style={{ fontWeight: 700 }}>La tesis. </Text>{pdfParagraph(note.thesis)}</Text>}
     {note.positioning?.length ? <View wrap={false}><Text style={s.blockTitle}>Preferencias de trabajo</Text><Text style={[s.caption, { marginTop: 0 }]}>Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.</Text><View style={s.table}>
@@ -166,14 +168,18 @@ function StrategyReading({ note }: { note: StrategyNote }) {
       {note.scenarios.slice(1).map((x, i) => <ScenarioRow key={i} x={x}/>)}
     </View> : null}
     {note.triggers?.length ? <View><View wrap={false}><Text style={s.blockTitle}>Qué cambiaría nuestra visión</Text><Bullets items={note.triggers.slice(0, 1)}/></View><Bullets items={note.triggers.slice(1)}/></View> : null}
-    {note.sections.map((section, i) => <View key={i} style={{ marginTop: 8 }} wrap={section.text.length >= 1500}><Text style={s.blockTitle}>{pdfText(section.title)}</Text><Text style={s.noteText}>{pdfParagraph(section.text)}</Text></View>)}
-    {note.risks && <Text style={[s.caption, { marginTop: 10, fontSize: 8 }]}>Riesgos: {pdfParagraph(note.risks)}</Text>}
+    {note.sections.map((section, i) => {
+      const last = i === note.sections.length - 1 && !note.risks;
+      return <View key={i} style={{ marginTop: 8 }} wrap={!last && section.text.length >= 1500}><Text style={s.blockTitle}>{pdfText(section.title)}</Text><Text style={s.noteText}>{pdfParagraph(section.text)}</Text>{last && closing}</View>;
+    })}
+    {note.risks && <View wrap={false}><Text style={[s.caption, { marginTop: 10, fontSize: 8 }]}>Riesgos: {pdfParagraph(note.risks)}</Text>{closing}</View>}
+    {!note.sections.length && !note.risks && closing}
   </View>;
 }
 function ScenarioRow({ x }: { x: NonNullable<StrategyNote["scenarios"]>[number] }) {
   return <View style={s.tr} wrap={false}><Text style={[s.td, { width: 64, fontWeight: 700 }]}>{pdfText(x.name)}</Text><Text style={[s.td, { width: 236 }]}>{pdfText(x.condition)}</Text><Text style={[s.td, { flex: 1 }]}>{pdfText(x.action)}</Text></View>;
 }
-function Disclaimer() { return <Text style={s.disclaimer} wrap={false}>{pdfText(CNV_DISCLAIMER)}</Text>; }
+function Disclaimer() { return <Text style={s.disclaimer} wrap={false} minPresenceAhead={0}>{pdfText(CNV_DISCLAIMER)}</Text>; }
 
 export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
   const brief = getBriefing(edition), note = getStrategyNote(edition), macro = selectedMacro(edition), groups = researchChartGroups(edition);
@@ -216,9 +222,8 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
     {!note && <Disclaimer/>}
     </Page>{note && <Page size="A4" style={s.page} wrap><Header edition={edition}/><Footer/>
       <View style={s.noteStart} minPresenceAhead={180}><Text style={s.label}>NUESTRA LECTURA · FA RESEARCH</Text><Text id="research-strategy" style={s.noteTitle}>{pdfText(note.title)}</Text><Text style={s.muted}>Información al {dateTimeART(note.cutoff)} ART · Cierre {shortDate(edition.market_date)}</Text>{!note.thesis && <Text style={s.noteIntro}>{pdfText(note.intro)}</Text>}</View>
-      <StrategyReading note={note}/>
-      {strategyCharts.map(chart => <Figure key={chart.id} chart={chart}/>)}
-      <Disclaimer/>
+      <StrategyReading note={note} closing={strategyCharts.length ? undefined : <Disclaimer/>}/>
+      {strategyCharts.map((chart, i) => i === strategyCharts.length - 1 ? <View key={chart.id} wrap={false}><Figure chart={chart}/><Disclaimer/></View> : <Figure key={chart.id} chart={chart}/>)}
     </Page>}
   </Document>;
 }

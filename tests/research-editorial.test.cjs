@@ -147,3 +147,28 @@ test('Length is a 600-word reference (800 on Mondays): a warning that never bloc
   assert.ok(isMondayEdition({ market_date: '2026-12-11' }));
   assert.ok(!lintEdition(base(body, { market_date: '2026-12-11', published_at: '2026-12-14T11:45:00Z', briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-11' } } })).some(f => f.rule === 'extension'));
 });
+
+test('Front-page metrics without their change are flagged; with it they pass', () => {
+  const body = '## Pesos\n\n' + words(420);
+  const withMetrics = metrics => base(body, { briefing: { ...base(body).briefing, metrics } });
+  const flagged = lintEdition(withMetrics([{ label: 'Caución 1 día', value: '24,2% TNA', context: 'Promedio 10/12' }])).find(f => f.rule === 'metricas');
+  assert.ok(flagged && flagged.level === 'aviso' && flagged.detail.includes('Caución 1 día'));
+  assert.ok(!lintEdition(withMetrics([{ label: 'Caución 1 día', value: '24,2% TNA', context: 'Promedio 10/12 · +40 pb' }, { label: 'Riesgo país', value: '932 pb', context: 'Cierre 10/12 · sin cambios' }, { label: 'CABA', value: '1,6%', context: 'Noviembre · −0,7 pp' }])).some(f => f.rule === 'metricas'));
+});
+
+test('The guide states the 30-day convention and the break-even formula used in the reading', () => {
+  const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
+  assert.match(prompt, /v2\.3/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
+  // 2,12% to 16/2 (67 days) and 2,46% to 16/7 (217 days) from the 11/12 settlement: 2,61% every 30 days.
+  const be = Math.pow(Math.pow(1.0246, 217 / 30) / Math.pow(1.0212, 67 / 30), 30 / 150) - 1;
+  assert.equal(Math.round(be * 10000) / 100, 2.61);
+});
+
+test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () => {
+  for (const w of ['regular', 'bold']) {
+    const font = fs.readFileSync(`public/fonts/amauta-report-${w}.woff`);
+    const tables = font.readUInt16BE(12), tags = [];
+    for (let i = 0; i < tables; i++) tags.push(font.toString('ascii', 44 + i * 20, 48 + i * 20));
+    assert.ok(tags.includes('cmap') && !tags.includes('GSUB'), `${w}: ${tags.join(',')}`);
+  }
+});

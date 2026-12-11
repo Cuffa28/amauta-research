@@ -1,4 +1,4 @@
-# Redacción, lectura y gráficos del FA Research Daily (v2.2 · 11/12/2026)
+# Redacción, lectura y gráficos del FA Research Daily (v2.3 · 11/12/2026)
 
 Fuente versionada del bloque de la tarea programada (Codex/ChatGPT) que reemplaza a
 "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE (prevalece sobre
@@ -11,7 +11,7 @@ coinciden con `EDITORIAL_LIMITS` en `src/lib/research-editorial-lint.ts`.
 ---
 
 ```
-REDACCIÓN, LECTURA Y GRÁFICOS · v2.2 · 11/12/2026. Este bloque reemplaza y prevalece
+REDACCIÓN, LECTURA Y GRÁFICOS · v2.3 · 11/12/2026. Este bloque reemplaza y prevalece
 sobre: "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE
 (prevalece sobre TODO límite…)", "FORMATO DAILY Y NOTA SEPARADA", "ESCENARIOS Y
 RIESGOS — REGLA PERMANENTE", "LECTURA VISUAL" y "GRÁFICOS". Fuente versionada:
@@ -53,7 +53,9 @@ DAILY
 - Sin sección de agenda en el cuerpo: va en `briefing.today` con `date` ISO, hora y qué
   resultado cambia la lectura.
 - `briefing.intro`: la idea central en una oración. `metrics`: tres o cuatro, con
-  fecha. `yesterday`: dos o tres tarjetas propias de "Lo central" que sinteticen, sin
+  fecha y cuánto cambiaron contra el dato anterior comparable, en `context` (ej.:
+  "Promedio 10/12 · +40 pb", "Noviembre · −0,7 pp vs octubre", "Cierre 10/12 · sin
+  cambios"). `yesterday`: dos o tres tarjetas propias de "Lo central" que sinteticen, sin
   copiar la primera oración del cuerpo.
 
 ESCENARIOS Y RIESGOS (`briefing.strategyNote`) EN CADA RUEDA. Lectura de trabajo de
@@ -80,10 +82,30 @@ mismas respuestas.
   repetir la tabla. Si la respuesta depende del cliente, decir qué horizonte, caja y
   tolerancia hacen falta, sin inventar asignaciones.
 - Cálculos obligatorios cuando hay datos del mismo cierre y liquidación: premio por
-  plazo y tasa de quiebre en tasa fija; inflación implícita fija vs CER al mismo
+  plazo y tasa de empate en tasa fija; inflación implícita fija vs CER al mismo
   vencimiento; devaluación implícita en futuros vs tasa fija; diferencial de
   legislación en soberanos. Verificar cada cálculo y dejar la fórmula en `sources` como
   "Comparación derivada".
+- Convención única para tasas en pesos: tasa efectiva cada 30 días, con días corridos
+  desde la liquidación (TEM = (1 + TIREA)^(30/365) − 1). Tasa de empate entre un
+  vencimiento corto (tasa r1, d1 días) y uno largo (r2, d2 días):
+  ((1 + r2)^(d2/30) / (1 + r1)^(d1/30))^(30/(d2 − d1)) − 1. La primera vez que aparece
+  una tasa de empate, decir la convención en la misma oración ("cada 30 días, desde
+  la liquidación del 11/12").
+- DÍAS DE LICITACIÓN DEL TESORO. Comparar cada plazo ofrecido con el bono del mercado
+  secundario de vencimiento más cercano, a igual liquidación (interpolar entre los dos
+  más cercanos si no hay uno parecido), y no con otros plazos. En "Para nosotros", dar
+  la tasa mínima a pedir en cada plazo de tasa fija ofrecido, nombrado por tipo y
+  vencimiento ("Lecap a abril 2027: no menos de 2,30% cada 30 días, que es lo que paga
+  el secundario"), y qué premio haría falta para extender a los plazos largos. Es
+  análisis de precio, no una orden: la tabla de preferencias sigue por clase de activo.
+
+HORARIO DE LA APERTURA. La edición de apertura se termina antes de las 08:45 y no se
+reescribe después de las 10:00: el encuadre "la apertura de hoy" deja de ser cierto una
+vez que pasaron los eventos del día. Lo que llegue después (RfT, 1816, Outlier,
+resultados de licitación) va al borrador siguiente, aunque sea material. La única
+excepción es corregir un error de dato ya publicado, sin cambiar el resto. Esta regla
+prevalece sobre las revisiones de las 10:05 de los otros bloques.
 
 GRÁFICOS
 - Dos a cuatro por informe (el publicador no publica con menos de dos), junto al
@@ -118,6 +140,9 @@ AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
 7. ¿`strategyNote` es de esta rueda, `status: "working"`, con `thesis`, 4–8
    preferencias con `stance` válido, `scenarios`, `triggers` y "Para nosotros"?
 8. ¿Hay dos o tres tarjetas de "Lo central" propias?
+9. ¿Cada métrica de la portada dice cuánto cambió contra el dato anterior?
+10. Si hay licitación: ¿cada plazo de tasa fija ofrecido tiene su tasa mínima a pedir,
+    comparada con el secundario más cercano y con la convención dicha?
 Después exportar la fila candidata a work/edicion.json, correr
   node web/scripts/lint-research-edition.mjs work/edicion.json
 y no encolar si da algún ERROR. Los avisos se corrigen o se registra el motivo.
