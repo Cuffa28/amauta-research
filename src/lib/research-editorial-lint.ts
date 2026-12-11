@@ -1,0 +1,73 @@
+import { chartOrigin, getStrategyNote, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
+
+// Editorial control for the daily, run by the editorial task before queueing a draft.
+// It does not judge the analysis: it measures the habits that made the daily read like a
+// press summary (length, third-party attributions, defensive "X, no Y" clarifications,
+// pasted competitor charts) and the requirements of a client-facing piece.
+export type LintLevel = "error" | "aviso";
+export type LintFinding = { level: LintLevel; rule: string; detail: string };
+
+export const EDITORIAL_LIMITS = {
+  bodyWords: { min: 400, max: 650 },
+  // Market data goes unattributed in the text (the source stays in `sources`).
+  attributionsPer100Words: 1.2,
+  // "es X, no Y" / "no equivale a" / "no implica": one or two can be precise, more is a tic.
+  defensiveClarifications: 3,
+  paragraphWords: 75,
+  thesisWords: 90,
+};
+
+const HOUSES = ["PPI", "StoneX", "Mariva", "Alberdi", "One618", "MNH", "Allaria", "Cohen", "MEGAQM", "Outlier", "1816", "Research for Traders", "Balanz", "Consultatio", "Delphos", "Facimex", "Adcap"];
+const DEFENSIVE = /\b(?:no (?:equivale|implica|sustituye|determina|elimina|asegura|permite|permiten|garantiza)|(?:,|:) (?:es|son) [^.,;:]{3,60}, no (?:un|una|el|la|los|las|de|toda|todo)|, no (?:un|una|el|la|toda|todo) (?:dato|resultado|rendimiento|tasa|ley|comparaci[oó]n))\b/gi;
+
+export function words(text: string) { return (text.match(/[\p{L}\p{N}][\p{L}\p{N},.%$-]*/gu) || []).length; }
+
+function prose(body: string) {
+  return body.split(/\n\s*\n/).map(b => b.trim()).filter(b => b && !/^#{1,6}\s/.test(b) && !/^!\[/.test(b));
+}
+
+export function lintEdition(edition: ResearchEdition): LintFinding[] {
+  const out: LintFinding[] = [];
+  const add = (level: LintLevel, rule: string, detail: string) => out.push({ level, rule, detail });
+  const paragraphs = prose(edition.body || "");
+  const text = paragraphs.join("\n\n"), total = words(text);
+
+  if (total > EDITORIAL_LIMITS.bodyWords.max) add("error", "extension", `El cuerpo tiene ${total} palabras; el máximo es ${EDITORIAL_LIMITS.bodyWords.max}. Cortar temas que no cambian una decisión.`);
+  if (total && total < EDITORIAL_LIMITS.bodyWords.min) add("aviso", "extension", `El cuerpo tiene ${total} palabras; la referencia mínima es ${EDITORIAL_LIMITS.bodyWords.min}.`);
+
+  const mentions = HOUSES.map(h => [h, (text.match(new RegExp(`\\b${h.replace(/ /g, "\\s+")}\\b`, "g")) || []).length] as const).filter(([, n]) => n > 0);
+  const attributions = mentions.reduce((a, [, n]) => a + n, 0);
+  const allowed = Math.ceil(total / 100 * EDITORIAL_LIMITS.attributionsPer100Words);
+  if (attributions > allowed) add("error", "voz-propia", `Menciona a terceros ${attributions} veces (${mentions.map(([h, n]) => `${h} ${n}`).join(", ")}); el máximo para ${total} palabras es ${allowed}. Los datos de mercado van sin atribución; atribuir solo opiniones que Amauta discute.`);
+  const doubleSourced = text.match(/seg[uú]n [A-Z][\w]+; [A-Z][\w]+ lo ubica/g);
+  if (doubleSourced) add("aviso", "voz-propia", `Mismo dato con dos fuentes: «${doubleSourced[0]}». Elegir una y llevarla al pie.`);
+
+  const defensive = text.match(DEFENSIVE) || [];
+  if (defensive.length > EDITORIAL_LIMITS.defensiveClarifications) add("error", "aclaraciones", `${defensive.length} aclaraciones del tipo «es X, no Y» o «no equivale a» (máximo ${EDITORIAL_LIMITS.defensiveClarifications}). Afirmar qué es, no lo que no es.`);
+
+  paragraphs.forEach((p, i) => { const n = words(p); if (n > EDITORIAL_LIMITS.paragraphWords) add("aviso", "densidad", `El párrafo ${i + 1} tiene ${n} palabras (máximo ${EDITORIAL_LIMITS.paragraphWords}).`); });
+
+  const titles = (edition.body || "").split("\n").filter(l => /^#{1,3}\s/.test(l)).map(l => l.replace(/^#+\s*/, ""));
+  if (edition.briefing?.today?.length && titles.some(t => /qu[eé] mirar|agenda/i.test(t))) add("aviso", "repeticion", "El cuerpo tiene una sección de agenda y el briefing ya trae la agenda: se imprimiría dos veces.");
+
+  const charts = validCharts(edition.charts);
+  const third = charts.filter(c => chartOrigin(c) === "tercero");
+  if (third.length) add("aviso", "graficos", `${third.length} gráfico(s) de terceros (${third.map(c => c.id).join(", ")}) no se imprimen en el PDF. Graficar los datos con un gráfico de tipo curve.`);
+  if (charts.length - third.length < 1) add("aviso", "graficos", "El PDF quedaría sin gráficos propios ni oficiales.");
+  charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${new URL(c.source).hostname}).`));
+
+  const note = getStrategyNote(edition);
+  if (edition.briefing?.strategyNote && !note) add("error", "lectura", "La nota de lectura no pasa la validación (tickers en el posicionamiento, campos vacíos o rueda distinta): no se imprimiría.");
+  if (note) {
+    if (!note.thesis) add("error", "lectura", "Falta la tesis de la lectura (thesis): una postura afirmada en 2–4 oraciones.");
+    else if (words(note.thesis) > EDITORIAL_LIMITS.thesisWords) add("aviso", "lectura", `La tesis tiene ${words(note.thesis)} palabras (máximo ${EDITORIAL_LIMITS.thesisWords}).`);
+    if (!note.positioning?.length) add("error", "lectura", "Falta la tabla de posicionamiento por clase de activo, plazo y moneda.");
+    const all = [note.thesis, note.intro, ...note.sections.map(s => s.text), ...(note.triggers || []), ...(note.scenarios || []).flatMap(s => [s.condition, s.action])].join(" ");
+    const ticker = all.match(TICKER_PATTERN);
+    if (ticker) add("error", "cnv", `La lectura nombra un instrumento (${ticker[0]}). Expresar la preferencia por clase de activo, plazo y moneda.`);
+    const hedges = (all.match(/\b(?:podr[ií]a|podr[ií]an|puede|pueden|si esperamos|depender[aá])\b/gi) || []).length;
+    const sentences = all.split(/[.!?]\s/).length;
+    if (sentences && hedges / sentences > 0.35) add("aviso", "conviccion", `${hedges} condicionales en ${sentences} oraciones de la lectura: afirmar la preferencia y llevar las condiciones a los escenarios.`);
+  }
+  return out;
+}

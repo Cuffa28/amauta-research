@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "prebuild": "node scripts/build-research-macro.mjs",
-    "test:research": "node --test tests/research-briefing.test.cjs tests/research-access.test.cjs"
+    "test:research": "node --test tests/research-*.test.cjs",
+    "lint:research": "node scripts/lint-research-edition.mjs"
   },
   "dependencies": {
     "next": "16.2.4",
