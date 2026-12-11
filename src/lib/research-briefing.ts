@@ -1,6 +1,19 @@
-export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number };
+// Charts are drawn by Amauta from data, never pasted from other documents:
+// "curve" = tenor/yield points; "line" = a dated series (x is an ISO date);
+// "bar" = one value per category (label). `references` draws dashed levels (e.g. caución).
+// `origin` only classifies legacy image charts kept in the web archive.
+export type ChartOrigin = "amauta" | "oficial" | "tercero";
+export type DataKind = "curve" | "line" | "bar";
+export type DataPoint = { x?: number | string; y: number; label?: string; highlight?: boolean };
+export type DataSeries = { name: string; points: DataPoint[] };
+export type ChartReference = { value: number; label: string };
+export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[] };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
-export type StrategyNote = { title: string; market_date: string; date: string; cutoff: string; status: "working"; intro: string; sections: { title: string; text: string }[]; chartIds?: string[] };
+export type Stance = "Sobreponderar" | "Neutral" | "Subponderar";
+// Positioning is by asset class, tenor and currency. Tickers are rejected (CNV framework).
+export type Positioning = { asset: string; stance: Stance; tenor: string; why: string };
+export type Scenario = { name: string; condition: string; action: string };
+export type StrategyNote = { title: string; market_date: string; date: string; cutoff: string; status: "working"; intro: string; sections: { title: string; text: string }[]; chartIds?: string[]; thesis?: string; positioning?: Positioning[]; scenarios?: Scenario[]; triggers?: string[]; risks?: string };
 export type Briefing = { version: 1; cutoff?: string; intro: string; metrics: { label: string; value: string; context: string }[]; yesterday: BriefCard[]; today: BriefCard[]; strategyNote?: StrategyNote; macroSeries?: string[] };
 export type MacroSeries = { id: string; name: string; unit: string; provider: string; sourceUrl: string; retrievedAt: string; note: string; derived: boolean; retained: boolean; points: { date: string; value: number }[] };
 export type MacroContext = { generatedAt: string; source: string; failures: string[]; series: MacroSeries[] };
@@ -31,9 +44,47 @@ export function getBriefing(edition: ResearchEdition): Briefing {
     yesterday,
     today: sections.filter(s => /agenda|qué mirar|que mirar/i.test(s.title)).flatMap(s => s.blocks.map(text => ({ title: s.title, text: cleanResearch(text) }))) };
 }
-export function validCharts(charts: ResearchChart[] = []) {
-  return charts.filter(c => /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0).slice(0, 8);
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function validPoint(kind: DataKind, p: DataPoint) {
+  if (!p || !Number.isFinite(p.y)) return false;
+  if (kind === "curve") return typeof p.x === "number" && Number.isFinite(p.x);
+  if (kind === "line") return typeof p.x === "string" && ISO_DATE.test(p.x) && Number.isFinite(Date.parse(p.x));
+  return typeof p.label === "string" && p.label.trim().length > 0 && p.label.length <= 40;
 }
+export function isDataChart(c: ResearchChart) {
+  const kind = c.kind;
+  if (kind !== "curve" && kind !== "line" && kind !== "bar") return false;
+  const max = kind === "line" ? 400 : 40;
+  return Array.isArray(c.series) && c.series.length > 0 && c.series.length <= (kind === "bar" ? 1 : 4) &&
+    c.series.every(s => s && typeof s.name === "string" && Array.isArray(s.points) && s.points.length > 0 && s.points.length <= max && s.points.every(p => validPoint(kind, p))) &&
+    (c.references === undefined || (Array.isArray(c.references) && c.references.length <= 3 && c.references.every(r => r && Number.isFinite(r.value) && typeof r.label === "string" && r.label.length <= 60)));
+}
+export function validCharts(charts: ResearchChart[] = []) {
+  return charts.filter(c => isDataChart(c) || (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0)).slice(0, 8);
+}
+// Hosts of brokers and research houses: their pages carry their logo, contacts and terms of use.
+const THIRD_PARTY_HOSTS = /(^|\.)(portfoliopersonal\.com|stonex\.com|allaria\.com\.ar|cohen\.com\.ar|1816\.com\.ar|alberdi[a-z]*\.com|mariva\.com\.ar|balanz\.com|iolinvertironline\.com|bullmarketbrokers\.com|megaqm\.com|researchfortraders\.com|outlier\.com\.ar|one618\.com\.ar|consultatio\.com\.ar)$/i;
+// Private or session-bound links must never be printed for a reader.
+const PRIVATE_HOSTS = /(^|\.)(mail\.google\.com|chatgpt\.com|chat\.openai\.com|claude\.ai|docs\.google\.com|drive\.google\.com|localhost)$/i;
+function host(url: string) { try { return new URL(url).hostname; } catch { return ""; } }
+export function isPublicSource(url: string) { const h = host(url); return !!h && url.startsWith("https://") && !PRIVATE_HOSTS.test(h); }
+export function chartOrigin(c: ResearchChart): ChartOrigin {
+  if (c.origin === "amauta" || c.origin === "oficial" || c.origin === "tercero") return c.origin;
+  if (isDataChart(c)) return "amauta";
+  const h = host(c.source);
+  if (!isPublicSource(c.source) || THIRD_PARTY_HOSTS.test(h)) return "tercero";
+  return "oficial";
+}
+// The PDF that circulates prints only charts Amauta draws from data. Image charts of older
+// editions (brokers or official PDFs) stay in the private web archive.
+export function printableCharts(charts: ResearchChart[]) { return charts.filter(isDataChart); }
+// Argentine sovereign and BCRA tickers: Lecaps/Boncaps (S16F7, T30J7), CER (TZX28, TX31, X29E7),
+// duals and TAMAR (TTD26, TMF27, M10Y7), dollar linked (TZV27, D31M7), hard dollar (GD30, AL30,
+// AE38, AO27, AN29), BOPREAL (BPOA7) and discount/par bonds. The report names them by type and
+// maturity instead ("Lecap a febrero 2027", "Boncer 2028", "Global 2030").
+export const TICKER_PATTERN = /\b(?:S\d{2}[A-Z]\d|T\d{2}[A-Z]\d|T[XZ][A-Z0-9]{2,4}|TZV[A-Z0-9]{2,3}|TT[A-Z]\d{2}|TY\d{2}P?|X\d{2}[A-Z]\d|D\d{2}[A-Z]\d|M\d{2}[A-Z]\d|TM[A-Z]\d{2}|[AG][DLE]\d{2}[CD]?|AO\d{2}D?|AN\d{2}D?|BP[A-Z0-9]{2,4}|DICP|PARP|CUAP|DICY|PARY)\b/;
+// Wording to be validated by compliance before the first client-facing distribution.
+export const CNV_DISCLAIMER = "Amauta Inversiones Financieras · CNV Matrícula N° 1029. Este informe tiene fines exclusivamente informativos y no constituye una oferta, solicitud o recomendación de compra o venta de valores negociables. Las preferencias por clase de activo, plazo y moneda expresan una visión general y no consideran el perfil, los objetivos ni la situación de ningún inversor en particular; la decisión corresponde a cada cliente junto con su asesor. Rendimientos pasados no garantizan rendimientos futuros. Los datos provienen de fuentes públicas consideradas confiables, sin garantía de exactitud.";
 // A note belongs to one wheel. Missing or malformed notes never create a blank annex.
 export function getStrategyNote(edition: ResearchEdition): StrategyNote | null {
   const note = edition.briefing?.strategyNote;
@@ -45,6 +96,15 @@ export function getStrategyNote(edition: ResearchEdition): StrategyNote | null {
       !note.sections.length || note.sections.length > 6 ||
       !note.sections.every(s => s && typeof s.title === "string" && s.title.trim() && s.title.length <= 120 && typeof s.text === "string" && s.text.trim() && s.text.length <= 3500)) return null;
   if (note.chartIds !== undefined && (!Array.isArray(note.chartIds) || note.chartIds.length > 8 || !note.chartIds.every(id => typeof id === "string" && id.length > 0 && id.length <= 120))) return null;
+  const short = (v: unknown, max: number) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
+  if (note.thesis !== undefined && !short(note.thesis, 700)) return null;
+  if (note.risks !== undefined && !short(note.risks, 600)) return null;
+  if (note.positioning !== undefined && (!Array.isArray(note.positioning) || !note.positioning.length || note.positioning.length > 8 ||
+      !note.positioning.every(p => p && short(p.asset, 60) && ["Sobreponderar", "Neutral", "Subponderar"].includes(p.stance) && short(p.tenor, 40) && short(p.why, 220) &&
+        !TICKER_PATTERN.test(`${p.asset} ${p.tenor} ${p.why}`)))) return null;
+  if (note.scenarios !== undefined && (!Array.isArray(note.scenarios) || !note.scenarios.length || note.scenarios.length > 4 ||
+      !note.scenarios.every(x => x && short(x.name, 30) && short(x.condition, 260) && short(x.action, 200)))) return null;
+  if (note.triggers !== undefined && (!Array.isArray(note.triggers) || !note.triggers.length || note.triggers.length > 6 || !note.triggers.every(t => short(t, 220)))) return null;
   return note;
 }
 // One private image collection, with explicit placement; never duplicate an annex

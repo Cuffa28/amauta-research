@@ -33,3 +33,23 @@ base nominal y precio sucio confirmados, flujos contrastados y reconciliación d
 rendimiento. Separar retorno a horizonte de repricing instantáneo. Explicar ejes,
 100 pb, cobros, reinversión y supuesto de pagos completos; no presentar la grilla
 como pronóstico ni ocultar el riesgo de incumplimiento.
+
+## Calidad editorial v2 (11/12/2026)
+
+Las instrucciones de redacción versionadas están en `research-editorial-prompt.md`; la
+tarea programada debe usar esa copia. Antes de la cola, `npm run lint:research -- edicion.json`
+mide extensión, atribuciones a terceros, aclaraciones defensivas, gráficos de terceros,
+fuentes privadas y la estructura de la lectura. Un error bloquea la cola.
+
+`strategyNote` admite `thesis`, `positioning` (clase de activo, Sobreponderar/Neutral/
+Subponderar, plazo, por qué; sin tickers), `scenarios`, `triggers` y `risks`. El PDF
+imprime la lectura en una sola columna (tesis, posicionamiento, escenarios, disparadores)
+y repite la tesis en la portada. Las notas sin estos campos se siguen imprimiendo.
+
+Gráficos: todos nativos, dibujados con datos y la paleta Amauta (web y PDF): `curve`
+(plazo/rendimiento), `line` (serie temporal) y `bar` (categorías), con `references`
+punteadas. El PDF no imprime imágenes; las de ediciones anteriores quedan en el archivo
+web. El control marca error ante una imagen o un enlace privado (Gmail, ChatGPT, Drive).
+
+El PDF cierra con el aviso CNV 1029 (`CNV_DISCLAIMER`). Su texto debe validarlo
+cumplimiento antes de distribuir el PDF a clientes.

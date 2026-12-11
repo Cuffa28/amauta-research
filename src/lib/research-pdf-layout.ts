@@ -4,6 +4,9 @@ export function pdfText(value: string) {
   return value.replace(/−/g, "-").replace(/≈/g, "aprox. ").replace(/[\u00a0\u202f]/g, " ");
 }
 
+// Body sections the PDF already prints elsewhere (the dated agenda on page 1).
+export function isAgendaSection(title: string) { return /agenda|qu[eé] mirar/i.test(title); }
+
 export function pdfParagraph(value: string) {
   return pdfText(value.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, ""));
 }
