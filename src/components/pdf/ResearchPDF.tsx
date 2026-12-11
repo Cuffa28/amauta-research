@@ -155,7 +155,7 @@ function Bullets({ items }: { items: string[] }) {
 function StrategyReading({ note }: { note: StrategyNote }) {
   return <View>
     {note.thesis && <Text style={[s.noteIntro, { marginTop: 4 }]}><Text style={{ fontWeight: 700 }}>La tesis. </Text>{pdfParagraph(note.thesis)}</Text>}
-    {note.positioning?.length ? <View wrap={false}><Text style={s.blockTitle}>Posicionamiento</Text><View style={s.table}>
+    {note.positioning?.length ? <View wrap={false}><Text style={s.blockTitle}>Preferencias de trabajo</Text><Text style={[s.caption, { marginTop: 0 }]}>Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.</Text><View style={s.table}>
       <View style={s.tr}><Text style={[s.th, { width: 128 }]}>CLASE DE ACTIVO</Text><Text style={[s.th, { width: 82 }]}>PREFERENCIA</Text><Text style={[s.th, { width: 88 }]}>PLAZO</Text><Text style={[s.th, { flex: 1 }]}>POR QUÉ</Text></View>
       {note.positioning.map((p, i) => <View key={i} style={s.tr} wrap={false}><Text style={[s.td, { width: 128, fontWeight: 700 }]}>{pdfText(p.asset)}</Text><View style={{ width: 82 }}><Text style={[s.stance, STANCE_STYLE[p.stance]]}>{p.stance}</Text></View><Text style={[s.td, { width: 88 }]}>{pdfText(p.tenor)}</Text><Text style={[s.td, { flex: 1 }]}>{pdfText(p.why)}</Text></View>)}
     </View></View> : null}
@@ -189,7 +189,7 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
     <View style={s.opening}>
       <View style={s.rail} wrap={false}><Text style={s.label}>EN ESTE INFORME</Text>
         {sections.filter(section => section.title).map(section => { const i = sections.indexOf(section); return <Link key={i} src={`#research-section-${i}`} style={s.railLink}>{String(i + 1).padStart(2, "0")}  {pdfText(section.title)}</Link>; })}
-        <Link src="#research-agenda" style={s.railLink}>Agenda</Link>{note && <Link src="#research-strategy" style={s.railLink}>Nuestra lectura</Link>}
+        <Link src="#research-agenda" style={s.railLink}>Agenda</Link>{note && <Link src="#research-strategy" style={s.railLink}>Escenarios y riesgos</Link>}
         <View style={s.railSignature}><Text style={s.label}>FA RESEARCH</Text><Text style={[s.muted,{marginTop:5}]}>Research &amp; Strategy</Text><Text style={s.muted}>Amauta Inversiones Financieras</Text></View>
       </View>
       <View style={s.overview}><Text style={s.lead}>{pdfText(brief.intro)}</Text>
