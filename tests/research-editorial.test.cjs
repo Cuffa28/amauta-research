@@ -109,6 +109,40 @@ test('Editorial control flags a press-summary daily and passes a research daily'
     briefing: { version: 1, intro: 'x', metrics: [], yesterday: [], today: [], strategyNote: { ...note, thesis: undefined, positioning: undefined } } };
   const rules = lintEdition(dirty).filter(f => f.level === 'error').map(f => f.rule);
   for (const r of ['extension', 'voz-propia', 'aclaraciones', 'lectura', 'grafico-no-nativo']) assert.ok(rules.includes(r), r);
-  const clean = { ...dirty, charts: [curve], body: '## Pesos\n\n' + ['La curva de tasa fija paga más que la caución.', words(60)].join(' ') + '\n\n' + Array.from({ length: 6 }, () => 'Seguimos prefiriendo plazo. ' + words(60)).join('\n\n'), briefing: { ...dirty.briefing, strategyNote: note } };
+  const clean = { ...dirty, charts: [{ ...curve, section: 'Pesos' }], body: '## Pesos\n\n' + ['La curva de tasa fija paga más que la caución.', words(60)].join(' ') + '\n\n' + Array.from({ length: 6 }, () => 'Seguimos prefiriendo plazo. ' + words(60)).join('\n\n'), briefing: { ...dirty.briefing, strategyNote: note } };
   assert.deepEqual(lintEdition(clean).filter(f => f.level === 'error'), []);
+});
+
+const { findTickers, isMondayEdition, EDITORIAL_LIMITS } = load('./research-editorial-lint');
+const words = n => Array.from({ length: n }, (_, i) => 'palabra' + i).join(' ');
+const base = (body, extra = {}) => ({ market_date: '2026-12-10', published_at: '2026-12-11T11:45:00Z', title: 'Tesis', summary: '', coverage: '', sources: [], charts: [{ ...curve, section: 'Pesos' }], body, briefing: { version: 1, intro: 'x', metrics: [], yesterday: [], today: [], strategyNote: { ...note, market_date: '2026-12-10' } }, ...extra });
+const rules = e => lintEdition(e).filter(f => f.level === 'error').map(f => f.rule);
+
+test('Tickers are rejected anywhere in the report; type and maturity names pass', () => {
+  assert.deepEqual(findTickers('La Lecap S16F7 rinde más que el GD30 y el TZX28; el T30J7 y el D31M7 también.'), ['S16F7', 'GD30', 'TZX28', 'T30J7', 'D31M7']);
+  assert.deepEqual(findTickers('PARA LA APERTURA: Lecap a febrero 2027, Boncer 2028, Global 2030, TNA, TEM, CER, MLC, A3, S&P 500, FCI T+0, ON de YPF 2031.'), []);
+  assert.ok(rules(base('## Pesos\n\nLa Lecap S16F7 rinde 2,12% mensual. ' + words(420))).includes('tickers'));
+  assert.ok(!rules(base('## Pesos\n\nLa Lecap a febrero 2027 rinde 2,12% mensual. ' + words(420))).includes('tickers'));
+  const tickerChart = { ...curve, section: 'Pesos', series: [{ name: 'Lecaps', points: [{ x: 2.2, y: 2.12, label: 'S16F7' }] }] };
+  assert.ok(rules(base('## Pesos\n\n' + words(420), { charts: [tickerChart] })).includes('tickers'));
+});
+
+test('A chart whose section does not match a body heading exactly is an orphan', () => {
+  const body = '## Pesos: tasas, fondeo y dólar\n\n' + words(420);
+  assert.ok(!rules(base(body, { charts: [{ ...curve, section: 'Pesos: tasas, fondeo y dólar' }] })).includes('grafico-huerfano'));
+  for (const section of ['Pesos: tasas, fondeo y dolar', 'Pesos: Tasas, fondeo y dólar', 'Pesos: tasas, fondeo y dólar ', ''])
+    assert.ok(rules(base(body, { charts: [{ ...curve, section }] })).includes('grafico-huerfano'), JSON.stringify(section));
+  const inNote = { ...curve, id: 'lectura', section: 'Por qué ahora' };
+  assert.ok(!rules(base(body, { charts: [{ ...curve, section: 'Pesos: tasas, fondeo y dólar' }, inNote], briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-10', chartIds: ['lectura'] } } })).includes('grafico-huerfano'));
+});
+
+test('Length limit is 600 words, 800 on Monday editions (same numbers as the prompt)', () => {
+  assert.equal(EDITORIAL_LIMITS.bodyWords.max, 600); assert.equal(EDITORIAL_LIMITS.bodyWords.mondayMax, 800);
+  const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
+  assert.match(prompt, /400 a 600 palabras/); assert.match(prompt, /Lunes: hasta 800/);
+  const body = '## Pesos\n\n' + words(700);
+  assert.ok(rules(base(body)).includes('extension'));
+  assert.ok(isMondayEdition({ market_date: '2026-12-11', published_at: '2026-12-14T11:45:00Z' }));
+  assert.ok(isMondayEdition({ market_date: '2026-12-11' }));
+  assert.ok(!rules(base(body, { market_date: '2026-12-11', published_at: '2026-12-14T11:45:00Z', briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-11' } } })).includes('extension'));
 });

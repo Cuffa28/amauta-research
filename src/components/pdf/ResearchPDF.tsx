@@ -95,7 +95,7 @@ function DataChart({ chart, width }: { chart: ResearchChart; width: number }) {
     <Line x1={layout.plot.left} x2={layout.plot.right} y1={layout.zero ?? layout.plot.bottom} y2={layout.zero ?? layout.plot.bottom} stroke={INK} strokeWidth={0.7}/>
     {layout.xTicks.map((x, i) => <Text key={i} x={x.at} y={layout.plot.bottom + 10} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
     {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={layout.plot.left} x2={layout.plot.right} y1={r.y} y2={r.y} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
-    {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]} stroke={b.highlight ? INK : SERIES[0]} strokeWidth={b.highlight ? 0.6 : 0}/>)}
+    {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]}/>)}
     {layout.series.map((x, i) => <React.Fragment key={`s${i}`}>
       {x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
       {(layout.kind === "curve" || x.points.length <= 24) && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}

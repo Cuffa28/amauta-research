@@ -78,7 +78,11 @@ export function chartOrigin(c: ResearchChart): ChartOrigin {
 // The PDF that circulates prints only charts Amauta draws from data. Image charts of older
 // editions (brokers or official PDFs) stay in the private web archive.
 export function printableCharts(charts: ResearchChart[]) { return charts.filter(isDataChart); }
-export const TICKER_PATTERN = /\b(?:S\d{2}[A-Z]\d|T\d{2}[A-Z]\d|T[XZ][A-Z0-9]{2,4}|TZV[A-Z0-9]{2,3}|D\d{2}[A-Z]\d|M\d{2}[A-Z]\d|TM[A-Z]\d{2}|[AG][DLE]\d{2}[CD]?|AO\d{2}|AN\d{2}|BP[A-Z0-9]{2,4})\b/;
+// Argentine sovereign and BCRA tickers: Lecaps/Boncaps (S16F7, T30J7), CER (TZX28, TX31, X29E7),
+// duals and TAMAR (TTD26, TMF27, M10Y7), dollar linked (TZV27, D31M7), hard dollar (GD30, AL30,
+// AE38, AO27, AN29), BOPREAL (BPOA7) and discount/par bonds. The report names them by type and
+// maturity instead ("Lecap a febrero 2027", "Boncer 2028", "Global 2030").
+export const TICKER_PATTERN = /\b(?:S\d{2}[A-Z]\d|T\d{2}[A-Z]\d|T[XZ][A-Z0-9]{2,4}|TZV[A-Z0-9]{2,3}|TT[A-Z]\d{2}|TY\d{2}P?|X\d{2}[A-Z]\d|D\d{2}[A-Z]\d|M\d{2}[A-Z]\d|TM[A-Z]\d{2}|[AG][DLE]\d{2}[CD]?|AO\d{2}D?|AN\d{2}D?|BP[A-Z0-9]{2,4}|DICP|PARP|CUAP|DICY|PARY)\b/;
 // Wording to be validated by compliance before the first client-facing distribution.
 export const CNV_DISCLAIMER = "Amauta Inversiones Financieras · CNV Matrícula N° 1029. Este informe tiene fines exclusivamente informativos y no constituye una oferta, solicitud o recomendación de compra o venta de valores negociables. Las preferencias por clase de activo, plazo y moneda expresan una visión general y no consideran el perfil, los objetivos ni la situación de ningún inversor en particular; la decisión corresponde a cada cliente junto con su asesor. Rendimientos pasados no garantizan rendimientos futuros. Los datos provienen de fuentes públicas consideradas confiables, sin garantía de exactitud.";
 // A note belongs to one wheel. Missing or malformed notes never create a blank annex.

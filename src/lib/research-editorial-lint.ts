@@ -1,4 +1,4 @@
-import { getStrategyNote, isDataChart, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
+import { editionDate, getStrategyNote, isDataChart, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
 
 // Editorial control for the daily, run by the editorial task before queueing a draft.
 // It does not judge the analysis: it measures the habits that made the daily read like a
@@ -8,7 +8,8 @@ export type LintLevel = "error" | "aviso";
 export type LintFinding = { level: LintLevel; rule: string; detail: string };
 
 export const EDITORIAL_LIMITS = {
-  bodyWords: { min: 400, max: 650 },
+  // Same limits as docs/research-editorial-prompt.md. Monday editions cover the weekend too.
+  bodyWords: { min: 400, max: 600, mondayMax: 800 },
   // Market data goes unattributed in the text (the source stays in `sources`).
   attributionsPer100Words: 1.2,
   // "es X, no Y" / "no equivale a" / "no implica": one or two can be precise, more is a tic.
@@ -23,6 +24,14 @@ const DEFENSIVE = /\b(?:no (?:equivale|implica|sustituye|determina|elimina|asegu
 function host(url: string) { try { return new URL(url).hostname; } catch { return "dirección inválida"; } }
 export function words(text: string) { return (text.match(/[\p{L}\p{N}][\p{L}\p{N},.%$-]*/gu) || []).length; }
 
+const weekday = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).getUTCDay();
+// A Monday edition: published on Monday, or covering a Friday wheel.
+export function isMondayEdition(edition: Pick<ResearchEdition, "market_date" | "published_at">) {
+  return weekday(editionDate(edition)) === 1 || weekday(edition.market_date) === 5;
+}
+const TICKERS = new RegExp(TICKER_PATTERN.source, "g");
+export function findTickers(text: string) { return [...new Set(text.match(TICKERS) || [])]; }
+
 function prose(body: string) {
   return body.split(/\n\s*\n/).map(b => b.trim()).filter(b => b && !/^#{1,6}\s/.test(b) && !/^!\[/.test(b));
 }
@@ -33,7 +42,8 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   const paragraphs = prose(edition.body || "");
   const text = paragraphs.join("\n\n"), total = words(text);
 
-  if (total > EDITORIAL_LIMITS.bodyWords.max) add("error", "extension", `El cuerpo tiene ${total} palabras; el máximo es ${EDITORIAL_LIMITS.bodyWords.max}. Cortar temas que no cambian una decisión.`);
+  const max = isMondayEdition(edition) ? EDITORIAL_LIMITS.bodyWords.mondayMax : EDITORIAL_LIMITS.bodyWords.max;
+  if (total > max) add("error", "extension", `El cuerpo tiene ${total} palabras; el máximo es ${max}${max === EDITORIAL_LIMITS.bodyWords.mondayMax ? " (edición de lunes)" : ""}. Cortar temas que no cambian una decisión.`);
   if (total && total < EDITORIAL_LIMITS.bodyWords.min) add("aviso", "extension", `El cuerpo tiene ${total} palabras; la referencia mínima es ${EDITORIAL_LIMITS.bodyWords.min}.`);
 
   const mentions = HOUSES.map(h => [h, (text.match(new RegExp(`\\b${h.replace(/ /g, "\\s+")}\\b`, "g")) || []).length] as const).filter(([, n]) => n > 0);
@@ -48,10 +58,18 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
 
   paragraphs.forEach((p, i) => { const n = words(p); if (n > EDITORIAL_LIMITS.paragraphWords) add("aviso", "densidad", `El párrafo ${i + 1} tiene ${n} palabras (máximo ${EDITORIAL_LIMITS.paragraphWords}).`); });
 
-  const titles = (edition.body || "").split("\n").filter(l => /^#{1,3}\s/.test(l)).map(l => l.replace(/^#+\s*/, ""));
+  const bodyTickers = findTickers([edition.title, edition.summary, text, edition.briefing?.intro || "", ...(edition.briefing?.metrics || []).flatMap(m => [m.label, m.value, m.context]), ...(edition.briefing?.today || []).flatMap(c => [c.title, c.text]), ...(edition.briefing?.yesterday || []).flatMap(c => [c.title, c.text])].join(" "));
+  if (bodyTickers.length) add("error", "tickers", `El texto nombra instrumentos por ticker (${bodyTickers.join(", ")}). Nombrarlos por tipo y vencimiento: «Lecap a febrero 2027», «Boncer 2028», «Global 2030».`);
+
+  const titles = (edition.body || "").split("\n").filter(l => /^#{1,3}\s/.test(l)).map(l => l.replace(/^#+\s*/, "").trim());
   if (edition.briefing?.today?.length && titles.some(t => /qu[eé] mirar|agenda/i.test(t))) add("aviso", "repeticion", "El cuerpo tiene una sección de agenda y el briefing ya trae la agenda: se imprimiría dos veces.");
 
   const charts = validCharts(edition.charts);
+  const strategyIds = new Set(edition.briefing?.strategyNote?.chartIds || []);
+  const headings = new Set(titles);
+  charts.filter(c => !strategyIds.has(c.id) && !headings.has(c.section)).forEach(c => add("error", "grafico-huerfano", `El gráfico ${c.id} tiene section «${c.section}», que no coincide con ningún encabezado del cuerpo (${titles.map(t => `«${t}»`).join(", ")}). Copiar el texto del encabezado carácter por carácter.`));
+  const chartTickers = findTickers(charts.flatMap(c => [c.title, c.caption, ...(c.series || []).flatMap(x => [x.name, ...x.points.map(p => p.label || "")]), ...(c.references || []).map(r => r.label)]).join(" "));
+  if (chartTickers.length) add("error", "tickers", `Los gráficos usan tickers (${chartTickers.join(", ")}). Etiquetar por vencimiento («16 feb») o tipo.`);
   const images = charts.filter(c => !isDataChart(c));
   if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva gráficos dibujados por Amauta con datos: kind "curve", "line" o "bar".`);
   if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");

@@ -23,7 +23,7 @@ export default function ResearchDataChart({ chart }: { chart: ResearchChart }) {
       <line x1={layout.plot.left} x2={layout.plot.right} y1={layout.zero ?? layout.plot.bottom} y2={layout.zero ?? layout.plot.bottom} stroke={INK} />
       {layout.xTicks.map((x, i) => <text key={i} x={x.at} y={layout.plot.bottom + 16} textAnchor="middle" fontSize={10.5} fill={MUTED}>{x.text}</text>)}
       {layout.references.map((r, i) => <g key={`r${i}`}><line x1={layout.plot.left} x2={layout.plot.right} y1={r.y} y2={r.y} stroke={REF} strokeWidth={2} strokeDasharray="6 4" /><text x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} fontSize={LABEL} fontWeight={700} fill={INK}>{r.text}</text></g>)}
-      {layout.bars.map((b, i) => <rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]} stroke={b.highlight ? INK : "none"} />)}
+      {layout.bars.map((b, i) => <rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]} />)}
       {layout.series.map((s, i) => <g key={`s${i}`}>
         {s.points.length > 1 && <polyline points={s.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={2.2} />}
         {(layout.kind === "curve" || s.points.length <= 24) && s.points.map((p, j) => <circle key={j} cx={p.cx} cy={p.cy} r={4} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={1.2} />)}

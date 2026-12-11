@@ -1,19 +1,14 @@
-# Instrucciones de redacción del FA Research Daily (v2 · 11/12/2026)
+# Instrucciones de redacción del FA Research Daily (v2.1 · 11/12/2026)
 
 Este archivo es la fuente versionada de las instrucciones que usa la tarea editorial
-programada (hoy en Codex/ChatGPT) para redactar `body`, `briefing` y
-`briefing.strategyNote`. Copiar el bloque de abajo en la tarea y mantener las dos
-copias iguales. Las reglas de evidencia de `research-daily.md` y `research-publication.md`
-siguen vigentes: el rigor vive en las fuentes y en `research_observations`; el texto se
-escribe como research, no como acta.
+programada (hoy en Codex/ChatGPT) para redactar `body`, `briefing`,
+`briefing.strategyNote` y `charts`. Copiar el bloque de abajo en la tarea y mantener las
+dos copias iguales. Los límites coinciden con `EDITORIAL_LIMITS` en
+`src/lib/research-editorial-lint.ts`: si se cambia uno, se cambia el otro.
 
-Antes de dejar una edición en la cola, correr el control editorial:
-
-```
-node scripts/lint-research-edition.mjs ruta/a/edicion.json
-```
-
-Un `error` bloquea la cola; un `aviso` se corrige o se justifica en `coverage`.
+Las reglas de evidencia de `research-daily.md` y `research-publication.md` siguen
+vigentes: el rigor vive en las fuentes y en `research_observations`; el texto se escribe
+como research, no como acta.
 
 ---
 
@@ -34,7 +29,22 @@ VOZ
   nosotros vemos…"). Máximo dos por informe. Nunca productos de otras casas (fondos,
   carteras modelo) como contexto.
 
-ESTRUCTURA DEL CUERPO (400–600 palabras; lunes hasta 800)
+INSTRUMENTOS: NUNCA TICKERS
+En todo el informe (título, resumen, cuerpo, briefing, nota y gráficos) los instrumentos
+se nombran por tipo y vencimiento, nunca por ticker:
+- Lecaps y Boncaps: "Lecap a febrero 2027", "Boncap a junio 2027" (no S16F7, T30J7).
+- CER: "Boncer 2028", "Boncer corto a marzo 2027", "Lecer a enero 2027" (no TZX28, TX28).
+- TAMAR y duales: "dual TAMAR 2028", "Bontam a agosto 2027" (no TMF28, TTD26).
+- Dólar linked: "dólar linked a marzo 2027" (no D31M7, TZV27).
+- Soberanos en dólares: "Global 2030", "Bonar 2030", "Global 2035" (no GD30, AL30).
+- BCRA: "BOPREAL Serie 1".
+- Obligaciones negociables: emisor y año ("ON de YPF 2031").
+En los gráficos, etiquetá por fecha de vencimiento ("16 feb"). En la tabla de
+posicionamiento, por clase de activo y tramo ("Pesos · tasa fija", "Hasta mediados de
+2027"). Así el texto, los gráficos y la tabla hablan el mismo idioma.
+
+ESTRUCTURA DEL CUERPO
+Extensión: 400 a 600 palabras. Lunes: hasta 800 (cubre la última rueda y el fin de semana).
 ## Afuera — solo lo que movió activos argentinos (1 párrafo).
 ## Pesos: tasas, fondeo y dólar — todo lo que define dónde dejar la caja.
 ## Deuda en dólares — soberanos y corporativos.
@@ -53,7 +63,8 @@ BRIEFING
 - `yesterday`: si no escribís tarjetas propias, dejalo vacío (no se repite el cuerpo).
 
 NUESTRA LECTURA (`briefing.strategyNote`)
-Una postura, no una lista de condiciones. Campos:
+Una postura, no una lista de condiciones. Debe corresponder a la misma rueda
+(`market_date` igual al de la edición), con `status: "working"`. Campos:
 - `title`: la postura en 6–10 palabras ("Extender tasa fija con el excedente; liquidez
   para enero").
 - `thesis`: 2–4 oraciones, hasta 90 palabras. Qué preferimos y por qué, con el número
@@ -61,16 +72,14 @@ Una postura, no una lista de condiciones. Campos:
 - `positioning`: 4–8 filas `{asset, stance, tenor, why}`.
   `asset` = clase de activo y moneda ("Pesos · tasa fija", "Pesos · CER largo",
   "Pesos · dólar linked", "Dólares · soberanos", "Dólares · corporativos", "Acciones").
-  `stance` = Sobreponderar | Neutral | Subponderar.
+  `stance` = exactamente "Sobreponderar", "Neutral" o "Subponderar".
   `tenor` = tramo o plazo ("Hasta mediados de 2027", "Tramo 2029–2030").
   `why` = una oración con un número (≤220 caracteres).
-  NUNCA tickers ni instrumentos puntuales (S16L7, GD30, TZX28…): marco CNV. El control
-  rechaza la nota si aparece uno.
 - `scenarios`: 2–3 filas `{name, condition, action}` (Base / Alivio / Tensión) con
   umbrales numéricos.
 - `triggers`: 3–5 frases "dato o umbral: qué cambiamos".
 - `risks`: una oración.
-- `sections`: como máximo una o dos ("Por qué ahora"), sin repetir el cuerpo.
+- `sections`: una o dos como máximo ("Por qué ahora"), sin repetir el cuerpo.
 Cálculos obligatorios cuando hay datos del mismo cierre y liquidación: premio por plazo y
 tasa de quiebre en tasa fija; inflación implícita fija vs CER al mismo vencimiento;
 devaluación implícita en futuros vs tasa fija; diferencial de legislación en soberanos.
@@ -78,9 +87,15 @@ Verificá cada cálculo y dejá la fórmula en `sources` como "Comparación deri
 
 GRÁFICOS
 - Todos los gráficos los dibuja Amauta con datos. Nunca imágenes: ni capturas de brokers
-  ni recortes de PDFs oficiales. El control marca error y el PDF no imprime imágenes.
-- `kind: "curve"` (plazo / rendimiento): `series:[{name, points:[{x, y, label}]}]`.
-  Etiquetá con la fecha de vencimiento ("16 feb"), no con el ticker; el valor se agrega solo.
+  ni recortes de PDFs oficiales. El PDF no imprime imágenes.
+- `section` tiene que coincidir CARÁCTER POR CARÁCTER con el texto del encabezado `## …`
+  de la sección del cuerpo donde va el gráfico, sin los `##` (mismas mayúsculas, tildes,
+  comas, punto y coma y espacios). Copialo del cuerpo; no lo reescribas. Si no coincide,
+  el gráfico queda huérfano al final del PDF. Excepción: los gráficos de la lectura van
+  en `strategyNote.chartIds`.
+- `kind: "curve"` (plazo / rendimiento): `series:[{name, points:[{x, y, label}]}]`,
+  con `x` en meses al vencimiento y `label` = fecha de vencimiento ("16 feb"); el valor
+  se agrega solo.
 - `kind: "line"` (serie temporal): `points:[{x:"2026-10-01", y}]`; se etiqueta el último
   valor y los puntos que traigan `label`.
 - `kind: "bar"` (un valor por categoría): `points:[{label, y, highlight?}]`; admite
@@ -89,4 +104,18 @@ GRÁFICOS
   implícita). Úsalo en lugar de puntos sueltos.
 - `unit` (por defecto "%") y `decimals` (2 en curvas, 1 en el resto).
 - `source` siempre una URL pública del dato original. Nunca Gmail, ChatGPT, Drive o Claude.
+
+AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
+1. ¿El cuerpo tiene entre 400 y 600 palabras (hasta 800 si es lunes)?
+2. ¿Las menciones a casas privadas (PPI, StoneX, Alberdi, Mariva, etc.) son como máximo
+   8 en un cuerpo de 600 palabras (10 en uno de 800), y ningún dato tiene dos fuentes?
+3. ¿Hay como máximo tres frases del tipo "es X, no Y" / "no equivale a"?
+4. ¿Ningún ticker aparece en título, resumen, cuerpo, briefing, nota ni gráficos?
+5. ¿Cada `chart.section` coincide exactamente con un encabezado `## …` del cuerpo?
+6. ¿Todos los gráficos son `curve`, `line` o `bar`, con fuente pública?
+7. ¿`strategyNote` tiene `market_date` de esta rueda, `status: "working"`, `thesis`,
+   4–8 filas de `positioning` con `stance` válido, `scenarios` y `triggers`?
+8. ¿La lectura está terminada antes de las 08:45, y no se reescribe después de publicada?
+Después corré el control y no encoles si da algún ERROR:
+  node scripts/lint-research-edition.mjs edicion.json
 ```
