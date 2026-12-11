@@ -15,7 +15,7 @@ export const EDITORIAL_LIMITS = {
   // "es X, no Y" / "no equivale a" / "no implica": one or two can be precise, more is a tic.
   defensiveClarifications: 3,
   paragraphWords: 75,
-  thesisWords: 90,
+  thesisWords: 90, charts: { min: 2, max: 5 },
 };
 
 const HOUSES = ["PPI", "StoneX", "Mariva", "Alberdi", "One618", "MNH", "Allaria", "Cohen", "MEGAQM", "Outlier", "1816", "Research for Traders", "Balanz", "Consultatio", "Delphos", "Facimex", "Adcap"];
@@ -72,11 +72,12 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   const strategyIds = new Set(edition.briefing?.strategyNote?.chartIds || []);
   const headings = new Set(titles);
   charts.filter(c => !strategyIds.has(c.id) && !headings.has(c.section)).forEach(c => add("error", "grafico-huerfano", `El gráfico ${c.id} tiene section «${c.section}», que no coincide con ningún encabezado del cuerpo (${titles.map(t => `«${t}»`).join(", ")}). Copiar el texto del encabezado carácter por carácter.`));
-  const chartTickers = findTickers(charts.flatMap(c => [c.title, c.caption, ...(c.series || []).flatMap(x => [x.name, ...x.points.map(p => p.label || "")]), ...(c.references || []).map(r => r.label)]).join(" "));
+  const chartTickers = findTickers(charts.flatMap(c => [c.title, c.caption, ...(c.series || []).flatMap(x => [x.name, ...x.points.map(p => p.label || "")]), ...(c.references || []).map(r => r.label), ...(c.events || []).map(e => e.label), c.rangeLabel || ""]).join(" "));
   if (chartTickers.length) add("error", "tickers", `Los gráficos usan tickers (${chartTickers.join(", ")}). Etiquetar por vencimiento («16 feb») o tipo.`);
   const images = charts.filter(c => !isDataChart(c));
   if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva gráficos dibujados por Amauta con datos: kind "curve", "line" o "bar".`);
   if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");
+  if ((edition.charts || []).length > EDITORIAL_LIMITS.charts.max) add("aviso", "graficos", `El informe tiene ${(edition.charts || []).length} gráficos; el máximo es ${EDITORIAL_LIMITS.charts.max}. Quedarse con los que sostienen una decisión.`);
   charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${host(c.source)}).`));
 
   const note = getStrategyNote(edition);

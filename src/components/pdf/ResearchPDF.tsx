@@ -4,7 +4,7 @@ import path from "node:path";
 import { readFileSync } from "node:fs";
 import { dateTimeART, editionDate, getBriefing, getStrategyNote, researchChartGroups, selectedMacro, numberLabel, plotPoints, shortDate, isDataChart, isPublicSource, printableCharts, CNV_DISCLAIMER, type ResearchEdition, type ResearchChart, type MacroSeries, type StrategyNote, type BriefCard } from "../../lib/research-briefing";
 import { pdfText, pdfParagraph, pdfSections, isAgendaSection } from "../../lib/research-pdf-layout";
-import { dataChartLayout } from "../../lib/research-chart";
+import { dataChartLayout, dataChartHeight, chartKind } from "../../lib/research-chart";
 export type { ResearchEdition } from "../../lib/research-briefing";
 
 Font.register({ family: "AmautaReport", fonts: [
@@ -78,31 +78,39 @@ function Narrative({ text }: { text: string }) {
 // Editorial chart: tinted panel, title, legend at top right, Amauta palette. Drawn from data
 // with the same geometry as the web (research-chart.ts), so labels and scales match.
 const SERIES = ["#621044", "#231F20", "#8C6A7E", "#B8A9B0"];
-const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11";
+const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11", BAND = "#EADDE4";
 const LABEL_SIZE = 6.6;
 function Legend({ chart }: { chart: ResearchChart }) {
+  const kind = chartKind(chart);
   const items = [
-    ...(chart.kind === "bar" ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={SERIES[i % 4]} strokeWidth={1.6}/><Circle cx={7} cy={3.5} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg> }))),
+    ...(kind === "bar" || kind === "hbar" ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: kind === "timeline"
+      ? <Svg width={14} height={7}><Line x1={7} x2={7} y1={7} y2={3} stroke={SERIES[i % 4]} strokeWidth={1}/><Circle cx={7} cy={3} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg>
+      : <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={SERIES[i % 4]} strokeWidth={1.6}/><Circle cx={7} cy={3.5} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg> }))),
+    ...(kind === "range" ? [{ name: chart.rangeLabel || "Rango esperado", swatch: <Svg width={14} height={7}><Rect x={4} y={0.5} width={6} height={6} fill={BAND} stroke={SERIES[0]} strokeWidth={0.5} strokeDasharray="1.5 1"/></Svg> }] : []),
     ...(chart.references || []).map(r => ({ name: r.label, swatch: <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={REF} strokeWidth={1.4} strokeDasharray="3 2"/></Svg> })),
   ];
   if (!items.length) return null;
-  return <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 10, marginTop: 2, marginBottom: 4 }}>{items.map((it, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>{it.swatch}<Text style={{ fontSize: 6.8, color: MUTED }}>{pdfText(it.name)}</Text></View>)}</View>;
+  return <View style={{ flexDirection: "row", justifyContent: "flex-end", flexWrap: "wrap", gap: 10, marginTop: 2, marginBottom: 4 }}>{items.map((it, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>{it.swatch}<Text style={{ fontSize: 6.8, color: MUTED }}>{pdfText(it.name)}</Text></View>)}</View>;
 }
 function DataChart({ chart, width }: { chart: ResearchChart; width: number }) {
-  const height = Math.round(width * (chart.kind === "bar" ? 0.36 : 0.42)), layout = dataChartLayout(chart, width, height, LABEL_SIZE);
+  const height = dataChartHeight(chart, width, LABEL_SIZE), layout = dataChartLayout(chart, width, height, LABEL_SIZE);
   if (!layout) return null;
   const t = (size: number, fill: string, anchor: "start" | "middle" | "end" = "start", weight = 400) => ({ fontFamily: "AmautaReport", fontSize: size, fill, textAnchor: anchor, fontWeight: weight });
   return <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-    {layout.yTicks.map(y => <React.Fragment key={y.text}><Line x1={layout.plot.left} x2={layout.plot.right} y1={y.at} y2={y.at} stroke={GRID} strokeWidth={0.5}/><Text x={layout.plot.left - 5} y={y.at + 2.2} style={t(6.4, MUTED, "end")}>{pdfText(y.text)}</Text></React.Fragment>)}
-    <Line x1={layout.plot.left} x2={layout.plot.right} y1={layout.zero ?? layout.plot.bottom} y2={layout.zero ?? layout.plot.bottom} stroke={INK} strokeWidth={0.7}/>
-    {layout.xTicks.map((x, i) => <Text key={i} x={x.at} y={layout.plot.bottom + 10} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
-    {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={layout.plot.left} x2={layout.plot.right} y1={r.y} y2={r.y} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
+    {layout.grid.map((g, i) => <Line key={`g${i}`} x1={g.x1} x2={g.x2} y1={g.y1} y2={g.y2} stroke={GRID} strokeWidth={0.5}/>)}
+    {layout.yTicks.map((y, i) => <Text key={`y${i}`} x={layout.plot.left - 5} y={y.at + 2.2} style={t(6.4, layout.kind === "hbar" ? INK : MUTED, "end")}>{pdfText(y.text)}</Text>)}
+    {layout.xTicks.map((x, i) => <Text key={`x${i}`} x={x.at} y={layout.plot.bottom + 10 + (x.dy || 0)} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
+    {layout.events.map((e, i) => <React.Fragment key={`e${i}`}><Line x1={e.line.x1} x2={e.line.x2} y1={e.line.y1} y2={e.line.y2} stroke={MUTED} strokeWidth={0.8} strokeDasharray="2 2"/><Text x={e.label.x} y={e.label.y} style={t(LABEL_SIZE, MUTED, e.label.anchor, 700)}>{pdfText(e.text)}</Text></React.Fragment>)}
+    {layout.bands.map((b, i) => <Rect key={`d${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={BAND} stroke={SERIES[0]} strokeWidth={0.5} strokeDasharray="2 1.5"/>)}
     {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]}/>)}
+    <Line x1={layout.axis.x1} x2={layout.axis.x2} y1={layout.axis.y1} y2={layout.axis.y2} stroke={INK} strokeWidth={0.7}/>
+    {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={r.line.x1} x2={r.line.x2} y1={r.line.y1} y2={r.line.y2} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
+    {layout.stems.map((st, i) => <Line key={`t${i}`} x1={st.x1} x2={st.x2} y1={st.y1} y2={st.y2} stroke={SERIES[0]} strokeWidth={1}/>)}
     {layout.series.map((x, i) => <React.Fragment key={`s${i}`}>
-      {x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
-      {(layout.kind === "curve" || x.points.length <= 24) && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}
+      {x.connect && x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
+      {x.markers && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}
     </React.Fragment>)}
-    {layout.labels.map((l, i) => <Text key={`l${i}`} x={l.x} y={l.y} style={t(LABEL_SIZE, INK, l.anchor)}>{pdfText(l.text)}</Text>)}
+    {layout.labels.map((l, i) => <Text key={`l${i}`} x={l.x} y={l.y} style={t(LABEL_SIZE, l.inverse ? "#FFFFFF" : INK, l.anchor)}>{pdfText(l.text)}</Text>)}
   </Svg>;
 }
 function Figure({ chart, width = 470 }: { chart: ResearchChart; width?: number }) {
