@@ -45,10 +45,14 @@ posicionamiento, por clase de activo y tramo ("Pesos · tasa fija", "Hasta media
 
 ESTRUCTURA DEL CUERPO
 Extensión: 400 a 600 palabras. Lunes: hasta 800 (cubre la última rueda y el fin de semana).
-## Afuera — solo lo que movió activos argentinos (1 párrafo).
-## Pesos: tasas, fondeo y dólar — todo lo que define dónde dejar la caja.
-## Deuda en dólares — soberanos y corporativos.
-## Macro y política — un párrafo; solo lo que cambia una expectativa.
+Cuatro secciones, siempre en este orden:
+1. Afuera: solo lo que movió activos argentinos (1 párrafo).
+2. Pesos (tasas, fondeo y dólar): todo lo que define dónde dejar la caja.
+3. Deuda en dólares: soberanos y corporativos.
+4. Macro y política: un párrafo; solo lo que cambia una expectativa.
+Cada sección empieza con un encabezado `## ` que dice la conclusión del día, no el nombre
+de la sección (ej.: `## Dólar contenido y fondeo más caro`). Ese texto exacto es el que
+después va en `section` de sus gráficos.
 Párrafos de hasta 3 oraciones y 75 palabras. La primera oración de cada párrafo es la
 conclusión (el PDF la pone en negrita): nunca empieces con una cita.
 Lo que no cambia una decisión (índices sectoriales, emisiones puntuales, trámites
