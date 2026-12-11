@@ -85,8 +85,8 @@ Exportar la fila candidata y ejecutar, desde la raíz de este repositorio:
 node scripts/lint-research-edition.mjs <edicion.json>
 ```
 
-No encolar con errores. Resolver los avisos o documentar su motivo. Completar los
-ocho puntos del autochequeo editorial, revisar todas las páginas del PDF y verificar
+No encolar con errores. Resolver los avisos o documentar su motivo. Completar todos
+los puntos del autochequeo de la guía vigente, revisar todas las páginas del PDF y verificar
 que la web muestre contenido real. Distinguir un PDF generado localmente de una
 descarga oficial comprobada.
 

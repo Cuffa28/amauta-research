@@ -110,7 +110,7 @@ presentarlo como un semanal final completo. Incorporar el texto aprobado mediant
 revisión archivada, preservando `published_at`.
 
 Verificar cada dato contra el original, ejecutar el control editorial, responder
-los ocho puntos del autochequeo y revisar el PDF completo antes de encolar. La web
+todos los puntos del autochequeo de la guía vigente y revisar el PDF completo antes de encolar. La web
 y el PDF deben coincidir. Conservar referencias, discrepancias y controles de forma
 privada; no incluir notas de proceso en el paper ni enviar mensajes externos
 automáticamente.
