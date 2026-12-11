@@ -59,6 +59,8 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
 
   paragraphs.forEach((p, i) => { const n = words(p); if (n > EDITORIAL_LIMITS.paragraphWords) add("aviso", "densidad", `El párrafo ${i + 1} tiene ${n} palabras (máximo ${EDITORIAL_LIMITS.paragraphWords}).`); });
 
+  const flat = (edition.briefing?.metrics || []).filter(m => !/[+−-]\s?\d|sin cambios|sin variación/i.test(m.context || ""));
+  if (flat.length) add("aviso", "metricas", `Métricas sin variación contra el dato anterior: ${flat.map(m => m.label).join(", ")}. Agregarla en context (ej.: «+40 pb», «sin cambios»).`);
   if (!(edition.briefing?.yesterday || []).some(c => c.text?.trim())) add("aviso", "lo-central", "Faltan las tarjetas de «Lo central» (briefing.yesterday): dos o tres síntesis propias, sin copiar la primera oración del cuerpo.");
   const bodyTickers = findTickers([edition.title, edition.summary, text, edition.briefing?.intro || "", ...(edition.briefing?.metrics || []).flatMap(m => [m.label, m.value, m.context]), ...(edition.briefing?.today || []).flatMap(c => [c.title, c.text]), ...(edition.briefing?.yesterday || []).flatMap(c => [c.title, c.text])].join(" "));
   if (bodyTickers.length) add("error", "tickers", `El texto nombra instrumentos por ticker (${bodyTickers.join(", ")}). Nombrarlos por tipo y vencimiento: «Lecap a febrero 2027», «Boncer 2028», «Global 2030».`);
