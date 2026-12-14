@@ -190,6 +190,31 @@ test('Narrow charts stay readable: category labels that collide drop a row', () 
   assert.ok(pairable(bar) && pairable(rem) && pairable(menu) && !pairable(lecaps));
 });
 
+test('Tables and flows are native visuals; malformed ones are rejected', () => {
+  const tbl = { ...curve, id: 'tbl', kind: 'table', series: undefined, table: { columns: ['Instrumento', 'Corte', 'Cada 30 días'], rows: [['Lecap abril 2027', '2,36%', '2,33%'], ['Lecap agosto 2027', '2,60%', '2,56%']], highlight: [1] } };
+  const flow = { ...curve, id: 'flow', kind: 'flow', series: undefined, steps: [{ title: 'La Fed sube' }, { title: 'Cae la deuda', text: 'Riesgo país 940 pb' }, { title: 'El Tesoro depende de los pesos' }] };
+  assert.deepEqual(validCharts([tbl, flow]).map(c => c.id), ['tbl', 'flow']);
+  const bad = [
+    { ...tbl, table: { ...tbl.table, rows: [['solo una celda']] } },
+    { ...tbl, table: { ...tbl.table, highlight: [5] } },
+    { ...tbl, table: { columns: ['uno'], rows: [['a']] } },
+    { ...flow, steps: flow.steps.slice(0, 2) },
+    { ...flow, steps: [...flow.steps, { title: 'x'.repeat(41) }] },
+  ];
+  for (const b of bad) assert.deepEqual(validCharts([b]), []);
+  const { pairable } = load('./research-chart');
+  assert.ok(pairable(tbl)); assert.ok(!pairable(flow));
+  const { lintEdition: lint } = load('./research-editorial-lint');
+  const ed = { market_date: '2026-12-11', title: 't', summary: 's', body: '## Pesos\n\n' + 'palabra '.repeat(450), coverage: '', sources: [], charts: [{ ...tbl, section: 'Pesos', table: { ...tbl.table, rows: [['S30A7', '2,36%', '2,33%']], highlight: [0] } }] };
+  const fr = lint(ed); assert.ok(fr.some(f => f.rule === 'tickers'), JSON.stringify(fr.map(f => f.rule)));
+});
+
+test('PDF keeps the scenarios and preferences tables whole', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../src/components/pdf/ResearchPDF.tsx'), 'utf8');
+  assert.match(src, /note\.positioning\?\.length \? <View style=\{\{ marginBottom: 12 \}\} wrap=\{false\}>/);
+  assert.match(src, /note\.scenarios\?\.length \? <View style=\{\{ marginBottom: 12 \}\} wrap=\{false\}>/);
+});
+
 test('Annotated line labels max and min besides the last value', () => {
   const line = { ...curve, kind: 'line', decimals: 0, unit: ' pb', annotate: ['max', 'min'], series: [{ name: 'Riesgo país', points: [1100, 1300, 900, 700, 800].map((y, i) => ({ x: `2026-0${i + 4}-01`, y })) }] };
   const l = dataChartLayout(line, 446, 187, 6.6);
@@ -241,7 +266,7 @@ test('Front-page metrics without their change are flagged; with it they pass', (
 
 test('The guide states the 30-day convention and the break-even formula used in the reading', () => {
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /v2\.4/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
+  assert.match(prompt, /v2\.5/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
   // 2,12% to 16/2 (67 days) and 2,46% to 16/7 (217 days) from the 11/12 settlement: 2,61% every 30 days.
   const be = Math.pow(Math.pow(1.0246, 217 / 30) / Math.pow(1.0212, 67 / 30), 30 / 150) - 1;
   assert.equal(Math.round(be * 10000) / 100, 2.61);

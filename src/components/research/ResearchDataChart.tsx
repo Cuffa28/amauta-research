@@ -6,7 +6,22 @@ const SERIES = ["#621044", "#231F20", "#8C6A7E", "#B8A9B0"];
 const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11", BAND = "#EADDE4";
 const LABEL = 11;
 
+function TableView({ chart }: { chart: ResearchChart }) {
+  const t = chart.table!, hl = new Set(t.highlight || []);
+  return <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+    <thead><tr>{t.columns.map((c, i) => <th key={i} style={{ textAlign: t.align?.[i] || (i === 0 ? "left" : "right"), color: "#621044", fontSize: 11, letterSpacing: ".04em", textTransform: "uppercase", borderBottom: "1.5px solid #621044", padding: "4px 6px" }}>{c}</th>)}</tr></thead>
+    <tbody>{t.rows.map((r, j) => <tr key={j} style={{ background: hl.has(j) ? "#FFF6C7" : undefined }}>{r.map((c, i) => <td key={i} style={{ textAlign: t.align?.[i] || (i === 0 ? "left" : "right"), fontWeight: i === 0 || hl.has(j) ? 700 : 400, borderBottom: "1px solid #E6E0E3", padding: "5px 6px" }}>{c}</td>)}</tr>)}</tbody>
+  </table></div>;
+}
+function FlowView({ chart }: { chart: ResearchChart }) {
+  const steps = chart.steps!;
+  return <ol style={{ display: "flex", flexWrap: "wrap", gap: 10, listStyle: "none", margin: 0, padding: 0 }}>{steps.map((x, i) => <li key={i} style={{ flex: "1 1 120px", background: "#fff", borderTop: `3px solid ${i === steps.length - 1 ? REF : SERIES[0]}`, padding: "8px 10px", position: "relative" }}>
+    <strong style={{ display: "block", fontSize: 13 }}>{x.title}</strong>{x.text && <span style={{ fontSize: 12, color: MUTED }}>{x.text}</span>}
+  </li>)}</ol>;
+}
+
 export default function ResearchDataChart({ chart }: { chart: ResearchChart }) {
+  if (chart.kind === "table" || chart.kind === "flow") return <div style={{ background: "#FAF8F9", border: "1px solid #EAE5E7", padding: "12px 14px", color: INK }}>{chart.kind === "table" ? <TableView chart={chart}/> : <FlowView chart={chart}/>}</div>;
   const kind = chartKind(chart), width = 640, height = dataChartHeight(chart, width, LABEL);
   const layout = dataChartLayout(chart, width, height, LABEL);
   if (!layout) return null;

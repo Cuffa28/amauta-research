@@ -113,6 +113,8 @@ export function dataChartHeight(chart: ResearchChart, width: number, size: numbe
 }
 // Charts that can share a row with another one in the PDF.
 export function pairable(chart: ResearchChart) {
+  if (chart.kind === "flow") return false;
+  if (chart.kind === "table") return (chart.table?.columns.length || 0) <= 3 && (chart.table?.rows || []).every(r => r.join(" ").length <= 40);
   const kind = chartKind(chart), n = Math.max(0, ...(chart.series || []).map(x => x.points?.length || 0));
   return kind === "bar" || kind === "range" || kind === "line" || (kind === "timeline" && n <= 8) || (kind === "hbar" && n <= 5 && (chart.series?.[0]?.points || []).every(p => (p.label || "").length <= 14));
 }

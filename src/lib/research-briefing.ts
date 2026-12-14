@@ -12,7 +12,11 @@ export type DataPoint = { x?: number | string; y: number; label?: string; highli
 export type DataSeries = { name: string; points: DataPoint[] };
 export type ChartReference = { value: number; label: string };
 export type ChartEvent = { date: string; label: string };
-export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[]; events?: ChartEvent[]; annotate?: ("max" | "min")[]; rangeLabel?: string };
+// Visuals that are not plotted: a table (auction results, fixed-vs-CER pairs) and a short chain
+// of causes (flow) when the day is explained by a sequence.
+export type ChartTable = { columns: string[]; rows: string[][]; align?: ("left" | "right" | "center")[]; highlight?: number[] };
+export type FlowStep = { title: string; text?: string };
+export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind | "table" | "flow"; table?: ChartTable; steps?: FlowStep[]; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[]; events?: ChartEvent[]; annotate?: ("max" | "min")[]; rangeLabel?: string };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
 export type Stance = "Sobreponderar" | "Neutral" | "Subponderar";
 // Positioning is by asset class, tenor and currency. Tickers are rejected (CNV framework).
@@ -57,7 +61,19 @@ function validPoint(kind: DataKind, p: DataPoint) {
   return typeof p.label === "string" && p.label.trim().length > 0 && p.label.length <= 40;
 }
 const LIMITS: Record<DataKind, { series: number; points: number }> = { curve: { series: 4, points: 40 }, line: { series: 4, points: 400 }, bar: { series: 1, points: 40 }, hbar: { series: 1, points: 12 }, range: { series: 2, points: 24 }, timeline: { series: 1, points: 24 } };
+const shortText = (v: unknown, max: number) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
+function validTable(t?: ChartTable) {
+  if (!t || !Array.isArray(t.columns) || t.columns.length < 2 || t.columns.length > 6 || !t.columns.every(c => shortText(c, 30))) return false;
+  const n = t.columns.length;
+  if (!Array.isArray(t.rows) || t.rows.length < 1 || t.rows.length > 10 || !t.rows.every(r => Array.isArray(r) && r.length === n && r.every(c => typeof c === "string" && c.length <= 60))) return false;
+  if (t.align !== undefined && !(Array.isArray(t.align) && t.align.length === n && t.align.every(a => a === "left" || a === "right" || a === "center"))) return false;
+  return t.highlight === undefined || (Array.isArray(t.highlight) && t.highlight.every(i => Number.isInteger(i) && i >= 0 && i < t.rows.length));
+}
+const validFlow = (steps?: FlowStep[]) => Array.isArray(steps) && steps.length >= 3 && steps.length <= 5 && steps.every(x => x && shortText(x.title, 40) && (x.text === undefined || (typeof x.text === "string" && x.text.length <= 110)));
+// Every visual Amauta draws from data: plotted charts, tables and flows.
 export function isDataChart(c: ResearchChart) {
+  if (c.kind === "table") return validTable(c.table);
+  if (c.kind === "flow") return validFlow(c.steps);
   const kind = c.kind as DataKind;
   if (!LIMITS[kind]) return false;
   const lim = LIMITS[kind];
