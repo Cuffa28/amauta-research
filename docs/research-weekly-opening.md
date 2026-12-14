@@ -33,11 +33,10 @@ sin liquidación sigue siendo una rueda. Registrar por separado período semanal
    confirmadas. Para estas últimas, conservar horizonte, estado y condición de
    revisión. No inventar operaciones ni atribuir posiciones al responsable del
    informe. Seleccionar riesgos y disparadores observables.
-5. **Qué significa para nuestros clientes.** Texto del responsable del informe,
-   orientativamente 80–120 palabras: conversación a abrir, perfiles para los que
-   importa y qué evitar. La IA prepara preguntas y contrasta datos; no presenta un
-   texto propio como criterio personal ya aprobado ni reutiliza un texto anterior
-   sin confirmación.
+5. **Qué significa para nuestros clientes.** Lo escribe la ejecución, con libertad,
+   en 80–120 palabras (decisión de Facundo, 14/12/2026): conversación a abrir,
+   perfiles para los que importa y qué evitar. Va en `briefing.strategyNote.sections`
+   con ese título. No reutilizar el texto de otra semana.
 
 La ubicación de estos bloques en el cuerpo y en los campos de `briefing` se rige
 por la guía editorial vigente de `main`. Aplicar esa versión sin crear reglas
@@ -88,8 +87,7 @@ fundamento y condición de cambio, sin repetir las tablas].
 
 ### Qué significa para nuestros clientes
 
-[Texto aprobado del responsable del informe. Si falta, el pendiente se registra
-internamente y no se publica como si fuera un texto aprobado.]
+[Texto de la ejecución, 80–120 palabras, en `briefing.strategyNote.sections`.]
 
 ## Entrega y controles
 
@@ -98,16 +96,12 @@ para conservar información material verificada, dejando el motivo en controles
 privados. No hay un máximo rígido de páginas. No achicar tipografía ni gráficos
 para cumplir una extensión.
 
-Conservar de dos a cuatro gráficos nativos pertinentes, dibujados con valores
+Conservar de dos a cinco visuales nativos pertinentes, dibujados con valores
 exactos y fuentes públicas. No arrastrar sensibilidades o Macro Lab automáticamente.
 Integrar visión y riesgos sin duplicar argumentos; respetar la estructura del
 exportador vigente y el único PDF de la edición.
 
-Preparar el borrador y solicitar con anticipación el bloque para clientes. Si falta
-al corte, registrar el pendiente y comunicarlo. La publicación informativa base de
-08:45 no se retrasa: circular el contenido verificado sin ese bloque y sin
-presentarlo como un semanal final completo. Incorporar el texto aprobado mediante
-revisión archivada, preservando `published_at`.
+La publicación de las 08:45 no se retrasa por ninguna fuente pendiente.
 
 Verificar cada dato contra el original, ejecutar el control editorial, responder
 todos los puntos del autochequeo de la guía vigente y revisar el PDF completo antes de encolar. La web

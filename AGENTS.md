@@ -19,6 +19,7 @@ Leer también:
 - [`docs/research-editorial.md`](docs/research-editorial.md): estructura y exportación.
 - [`docs/research-publication.md`](docs/research-publication.md): publicación e historial.
 - [`docs/research-weekly-opening.md`](docs/research-weekly-opening.md): apertura semanal y plantilla.
+- [`docs/research-run.md`](docs/research-run.md): procedimiento de las tareas de Claude, modo vigente y entrega.
 
 ## Preparación y publicación
 
