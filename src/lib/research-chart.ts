@@ -141,7 +141,7 @@ function hbarLayout(chart: ResearchChart, width: number, height: number, size: n
   const unit = chart.unit ?? "%", vd = chart.decimals ?? 1, fmt = (v: number, d: number) => fixed(v, d) + unit, hh = size * 1.15;
   const pts = chart.series![0].points, refs = chart.references || [];
   const vals = [...pts.map(p => p.y), ...refs.map(r => r.value), 0];
-  const step = niceStep(Math.max(...vals) - Math.min(...vals) || 1), x0 = Math.floor(Math.min(...vals) / step) * step, x1 = Math.ceil(Math.max(...vals) / step) * step || x0 + step, td = tickDecimals(step);
+  const step = niceStep(Math.max(...vals) - Math.min(...vals) || 1), x0 = Math.floor(Math.min(...vals) / step) * step, x1 = Math.ceil(Math.max(...vals) / step) * step || x0 + step, td = vd === 0 && step >= 1 ? 0 : tickDecimals(step);
   const catW = Math.max(...pts.map(p => textWidth(p.label || "", size))), valW = Math.max(...pts.map(p => textWidth(fmt(p.y, vd), size)));
   const plot = { left: catW + 10, right: width - valW - 8, top: 6 + (refs.length ? hh + 4 : 0), bottom: height - size * 2.4 };
   const sx = (v: number) => plot.left + (v - x0) / (x1 - x0 || 1) * (plot.right - plot.left);
@@ -177,7 +177,7 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
   const ys = [...series.flatMap(s => s.points.flatMap(p => kind === "range" && Number.isFinite(p.low) && Number.isFinite(p.high) ? [p.y, p.low as number, p.high as number] : [p.y])), ...refs.map(r => r.value), ...(kind === "bar" ? [0] : [])];
   const yStep = niceStep(Math.max(...ys) - Math.min(...ys) || 1);
   const y0 = Math.floor(Math.min(...ys) / yStep) * yStep, y1 = Math.ceil(Math.max(...ys) / yStep) * yStep + (kind === "bar" || kind === "timeline" ? yStep * 0.3 : 0) || y0 + yStep;
-  const td = tickDecimals(yStep), tickText = (v: number) => fmt(v, td);
+  const td = vd === 0 && yStep >= 1 ? 0 : tickDecimals(yStep), tickText = (v: number) => fmt(v, td);
   const pad = { l: Math.max(...[y0, y1].map(v => textWidth(tickText(v), size))) + 8, r: 10, t: 8 + (events.length ? hh + 4 : 0), b: size * 2.4 };
   if (kind === "timeline" || (categorical && (() => { const n = series[0].points.length, band = (width - pad.l - pad.r) / n; return series[0].points.some(p => textWidth(p.label || "", size) > band - 3); })())) pad.b = size * 3.6;
   const plot = { left: pad.l, right: width - pad.r, top: pad.t, bottom: height - pad.b };
