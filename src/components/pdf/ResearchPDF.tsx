@@ -134,7 +134,10 @@ function SectionBody({ paragraphs, charts }: { paragraphs: string[]; charts: Res
   const out: React.ReactNode[] = [];
   let p = 0;
   if (paragraphs.length) out.push(<Narrative key="p0" text={paragraphs[p++]}/>);
-  groupRows(charts).forEach(row => {
+  const rows = groupRows(charts), wide = (r: ResearchChart[]) => r.length === 1 && !(isDataChart(r[0]) && pairable(r[0]));
+  // Wide visuals first, right after the lead: they need the most room and the rest of the text
+  // can then fill the page around the narrow ones.
+  [...rows.filter(wide), ...rows.filter(r => !wide(r))].forEach(row => {
     const single = row.length === 1 && isDataChart(row[0]) && pairable(row[0]);
     if (single && p < paragraphs.length) {
       out.push(<View key={row[0].id} style={ROW} wrap={false}><View style={{ width: 231 }}><Figure chart={row[0]} width={231} half/></View><View style={{ flex: 1, paddingLeft: 4 }}><Narrative text={paragraphs[p++]}/></View></View>);
@@ -144,13 +147,29 @@ function SectionBody({ paragraphs, charts }: { paragraphs: string[]; charts: Res
   while (p < paragraphs.length) out.push(<Narrative key={`p${p}`} text={paragraphs[p++]}/>);
   return <>{out}</>;
 }
+function TableVisual({ chart, half }: { chart: ResearchChart; half: boolean }) {
+  const t = chart.table!, hl = new Set(t.highlight || []), fs = half ? 6.8 : 7.4;
+  const cell = (i: number) => ({ flex: i === 0 ? 1.6 : 1, textAlign: (t.align?.[i] || (i === 0 ? "left" : "right")) as "left" | "right" | "center", paddingHorizontal: 3 });
+  return <View style={{ marginTop: 4 }}>
+    <View style={{ flexDirection: "row", borderBottomWidth: 1, borderBottomColor: "#621044", paddingBottom: 3 }}>{t.columns.map((c, i) => <Text key={i} style={[cell(i), { fontSize: half ? 6 : 6.4, fontWeight: 700, color: "#621044", letterSpacing: 0.4 }]}>{pdfText(c.toUpperCase())}</Text>)}</View>
+    {t.rows.map((r, j) => <View key={j} style={{ flexDirection: "row", paddingVertical: 3.2, borderBottomWidth: 0.5, borderBottomColor: "#E6E0E3", backgroundColor: hl.has(j) ? "#FFF6C7" : undefined }}>{r.map((c, i) => <Text key={i} style={[cell(i), { fontSize: fs, color: INK, fontWeight: i === 0 || hl.has(j) ? 700 : 400 }]}>{pdfText(c)}</Text>)}</View>)}
+  </View>;
+}
+function FlowVisual({ chart }: { chart: ResearchChart }) {
+  const steps = chart.steps!;
+  return <View style={{ flexDirection: "row", alignItems: "stretch", marginTop: 6 }}>{steps.map((x, i) => <React.Fragment key={i}>
+    {i > 0 && <View style={{ width: 12, justifyContent: "center", alignItems: "center" }}><Svg width={8} height={10}><Polyline points="1,1 6,5 1,9" fill="none" stroke="#621044" strokeWidth={1.3}/></Svg></View>}
+    <View style={{ flex: 1, backgroundColor: "#FFFFFF", borderTopWidth: 2, borderTopColor: i === steps.length - 1 ? REF : "#621044", padding: 5 }}>
+      <Text style={{ fontSize: 7.4, fontWeight: 700, color: INK, lineHeight: 1.2 }}>{pdfText(x.title)}</Text>
+      {x.text ? <Text style={{ fontSize: 6.6, color: MUTED, marginTop: 2, lineHeight: 1.25 }}>{pdfText(x.text)}</Text> : null}
+    </View></React.Fragment>)}</View>;
+}
 function Figure({ chart, width = 470, half = false, grow = false }: { chart: ResearchChart; width?: number; half?: boolean; grow?: boolean }) {
   if (isDataChart(chart)) {
     const inner = width - 20, label = `Elaboración FA Research · datos al ${chart.date.split("-").reverse().join("/")}`;
     return <View style={{ marginTop: half ? 0 : 2, marginBottom: half ? 0 : 10, padding: 10, backgroundColor: "#FAF8F9", borderWidth: 0.75, borderColor: "#EAE5E7", ...(grow ? { flex: 1 } : {}) }} wrap={false}>
       <Text style={[s.figureTitle, { marginBottom: 0, fontSize: half ? 8.2 : 9 }]}>{pdfText(chart.title)}</Text>
-      <Legend chart={chart}/>
-      <DataChart chart={chart} width={inner} size={half ? 6 : LABEL_SIZE}/>
+      {chart.kind === "table" ? <TableVisual chart={chart} half={half}/> : chart.kind === "flow" ? <FlowVisual chart={chart}/> : <><Legend chart={chart}/><DataChart chart={chart} width={inner} size={half ? 6 : LABEL_SIZE}/></>}
       {chart.xLabel ? <Text style={[s.caption, { textAlign: "right", marginTop: 0 }]}>{pdfText(chart.xLabel)}</Text> : null}
       <Text style={[s.caption, { marginTop: 3, fontSize: half ? 6.8 : 7.5 }]}>{pdfText(chart.caption)}</Text>
       {chart.source && isPublicSource(chart.source) ? <Link src={chart.source} style={[s.source, { marginTop: 2 }]}>{label}</Link> : <Text style={[s.source, { marginTop: 2 }]}>{label}</Text>}
@@ -201,15 +220,16 @@ function PrefRow({ p }: { p: NonNullable<StrategyNote["positioning"]>[number] })
 function StrategyReading({ note, closing, figures }: { note: StrategyNote; closing?: React.ReactNode; figures?: React.ReactNode }) {
   return <View>
     {note.thesis && <Text style={[s.noteIntro, { marginTop: 4 }]}><Text style={{ fontWeight: 700 }}>La tesis. </Text>{pdfParagraph(note.thesis)}</Text>}
-    {note.positioning?.length ? <View style={{ marginBottom: 12 }}>
-      <View wrap={false}><Text style={s.blockTitle}>Preferencias de trabajo</Text><Text style={[s.caption, { marginTop: 0 }]}>Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.</Text>
+    {/* Tables never split across pages: the whole block moves if it does not fit. */}
+    {note.positioning?.length ? <View style={{ marginBottom: 12 }} wrap={false}>
+      <View><Text style={s.blockTitle}>Preferencias de trabajo</Text><Text style={[s.caption, { marginTop: 0 }]}>Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.</Text>
       <View style={[s.table, { marginBottom: 0 }]}><View style={s.tr}><Text style={[s.th, { width: 128 }]}>CLASE DE ACTIVO</Text><Text style={[s.th, { width: 82 }]}>PREFERENCIA</Text><Text style={[s.th, { width: 88 }]}>PLAZO</Text><Text style={[s.th, { flex: 1 }]}>POR QUÉ</Text></View>
       <PrefRow p={note.positioning[0]}/></View></View>
       {note.positioning.slice(1).map((p, i) => <PrefRow key={i} p={p}/>)}
     </View> : null}
     {figures}
-    {note.scenarios?.length ? <View style={{ marginBottom: 12 }}>
-      <View wrap={false}><Text style={s.blockTitle}>Escenarios</Text><View style={[s.table, { marginBottom: 0 }]}>
+    {note.scenarios?.length ? <View style={{ marginBottom: 12 }} wrap={false}>
+      <View><Text style={s.blockTitle}>Escenarios</Text><View style={[s.table, { marginBottom: 0 }]}>
         <View style={s.tr}><Text style={[s.th, { width: 64 }]}>ESCENARIO</Text><Text style={[s.th, { width: 236 }]}>QUÉ TIENE QUE PASAR</Text><Text style={[s.th, { flex: 1 }]}>QUÉ HACEMOS</Text></View>
         <ScenarioRow x={note.scenarios[0]}/></View></View>
       {note.scenarios.slice(1).map((x, i) => <ScenarioRow key={i} x={x}/>)}
@@ -271,7 +291,7 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
     {/* The reading follows the analysis on the same page (bordó rule on top) instead of a forced
         page break that left the previous page half empty. */}
     {note && <>
-      <View style={s.noteStart} minPresenceAhead={150}><Text style={s.label}>NUESTRA LECTURA · FA RESEARCH</Text><Text id="research-strategy" style={s.noteTitle}>{pdfText(note.title)}</Text><Text style={s.muted}>Información al {dateTimeART(note.cutoff)} ART · Cierre {shortDate(edition.market_date)}</Text>{!note.thesis && <Text style={s.noteIntro}>{pdfText(note.intro)}</Text>}</View>
+      <View style={s.noteStart} wrap={false} minPresenceAhead={150}><Text style={s.label}>NUESTRA LECTURA · FA RESEARCH</Text><Text id="research-strategy" style={s.noteTitle}>{pdfText(note.title)}</Text><Text style={s.muted}>Información al {dateTimeART(note.cutoff)} ART · Cierre {shortDate(edition.market_date)}</Text>{!note.thesis && <Text style={s.noteIntro}>{pdfText(note.intro)}</Text>}</View>
       {/* Charts of the reading go right after the preferences they support; the notice closes the last block. */}
       <StrategyReading note={note} closing={<Disclaimer/>} figures={strategyCharts.length ? <Figures charts={strategyCharts}/> : null}/>
     </>}

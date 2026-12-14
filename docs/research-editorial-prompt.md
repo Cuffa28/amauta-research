@@ -1,4 +1,4 @@
-# Redacción, lectura y gráficos del FA Research Daily (v2.4 · 11/12/2026)
+# Redacción, lectura y gráficos del FA Research Daily (v2.5 · 14/12/2026)
 
 Fuente versionada del bloque de la tarea programada (Codex/ChatGPT) que reemplaza a
 "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE (prevalece sobre
@@ -11,7 +11,7 @@ coinciden con `EDITORIAL_LIMITS` en `src/lib/research-editorial-lint.ts`.
 ---
 
 ```
-REDACCIÓN, LECTURA Y GRÁFICOS · v2.4 · 11/12/2026. Este bloque reemplaza y prevalece
+REDACCIÓN, LECTURA Y GRÁFICOS · v2.5 · 14/12/2026. Este bloque reemplaza y prevalece
 sobre: "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE
 (prevalece sobre TODO límite…)", "FORMATO DAILY Y NOTA SEPARADA", "ESCENARIOS Y
 RIESGOS — REGLA PERMANENTE", "LECTURA VISUAL" y "GRÁFICOS". Fuente versionada:
@@ -112,7 +112,11 @@ mismas respuestas.
   y pasada a mensual. Conclusión por tramo: "la fija paga más si la inflación promedio
   queda debajo de X% mensual; el REM espera Y%: preferimos [fija/CER] por Z pp". Usar
   pares de vencimiento parecido y la misma liquidación. Sin certezas: es contra el REM.
-- CAUCIÓN VS MONEY MARKET. La caución se compara solo con fondos money market (T+0):
+- CAUCIÓN VS MONEY MARKET. Solo cuando la liquidez en pesos es noticia: la caución o
+  los fondos money market se mueven fuerte (más de 1 punto de TNA en el día o en la
+  semana), cambian encajes o tasas del BCRA, la licitación retira o vuelca muchos pesos,
+  fin de mes, aguinaldo o vencimientos grandes. Si no, ni texto ni gráfico.
+  La caución se compara solo con fondos money market (T+0):
   nunca con Lecaps, Boncaps ni la curva de tasa fija, ni con plazo fijo o cuentas
   remuneradas. Tres fondos y su promedio: Lombard Renta en Pesos, el T+0 de One618 (ex
   Consultatio) y FIMA Premium (Galicia). TNA de los últimos 7 días, misma fecha, de
@@ -137,11 +141,32 @@ resultados de licitación) va al borrador siguiente, aunque sea material. La ún
 excepción es corregir un error de dato ya publicado, sin cambiar el resto. Esta regla
 prevalece sobre las revisiones de las 10:05 de los otros bloques.
 
-GRÁFICOS
-- Dos a cinco por informe (el publicador no publica con menos de dos), junto al
-  argumento que explican, con título que diga la conclusión y una línea de qué muestra
-  y por qué importa. Cada gráfico sostiene una decisión distinta; nunca dos del mismo
-  dato.
+GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
+- Ningún gráfico es fijo ni obligatorio todos los días. Primero elegir los dos o tres
+  mensajes del día que cambian una decisión. Para cada uno, preguntarse: ¿un visual lo
+  prueba mejor que una oración? Si la oración alcanza, no hay visual. Lo que pasó sin
+  consecuencias no se grafica.
+- Elegir la forma por lo que hay que mostrar:
+  · rendimiento según el plazo (dónde está el premio) → `curve`.
+  · fechas que importan (vencimientos, elecciones, licitación, pagos) → `timeline`.
+  · partes de un total o componentes (licitación por tipo, IPC por componente) → `bar`.
+  · ranking de nombres (fondos, bonos por rendimiento) → `hbar`.
+  · un dato contra lo que se esperaba (REM, consenso) → `range`.
+  · una tendencia en el tiempo, con las fechas que la explican → `line` con `events`.
+  · varios datos por instrumento que el lector va a buscar (resultado de licitación:
+    plazo, tasa de corte, monto, tasa cada 30 días; pares fija/CER con su empate) →
+    `table`.
+  · una secuencia de causas cuando el día se explica así (la Fed sube → baja la deuda
+    → el Tesoro depende de los pesos) → `flow`, de 3 a 5 pasos, como máximo uno por
+    informe y solo si esa cadena es la noticia.
+- Según el día: licitación → tabla de resultados y la curva con los cortes; dato de
+  inflación → barras por componente y el dato contra el REM; liquidez en el centro →
+  money market contra caución; semana de vencimientos → `timeline`; golpe externo →
+  `line` con la fecha del evento.
+- Entre dos y cinco visuales por informe, sumando gráficos, tablas y cadenas (el
+  publicador no publica con menos de dos). Cada uno, junto al párrafo que prueba, con
+  título que diga la conclusión y una línea que diga qué mirar ("la barra amarilla es el
+  resto: no bajó"). Cada uno sostiene una decisión distinta; nunca dos del mismo dato.
 - Todos dibujados por Amauta con datos. Nunca imágenes ni recortes de otros documentos.
 - Los valores salen de tablas o series con número exacto y fecha (cierre de mercado,
   INDEC, BCRA, Estadística Ciudad). Nunca estimar valores leyendo el gráfico de otra
@@ -163,6 +188,11 @@ GRÁFICOS
     `rangeLabel` dice qué es el rango. Con la inflación de empate como `references`.
   · `timeline`: valores sobre un eje de fechas sin línea que los una, `{x:
     "2027-02-16", y, label: "16 feb"}`, hasta 24 (menú de vencimientos, licitación).
+  · `table`: `table: {columns: [...], rows: [[...]], align?: ["left", "right", …],
+    highlight?: [índices de fila]}`, de 2 a 6 columnas y hasta 10 filas, con los números
+    ya formateados ("2,33%", "$5,59 billones") y sin tickers ("Lecap abril 2027").
+  · `flow`: `steps: [{title, text?}]`, de 3 a 5 pasos; título de hasta 40 caracteres y
+    texto de hasta 110; el último paso es lo que significa para nosotros.
 - `events: [{date, label}]` en `line` y `timeline`, hasta tres: fechas que cambian la
   lectura (elecciones generales del 24/10/2027 según el cronograma oficial, licitación,
   dato del INDEC).
@@ -172,7 +202,8 @@ GRÁFICOS
   curvas o vencimientos de tasa fija.
 - Hasta dos gráficos por sección. Dos gráficos de la misma sección que no sean `curve`
   se imprimen lado a lado: preferir para ellos `bar`, `range`, `line`, `timeline` de
-  hasta 8 vencimientos o `hbar` de hasta 5 filas con nombres de hasta 14 caracteres,
+  hasta 8 vencimientos, `hbar` de hasta 5 filas con nombres de hasta 14 caracteres o
+  `table` de hasta 3 columnas,
   con títulos cortos (hasta 60 caracteres). Un gráfico así, solo, va al lado del
   párrafo siguiente; las curvas van a todo el ancho.
 - `unit` (por defecto "%") y `decimals` (2 en curvas, 1 en el resto).
@@ -187,9 +218,9 @@ AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
 3. ¿Hay como máximo tres frases del tipo "es X, no Y" / "no equivale a"?
 4. ¿Ningún ticker aparece en título, resumen, cuerpo, briefing, nota ni gráficos?
 5. ¿Cada `chart.section` coincide exactamente con un encabezado `## …` del cuerpo?
-6. ¿Hay entre dos y cinco gráficos dibujados por Amauta (`curve`, `line`, `bar`,
-   `hbar`, `range` o `timeline`), cada uno para una decisión distinta, con datos
-   exactos y fuente pública?
+6. ¿Hay entre dos y cinco visuales dibujados por Amauta (gráficos, tablas o una
+   cadena), elegidos por los mensajes del día y no por costumbre, cada uno para una
+   decisión distinta, con datos exactos y fuente pública?
 7. ¿`strategyNote` es de esta rueda, `status: "working"`, con `thesis`, 4–8
    preferencias con `stance` válido, `scenarios`, `triggers` y "Para nosotros"?
 8. ¿Hay dos o tres tarjetas de "Lo central" propias?
