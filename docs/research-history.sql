@@ -103,7 +103,7 @@ begin
          or expected_wheel is null or d.market_date<>expected_wheel
          or pg_catalog.md5(d.body) is distinct from q.body_md5 or pg_catalog.md5(d.sources::text) is distinct from q.sources_md5
          or pg_catalog.md5(d.charts::text) is distinct from q.charts_md5 or pg_catalog.md5(d.briefing::text) is distinct from q.briefing_md5
-         or d.briefing is null or jsonb_array_length(d.sources)=0 or jsonb_array_length(d.charts)<2
+         or d.briefing is null or jsonb_array_length(d.sources)=0 or jsonb_typeof(d.charts) is distinct from 'array'
          or length(d.body)=0 then
          result:='blocked_validation';message:='El borrador no coincide con la revisión editorial, sus gráficos o la última rueda verificada.';
        else

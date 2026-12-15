@@ -51,8 +51,8 @@ de fuentes como SQL ejecutable. Comparar lectura posterior con la versión revis
 Si cambia body/sources/charts/briefing, volver a revisar y renovar hashes.
 Los hashes detectan cambios posteriores, no sustituyen el análisis editorial.
 
-El publicador exige última rueda verificada, borrador, fuentes, briefing y al menos dos
-gráficos. Archiva el borrador completo transaccionalmente antes de publicarlo. No publica
+El publicador exige última rueda verificada, borrador, fuentes y briefing. La cantidad de
+gráficos la decide la edición (sin mínimo desde el 15/12/2026). Archiva el borrador completo transaccionalmente antes de publicarlo. No publica
 una segunda edición en el mismo día. Nunca cambiar una edición publicada sin archivar
 una revisión completa. El control posterior conserva portada previa con sus imágenes
 y verifica Page/DB antes de anunciar éxito.
