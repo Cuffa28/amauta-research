@@ -266,7 +266,7 @@ test('Front-page metrics without their change are flagged; with it they pass', (
 
 test('The guide states the 30-day convention and the break-even formula used in the reading', () => {
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /v2\.5/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
+  assert.match(prompt, /v2\.6/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
   // 2,12% to 16/2 (67 days) and 2,46% to 16/7 (217 days) from the 11/12 settlement: 2,61% every 30 days.
   const be = Math.pow(Math.pow(1.0246, 217 / 30) / Math.pow(1.0212, 67 / 30), 30 / 150) - 1;
   assert.equal(Math.round(be * 10000) / 100, 2.61);
@@ -274,6 +274,16 @@ test('The guide states the 30-day convention and the break-even formula used in 
   const covered = [1.9, 1.8, 1.7, 1.8, 1.7, 1.6].reduce((a, m) => a * (1 + m / 100), 1);
   assert.equal(Math.round((Math.pow(1.235 / covered, 1 / 6) - 1) * 10000) / 100, 1.8);
   assert.match(prompt, /1,80% por mes de junio a noviembre 2027/);
+});
+
+test('Data sources: Monitor Argy, Fonditos and La Pizarra are mapped one source per datum and wired into the run and the guide', () => {
+  const map = fs.readFileSync('docs/research-sources.md', 'utf8');
+  const run = fs.readFileSync('docs/research-run.md', 'utf8');
+  const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
+  for (const s of ['Monitor Argy', 'Fonditos', 'La Pizarra']) assert.match(map, new RegExp(s));
+  assert.match(map, /Una sola fuente por dato/); assert.match(map, /Barrido fijo/); assert.match(map, /expectativas_rem/); assert.match(map, /Nunca `…\/api\/…`/);
+  assert.match(run, /research-sources\.md/); assert.match(run, /Leer los cinco completos/); assert.match(run, /Uso de fuentes/);
+  assert.match(prompt, /docs\/research-sources\.md/); assert.match(prompt, /últimas cinco ediciones/);
 });
 
 test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () => {
