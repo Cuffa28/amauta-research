@@ -1,4 +1,4 @@
-# Redacción, lectura y gráficos del FA Research Daily (v2.5 · 14/12/2026)
+# Redacción, lectura y gráficos del FA Research Daily (v2.6 · 15/12/2026)
 
 Fuente versionada del bloque de la tarea programada (Codex/ChatGPT) que reemplaza a
 "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE (prevalece sobre
@@ -11,7 +11,7 @@ coinciden con `EDITORIAL_LIMITS` en `src/lib/research-editorial-lint.ts`.
 ---
 
 ```
-REDACCIÓN, LECTURA Y GRÁFICOS · v2.5 · 14/12/2026. Este bloque reemplaza y prevalece
+REDACCIÓN, LECTURA Y GRÁFICOS · v2.6 · 15/12/2026. Este bloque reemplaza y prevalece
 sobre: "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE
 (prevalece sobre TODO límite…)", "FORMATO DAILY Y NOTA SEPARADA", "ESCENARIOS Y
 RIESGOS — REGLA PERMANENTE", "LECTURA VISUAL" y "GRÁFICOS". Fuente versionada:
@@ -168,9 +168,16 @@ GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
   título que diga la conclusión y una línea que diga qué mirar ("la barra amarilla es el
   resto: no bajó"). Cada uno sostiene una decisión distinta; nunca dos del mismo dato.
 - Todos dibujados por Amauta con datos. Nunca imágenes ni recortes de otros documentos.
-- Los valores salen de tablas o series con número exacto y fecha (cierre de mercado,
-  INDEC, BCRA, Estadística Ciudad). Nunca estimar valores leyendo el gráfico de otra
-  casa ni completar datos ambiguos.
+- Los valores salen de tablas o series con número exacto y fecha. Las fuentes de datos
+  son Monitor Argy, Fonditos y La Pizarra, con la asignación de un dato a una fuente de
+  docs/research-sources.md; las páginas oficiales (INDEC, BCRA, Estadística Ciudad,
+  Finanzas) cuando el dato todavía no llegó a ellas. Nunca estimar valores leyendo el
+  gráfico de otra casa ni completar datos ambiguos.
+- Variedad: antes de elegir, mirar los visuales de las últimas cinco ediciones y no
+  repetir el mismo dato con el mismo tipo de gráfico salvo que haya cambiado la lectura
+  (el título dice qué cambió). Si una casa trae un gráfico que cuenta algo bien, tomar la
+  idea y rearmarlo con datos propios. El menú de preguntas de docs/research-sources.md
+  sirve para encontrar el visual que prueba cada mensaje.
 - `section` tiene que coincidir carácter por carácter con el encabezado `## …` de la
   sección del cuerpo donde va el gráfico (sin los `##`). Copiarlo del cuerpo. Los
   gráficos de Escenarios y riesgos van en `strategyNote.chartIds`.
@@ -183,7 +190,8 @@ GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
   · `hbar`: ranking horizontal con nombres largos, `{label, y, highlight?}`, hasta 12
     filas (money market contra caución, con la caución como `references`).
   · `range`: valor central con rango, `{label, y, low, high}` (mediana del REM y
-    percentiles 25–75 del Excel de resultados del REM, nunca leídos del gráfico del
+    percentiles 25–75 del Excel de resultados del REM, que trae Fonditos en
+    `expectativas_rem` con la URL del Excel para `source`; nunca leídos del gráfico del
     BCRA); segunda serie opcional con el dato observado en las mismas categorías;
     `rangeLabel` dice qué es el rango. Con la inflación de empate como `references`.
   · `timeline`: valores sobre un eje de fechas sin línea que los una, `{x:
@@ -221,6 +229,9 @@ AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
 6. ¿Hay entre dos y cinco visuales dibujados por Amauta (gráficos, tablas o una
    cadena), elegidos por los mensajes del día y no por costumbre, cada uno para una
    decisión distinta, con datos exactos y fuente pública?
+6b. ¿Los números y los visuales salen de Monitor Argy, Fonditos o La Pizarra según
+   docs/research-sources.md (u oficiales si el dato no llegó), y ningún visual repite
+   uno de las últimas cinco ediciones sin que haya cambiado la lectura?
 7. ¿`strategyNote` es de esta rueda, `status: "working"`, con `thesis`, 4–8
    preferencias con `stance` válido, `scenarios`, `triggers` y "Para nosotros"?
 8. ¿Hay dos o tres tarjetas de "Lo central" propias?
