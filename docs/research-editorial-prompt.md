@@ -156,6 +156,16 @@ GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
   · varios datos por instrumento que el lector va a buscar (resultado de licitación:
     plazo, tasa de corte, monto, tasa cada 30 días; pares fija/CER con su empate) →
     `table`.
+  · dos valores por categoría (esperado contra corte de una licitación, antes contra
+    ahora, empate contra REM por plazo) → `compare`.
+  · umbrales sobre un eje de precios (dólar de hoy, futuros, empate de una Lecap, techo
+    de la banda) con la zona donde gana una opción → `scale`.
+  · de dónde sale un total o en qué se va (dólares para un vencimiento, factores de la
+    base monetaria, resultado fiscal) → `waterfall`.
+  · cuánto dura cada instrumento desde la liquidación, con las fechas que importan
+    (menú de una licitación, vencimientos contra la elección) → `span`.
+  · composición de varios totales (licitación por tipo de instrumento, IPC por
+    componente mes a mes, flujos de FCI por categoría) → `stacked`.
   · una secuencia de causas cuando el día se explica así (la Fed sube → baja la deuda
     → el Tesoro depende de los pesos) → `flow`, de 3 a 5 pasos, como máximo uno por
     informe y solo si esa cadena es la noticia.
@@ -200,6 +210,16 @@ GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
   · `table`: `table: {columns: [...], rows: [[...]], align?: ["left", "right", …],
     highlight?: [índices de fila]}`, de 2 a 6 columnas y hasta 10 filas, con los números
     ya formateados ("2,33%", "$5,59 billones") y sin tickers ("Lecap abril 2027").
+  · `compare`: dos series con las mismas categorías `{label, y}`; la primera es el punto
+    de partida (esperado, antes) y la segunda el resultado (corte, ahora), hasta 12.
+  · `scale`: una serie de 2 a 8 niveles `{label, y, highlight?}` (el resaltado es el
+    umbral de decisión, se dibuja como rombo) y `zone: {from, to, label}` opcional.
+  · `waterfall`: una serie `{label, y, total?, highlight?}`; cada paso suma o resta desde
+    el acumulado y `total: true` dibuja la barra desde cero (necesidad, resultado).
+  · `span`: una serie `{label, x: "2027-08-31", start?, highlight?}` (desde `start` o la
+    fecha del gráfico hasta el vencimiento), hasta 12 filas, con `events` (elecciones).
+  · `stacked`: de 2 a 5 series con las mismas categorías y valores positivos; arriba de
+    cada columna va el total.
   · `flow`: `steps: [{title, text?}]`, de 3 a 5 pasos; título de hasta 40 caracteres y
     texto de hasta 110; el último paso es lo que significa para nosotros.
 - `events: [{date, label}]` en `line` y `timeline`, hasta tres: fechas que cambian la

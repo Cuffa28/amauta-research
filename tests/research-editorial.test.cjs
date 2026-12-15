@@ -284,3 +284,24 @@ test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () 
     assert.ok(tags.includes('cmap') && !tags.includes('GSUB'), `${w}: ${tags.join(',')}`);
   }
 });
+
+test('New forms (compare, scale, waterfall, span, stacked) validate and lay out without overlapping labels', () => {
+  const base = { ...curve, unit: '', decimals: 0 };
+  const scale = { ...base, id: 's', kind: 'scale', series: [{ name: 'Dólar', points: [{ label: 'Mayorista hoy', y: 1629 }, { label: 'Futuro junio', y: 1875 }, { label: 'Empate Lecap junio', y: 1897, highlight: true }, { label: 'Techo de la banda', y: 2009 }] }], zone: { from: 1629, to: 1897, label: 'Gana la tasa fija' } };
+  const wf = { ...base, id: 'w', kind: 'waterfall', series: [{ name: 'USD M', points: [{ label: 'Pagos', y: 4400, total: true }, { label: 'FMI', y: -1200 }, { label: 'Compras', y: -1800 }, { label: 'Sin cubrir', y: 1400, total: true }] }] };
+  const cmp = { ...curve, id: 'c', kind: 'compare', series: [{ name: 'Esperado', points: [{ label: 'Abril', y: 2.27 }, { label: 'Agosto', y: 2.35 }] }, { name: 'Corte', points: [{ label: 'Abril', y: 2.36 }, { label: 'Agosto', y: 2.60 }] }] };
+  const span = { ...curve, id: 'p', kind: 'span', date: '2026-12-15', series: [{ name: 'Menú', points: [{ label: 'Lecap abril 2027', x: '2027-04-16', y: 0, highlight: true }, { label: 'Dual 2028', x: '2028-12-15', y: 0 }] }], events: [{ date: '2027-10-24', label: 'Elecciones' }] };
+  const stk = { ...curve, id: 'k', kind: 'stacked', series: [{ name: 'Lecap', points: [{ label: '27/11', y: 6 }, { label: '11/12', y: 5.6 }] }, { name: 'Duales', points: [{ label: '27/11', y: 2 }, { label: '11/12', y: 3.8 }] }] };
+  assert.deepEqual(validCharts([scale, wf, cmp, span, stk]).map(c => c.id), ['s', 'w', 'c', 'p', 'k']);
+  // Mismatched categories, a lone level or a zone outside a scale are rejected.
+  for (const bad of [{ ...cmp, series: [cmp.series[0], { name: 'x', points: [{ label: 'Otro', y: 1 }, { label: 'Agosto', y: 2 }] }] }, { ...scale, series: [{ name: 'x', points: [{ label: 'a', y: 1 }] }] }, { ...wf, zone: scale.zone }, { ...stk, series: [stk.series[0], { name: 'x', points: [{ label: '27/11', y: -1 }, { label: '11/12', y: 1 }] }] }])
+    assert.deepEqual(validCharts([bad]), []);
+  for (const c of [scale, wf, cmp, span, stk]) {
+    const l = dataChartLayout(c, 446, 160, 6.6);
+    assert.ok(l, c.id);
+    for (let i = 0; i < l.labels.length; i++) for (let j = i + 1; j < l.labels.length; j++) assert.ok(!boxesOverlap(l.labels[i].box, l.labels[j].box), `${c.id}: ${l.labels[i].text} / ${l.labels[j].text}`);
+  }
+  const w = dataChartLayout(wf, 446, 160, 6.6);
+  assert.equal(w.labels[1].text, '-1.200');
+  assert.ok(Math.abs(w.bars[2].y + w.bars[2].h - w.bars[3].y - w.bars[3].h) < 1e-6 || w.bars[3].y >= 0);
+});

@@ -88,8 +88,12 @@ export type ChartLayout = {
   yTicks: { v?: number; at: number; text: string }[];
   xTicks: { at: number; text: string; dy?: number }[];
   series: { name: string; connect: boolean; markers: boolean; points: (DataPoint & { cx: number; cy: number })[] }[];
-  bars: { x: number; y: number; w: number; h: number; value: number; label: string; highlight: boolean; negative: boolean }[];
+  bars: { x: number; y: number; w: number; h: number; value: number; label: string; highlight: boolean; negative: boolean; tone?: number }[];
   bands: Box[];
+  // Shaded areas that are not ranges: the zone of a scale (where a choice wins).
+  zones?: (Box & { label: PlacedLabel })[];
+  // Legend entries drawn as filled squares (layers of a stack).
+  swatches?: { name: string; tone: number }[];
   stems: Seg[];
   zero: number | null;
   references: { y: number; value: number; text: string; line: Seg; label: PlacedLabel }[];
@@ -97,16 +101,17 @@ export type ChartLayout = {
   labels: PlacedLabel[];
 };
 
-const KINDS: DataKind[] = ["curve", "line", "bar", "hbar", "range", "timeline"];
+const KINDS: DataKind[] = ["curve", "line", "bar", "hbar", "range", "timeline", "compare", "scale", "waterfall", "span", "stacked"];
 export const chartKind = (chart: ResearchChart): DataKind => KINDS.includes(chart.kind as DataKind) ? chart.kind as DataKind : "curve";
 
 // Drawing height for a given width. Horizontal bars grow with the number of rows.
 export function dataChartHeight(chart: ResearchChart, width: number, size: number) {
   const kind = chartKind(chart);
-  if (kind === "hbar") {
+  if (kind === "hbar" || kind === "compare" || kind === "span") {
     const rows = chart.series?.[0]?.points?.length || 1;
-    return Math.round(Math.max(width * 0.22, rows * size * 3.1 + size * 3 + (chart.references?.length ? size * 1.8 : 0)));
+    return Math.round(Math.max(width * 0.22, rows * size * 3.1 + size * 3 + (chart.references?.length || chart.events?.length ? size * 1.8 : 0)));
   }
+  if (kind === "scale") return Math.round(Math.max(size * 13, width * (width < 300 ? 0.42 : 0.2)));
   // Compact so two figures and their text fit a page; narrow (side-by-side) charts get taller.
   const ratio = kind === "bar" ? 0.3 : kind === "timeline" ? 0.32 : 0.36;
   return Math.round(width * (width < 300 ? ratio + 0.16 : ratio));
@@ -116,7 +121,9 @@ export function pairable(chart: ResearchChart) {
   if (chart.kind === "flow") return false;
   if (chart.kind === "table") return (chart.table?.columns.length || 0) <= 3 && (chart.table?.rows || []).every(r => r.join(" ").length <= 40);
   const kind = chartKind(chart), n = Math.max(0, ...(chart.series || []).map(x => x.points?.length || 0));
-  return kind === "bar" || kind === "range" || kind === "line" || (kind === "timeline" && n <= 8) || (kind === "hbar" && n <= 5 && (chart.series?.[0]?.points || []).every(p => (p.label || "").length <= 14));
+  const shortLabels = (chart.series?.[0]?.points || []).every(p => (p.label || "").length <= 14);
+  return kind === "bar" || kind === "range" || kind === "line" || kind === "stacked" || kind === "scale" || (kind === "timeline" && n <= 8) || (kind === "waterfall" && n <= 6)
+    || ((kind === "hbar" || kind === "compare" || kind === "span") && n <= 5 && shortLabels);
 }
 // A category label that would touch the previous one drops a row.
 function stagger(ticks: { at: number; text: string; dy?: number }[], size: number) {
@@ -165,12 +172,146 @@ function hbarLayout(chart: ResearchChart, width: number, height: number, size: n
     yTicks: bars.map(b => ({ at: b.y + b.h / 2, text: b.label })), xTicks, series: [], bars, bands: [], stems: [], zero: null, references, events: [], labels };
 }
 
+
+const TONE_COUNT = 4;
+// Rows down the left (categories), values or dates along the bottom: shared frame of compare and span.
+function rowFrame(labels: string[], width: number, height: number, size: number, rightPad: number, topPad: number) {
+  const catW = Math.max(...labels.map(l => textWidth(l, size)));
+  const plot = { left: catW + 10, right: width - rightPad, top: 6 + topPad, bottom: height - size * 2.4 };
+  const band = (plot.bottom - plot.top) / labels.length;
+  return { plot, band, cy: (i: number) => plot.top + band * (i + 0.5) };
+}
+// Dumbbell: each category is a row with two dots (first series = before/expected, second = now/observed)
+// joined by a line; values sit outside the pair.
+function compareLayout(chart: ResearchChart, width: number, height: number, size: number): ChartLayout {
+  const unit = chart.unit ?? "%", vd = chart.decimals ?? 1, fmt = (v: number, d: number) => fixed(v, d) + unit, hh = size * 1.15;
+  const [a, b] = chart.series!, refs = chart.references || [], labels = a.points.map(p => p.label || "");
+  const vals = [...a.points.map(p => p.y), ...b.points.map(p => p.y), ...refs.map(r => r.value)];
+  const step = niceStep(Math.max(...vals) - Math.min(...vals) || 1), x0 = Math.floor(Math.min(...vals) / step) * step, x1 = Math.ceil(Math.max(...vals) / step) * step || x0 + step;
+  const valW = Math.max(...vals.map(v => textWidth(fmt(v, vd), size)));
+  const { plot, cy } = rowFrame(labels, width, height, size, valW + 8, refs.length ? hh + 4 : 0);
+  plot.left += valW + 6;
+  const sx = (v: number) => plot.left + (v - x0) / (x1 - x0 || 1) * (plot.right - plot.left);
+  const td = vd === 0 && step >= 1 ? 0 : tickDecimals(step), xTicks: ChartLayout["xTicks"] = [];
+  for (let v = x0; v <= x1 + step / 1e6; v += step) { const r = Math.round(v * 1e6) / 1e6; xTicks.push({ at: sx(r), text: fmt(r, td) }); }
+  const series = [a, b].map(s => ({ name: s.name, connect: false, markers: true, points: s.points.map((p, i) => ({ ...p, cx: sx(p.y), cy: cy(i) })) }));
+  const stems = labels.map((_, i) => ({ x1: series[0].points[i].cx, y1: cy(i), x2: series[1].points[i].cx, y2: cy(i) }));
+  const out: PlacedLabel[] = [];
+  labels.forEach((_, i) => {
+    const pa = series[0].points[i], pb = series[1].points[i], lo = pa.cx <= pb.cx ? pa : pb, hi = lo === pa ? pb : pa, y = cy(i) + size * 0.36;
+    for (const [p, side] of [[lo, -1], [hi, 1]] as const) { const text = fmt(p.y, vd), w = textWidth(text, size), x = p.cx + side * 6;
+      out.push({ text, x, y, anchor: side < 0 ? "end" : "start", box: { x: side < 0 ? x - w : x, y: y - size, w, h: hh } }); }
+  });
+  const references = refs.map(r => { const x = sx(r.value), text = `${r.label} · ${fmt(r.value, vd)}`, w = textWidth(text, size), y = plot.top - 4;
+    const label: PlacedLabel = x + 3 + w <= width - 2 ? { text, x: x + 3, y, anchor: "start", box: { x: x + 3, y: y - size, w, h: hh } } : { text, x: x - 3, y, anchor: "end", box: { x: x - 3 - w, y: y - size, w, h: hh } };
+    return { y: plot.top, value: r.value, text, line: { x1: x, y1: plot.top - 2, x2: x, y2: plot.bottom }, label }; });
+  return { kind: "compare", plot, grid: xTicks.map(t => ({ x1: t.at, y1: plot.top, x2: t.at, y2: plot.bottom })), axis: { x1: plot.left, y1: plot.bottom, x2: plot.right, y2: plot.bottom },
+    yTicks: labels.map((t, i) => ({ at: cy(i), text: t })), xTicks, series, bars: [], bands: [], stems, zero: null, references, events: [], labels: out };
+}
+// Thresholds on one price axis: every point is a level (spot, futures, break-even, band ceiling);
+// highlighted points are the decision thresholds. Labels alternate above and below and climb a
+// level when they would touch a neighbour.
+function scaleLayout(chart: ResearchChart, width: number, height: number, size: number): ChartLayout {
+  const unit = chart.unit ?? "", vd = chart.decimals ?? 0, fmt = (v: number) => fixed(v, vd) + unit, hh = size * 1.15;
+  const pts = [...chart.series![0].points].sort((p, q) => p.y - q.y), zone = chart.zone;
+  const vals = [...pts.map(p => p.y), ...(zone ? [zone.from, zone.to] : [])], lo = Math.min(...vals), hi = Math.max(...vals), m = (hi - lo || 1) * 0.06;
+  const longest = Math.max(...pts.map(p => Math.max(textWidth(p.label || "", size), textWidth(fmt(p.y), size)))) / 2;
+  const plot = { left: Math.max(8, longest), right: width - Math.max(8, longest), top: 4, bottom: height - 4 };
+  const sx = (v: number) => plot.left + (v - (lo - m)) / ((hi + m) - (lo - m)) * (plot.right - plot.left);
+  const axisY = plot.top + (plot.bottom - plot.top) / 2;
+  const series = [{ name: chart.series![0].name, connect: false, markers: true, points: pts.map(p => ({ ...p, cx: sx(p.y), cy: axisY })) }];
+  const labels: PlacedLabel[] = [], placed: Box[] = [];
+  series[0].points.forEach((p, i) => {
+    const lines = [fmt(p.y), p.label || ""].filter(Boolean), w = Math.max(...lines.map(l => textWidth(l, size)));
+    const side = i % 2 === 0 ? -1 : 1;
+    let level = 0, box: Box;
+    const at = (lv: number, sd: number) => ({ x: p.cx - w / 2, y: sd < 0 ? axisY - 9 - hh * 2 - lv * hh * 2.1 : axisY + 9 + lv * hh * 2.1, w, h: hh * 2 });
+    let sd = side;
+    for (;;) { box = at(level, sd); if (!placed.some(b => overlap(b, box))) break; if (sd === side) sd = -side; else { sd = side; level++; } if (level > 3) break; }
+    placed.push(box);
+    lines.forEach((t, j) => labels.push({ text: t, x: p.cx, y: box.y + hh * (j + 0.85), anchor: "middle", box: { x: p.cx - textWidth(t, size) / 2, y: box.y + hh * j, w: textWidth(t, size), h: hh }, inverse: false }));
+  });
+  const zones = zone ? [{ x: sx(zone.from), y: axisY - 4, w: sx(zone.to) - sx(zone.from), h: 8,
+    label: { text: zone.label, x: (sx(zone.from) + sx(zone.to)) / 2, y: axisY + 3 + size * 0.36 - 3, anchor: "middle" as const, box: { x: 0, y: 0, w: 0, h: 0 } } }] : [];
+  return { kind: "scale", plot, grid: [], axis: { x1: plot.left, y1: axisY, x2: plot.right, y2: axisY }, yTicks: [], xTicks: [], series, bars: [], bands: [], zones, stems: [], zero: null, references: [], events: [], labels };
+}
+// Needs and sources that add up: each bar floats from the running total; `total` bars start at zero.
+function waterfallLayout(chart: ResearchChart, width: number, height: number, size: number): ChartLayout {
+  const unit = chart.unit ?? "", vd = chart.decimals ?? 0, fmt = (v: number, d: number) => fixed(v, d) + unit;
+  const pts = chart.series![0].points;
+  let run = 0;
+  const spans = pts.map(p => { if (p.total) { run = p.y; return { a: 0, b: p.y, p }; } const a = run; run += p.y; return { a, b: run, p }; });
+  const ys = [0, ...spans.flatMap(x => [x.a, x.b]), ...(chart.references || []).map(r => r.value)];
+  const step = niceStep(Math.max(...ys) - Math.min(...ys) || 1), y0 = Math.floor(Math.min(...ys) / step) * step, y1 = Math.ceil(Math.max(...ys) / step) * step + step * 0.3;
+  const td = vd === 0 && step >= 1 ? 0 : tickDecimals(step);
+  const pad = { l: Math.max(...[y0, y1].map(v => textWidth(fmt(v, td), size))) + 8, r: 10, t: 8, b: size * 2.4 };
+  const cats = pts.map(p => p.label || ""), bandW = (width - pad.l - pad.r) / cats.length;
+  if (cats.some(c => textWidth(c, size) > bandW - 3)) pad.b = size * 3.6;
+  const plot = { left: pad.l, right: width - pad.r, top: pad.t, bottom: height - pad.b };
+  const sy = (y: number) => plot.bottom - (y - y0) / (y1 - y0 || 1) * (plot.bottom - plot.top), at = (i: number) => plot.left + bandW * (i + 0.5), w = Math.min(bandW * 0.62, 46);
+  const yTicks: ChartLayout["yTicks"] = [];
+  for (let v = y0; v <= y1 + step / 1e6; v += step) { const r = Math.round(v * 1e6) / 1e6; yTicks.push({ v: r, at: sy(r), text: fmt(r, td) }); }
+  const bars = spans.map((x, i) => { const top = sy(Math.max(x.a, x.b)), bottom = sy(Math.min(x.a, x.b));
+    return { x: at(i) - w / 2, y: top, w, h: Math.max(0.5, bottom - top), value: x.p.y, label: x.p.label || "", highlight: !!x.p.highlight, negative: !x.p.total && x.p.y < 0, tone: x.p.total ? 1 : x.p.y < 0 ? 0 : 2 }; });
+  const stems = spans.slice(0, -1).map((x, i) => ({ x1: at(i) + w / 2, y1: sy(x.b), x2: at(i + 1) - w / 2, y2: sy(x.b) }));
+  // Falling steps carry their value under the bar, so neighbours never share a line of labels.
+  const labels = bars.map((b, i) => { const p = spans[i].p, text = p.total ? fmt(p.y, vd) : (p.y > 0 ? "+" : "") + fmt(p.y, vd), tw = textWidth(text, size), below = b.y + b.h + size + 1, y = b.negative && below <= plot.bottom - 2 ? below : b.y - 3;
+    return { text, x: b.x + b.w / 2, y, anchor: "middle" as const, box: { x: b.x + b.w / 2 - tw / 2, y: y - size, w: tw, h: size } }; });
+  return { kind: "waterfall", plot, grid: yTicks.map(t => ({ x1: plot.left, y1: t.at, x2: plot.right, y2: t.at })), axis: { x1: plot.left, y1: sy(0), x2: plot.right, y2: sy(0) },
+    yTicks, xTicks: stagger(cats.map((c, i) => ({ at: at(i), text: c })), size), series: [], bars, bands: [], stems, zero: sy(0), references: [], events: [], labels };
+}
+// How long each instrument lasts: a bar from settlement (or `start`) to maturity on a date axis;
+// events (elections) as dashed lines labelled above.
+function spanLayout(chart: ResearchChart, width: number, height: number, size: number): ChartLayout {
+  const hh = size * 1.15, pts = chart.series![0].points, events = chart.events || [], labels = pts.map(p => p.label || "");
+  const start = (p: DataPoint) => Date.parse(p.start || chart.date), end = (p: DataPoint) => Date.parse(String(p.x));
+  const lo = Math.min(...pts.map(start)), hi = Math.max(...pts.map(end), ...events.map(e => Date.parse(e.date)));
+  const dateText = (t: number) => new Date(t).toISOString().slice(0, 10).split("-").reverse().map((x, i) => i === 2 ? x.slice(2) : x).join("/");
+  const endW = Math.max(...pts.map(p => textWidth(dateText(end(p)), size)));
+  const { plot, cy, band } = rowFrame(labels, width, height, size, endW + 8, events.length ? hh + 4 : 0);
+  const sx = (t: number) => plot.left + (t - lo) / (hi - lo || 1) * (plot.right - plot.left), bh = Math.min(band * 0.6, size * 2.4);
+  const bars = pts.map((p, i) => ({ x: sx(start(p)), y: cy(i) - bh / 2, w: Math.max(1, sx(end(p)) - sx(start(p))), h: bh, value: 0, label: p.label || "", highlight: !!p.highlight, negative: false }));
+  const out = pts.map((p, i) => { const text = dateText(end(p)), w = textWidth(text, size), x = bars[i].x + bars[i].w + 3, y = cy(i) + size * 0.36;
+    return { text, x, y, anchor: "start" as const, box: { x, y: y - size, w, h: hh } }; });
+  const eventMarks = events.map(e => { const x = sx(Date.parse(e.date)), w = textWidth(e.label, size), left = Math.min(Math.max(x - w / 2, plot.left), plot.right - w), y = plot.top - 4;
+    return { text: e.label, line: { x1: x, y1: plot.top - 1, x2: x, y2: plot.bottom }, label: { text: e.label, x: left, y, anchor: "start" as const, box: { x: left, y: y - size, w, h: hh } } }; });
+  return { kind: "span", plot, grid: [], axis: { x1: plot.left, y1: plot.bottom, x2: plot.right, y2: plot.bottom }, yTicks: labels.map((t, i) => ({ at: cy(i), text: t })),
+    xTicks: monthTicks(lo, hi, sx), series: [], bars, bands: [], stems: [], zero: null, references: [], events: eventMarks, labels: out };
+}
+// Parts of a total per category: one layer per series, the total above each column.
+function stackedLayout(chart: ResearchChart, width: number, height: number, size: number): ChartLayout {
+  const unit = chart.unit ?? "%", vd = chart.decimals ?? 1, fmt = (v: number, d: number) => fixed(v, d) + unit;
+  const series = chart.series!, cats = series[0].points.map(p => p.label || ""), totals = cats.map((_, i) => series.reduce((a, s) => a + s.points[i].y, 0));
+  const refs = chart.references || [], ys = [0, ...totals, ...refs.map(r => r.value)];
+  const step = niceStep(Math.max(...ys) || 1), y1 = Math.ceil(Math.max(...ys) / step) * step + step * 0.3, td = vd === 0 && step >= 1 ? 0 : tickDecimals(step);
+  const pad = { l: textWidth(fmt(y1, td), size) + 8, r: 10, t: 8, b: size * 2.4 };
+  const bandW = (width - pad.l - pad.r) / cats.length;
+  if (cats.some(c => textWidth(c, size) > bandW - 3)) pad.b = size * 3.6;
+  const plot = { left: pad.l, right: width - pad.r, top: pad.t, bottom: height - pad.b };
+  const sy = (y: number) => plot.bottom - y / (y1 || 1) * (plot.bottom - plot.top), at = (i: number) => plot.left + bandW * (i + 0.5), w = Math.min(bandW * 0.62, 46);
+  const yTicks: ChartLayout["yTicks"] = [];
+  for (let v = 0; v <= y1 + step / 1e6; v += step) { const r = Math.round(v * 1e6) / 1e6; yTicks.push({ v: r, at: sy(r), text: fmt(r, td) }); }
+  const bars: ChartLayout["bars"] = [];
+  cats.forEach((c, i) => { let base = 0; series.forEach((s, k) => { const v = s.points[i].y; bars.push({ x: at(i) - w / 2, y: sy(base + v), w, h: Math.max(0, sy(base) - sy(base + v)), value: v, label: c, highlight: false, negative: false, tone: k % TONE_COUNT }); base += v; }); });
+  const labels = totals.map((t, i) => { const text = fmt(t, vd), tw = textWidth(text, size), y = sy(t) - 3; return { text, x: at(i), y, anchor: "middle" as const, box: { x: at(i) - tw / 2, y: y - size, w: tw, h: size } }; });
+  const references = refs.map(r => { const y = sy(r.value), text = `${r.label} · ${fmt(r.value, td)}`, tw = textWidth(text, size);
+    return { y, value: r.value, text, line: { x1: plot.left, y1: y, x2: plot.right, y2: y }, label: { text, x: plot.right - 2, y: y - 3, anchor: "end" as const, box: { x: plot.right - 2 - tw, y: y - 3 - size, w: tw, h: size * 1.15 } } }; });
+  return { kind: "stacked", plot, grid: yTicks.map(t => ({ x1: plot.left, y1: t.at, x2: plot.right, y2: t.at })), axis: { x1: plot.left, y1: sy(0), x2: plot.right, y2: sy(0) },
+    yTicks, xTicks: stagger(cats.map((c, i) => ({ at: at(i), text: c })), size), series: [], bars, bands: [], stems: [], zero: sy(0), references, events: [], labels,
+    swatches: series.map((s, k) => ({ name: s.name, tone: k % TONE_COUNT })) };
+}
+
 // `size` is the label font size in the drawing's units (PDF points or SVG px).
 export function dataChartLayout(chart: ResearchChart, width: number, height: number, size: number): ChartLayout | null {
   const kind = chartKind(chart);
   const series = (chart.series || []).filter(s => s.points?.length);
   if (!series.length) return null;
   if (kind === "hbar") return hbarLayout({ ...chart, series }, width, height, size);
+  if (kind === "compare") return compareLayout({ ...chart, series }, width, height, size);
+  if (kind === "scale") return scaleLayout({ ...chart, series }, width, height, size);
+  if (kind === "waterfall") return waterfallLayout({ ...chart, series }, width, height, size);
+  if (kind === "span") return spanLayout({ ...chart, series }, width, height, size);
+  if (kind === "stacked") return stackedLayout({ ...chart, series }, width, height, size);
   const unit = chart.unit ?? "%", vd = chart.decimals ?? (kind === "curve" ? 2 : 1), fmt = (v: number, d: number) => fixed(v, d) + unit, hh = size * 1.15;
   const refs = chart.references || [], events = kind === "line" || kind === "timeline" ? chart.events || [] : [];
   const categorical = kind === "bar" || kind === "range", dated = kind === "line" || kind === "timeline";

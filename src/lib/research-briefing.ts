@@ -5,10 +5,17 @@
 // category (REM median and percentiles); "timeline" = values on a date axis without a joining
 // line (maturity menu). `references` draws dashed levels (e.g. caución); `events` marks dates
 // (elections, auctions) on dated charts; `annotate` labels the max/min of a line.
+// Forms added on 15/12/2026 so each edition can draw what its story needs (Stefano's reference):
+// "compare" = two values per category joined by a line (expected vs. auction cut, before vs. now);
+// "scale" = thresholds on one price axis (spot, futures, break-even, band ceiling) with an
+// optional shaded `zone`; "waterfall" = needs and sources that add up to a total (where the
+// dollars for a payment come from); "span" = how long each instrument lasts, from the settlement
+// date to its maturity, with `events` (elections) on the date axis; "stacked" = parts of a total
+// per category (auction by instrument type, inflation by component over months).
 // `origin` only classifies legacy image charts kept in the web archive.
 export type ChartOrigin = "amauta" | "oficial" | "tercero";
-export type DataKind = "curve" | "line" | "bar" | "hbar" | "range" | "timeline";
-export type DataPoint = { x?: number | string; y: number; label?: string; highlight?: boolean; low?: number; high?: number };
+export type DataKind = "curve" | "line" | "bar" | "hbar" | "range" | "timeline" | "compare" | "scale" | "waterfall" | "span" | "stacked";
+export type DataPoint = { x?: number | string; y: number; label?: string; highlight?: boolean; low?: number; high?: number; total?: boolean; start?: string };
 export type DataSeries = { name: string; points: DataPoint[] };
 export type ChartReference = { value: number; label: string };
 export type ChartEvent = { date: string; label: string };
@@ -16,7 +23,8 @@ export type ChartEvent = { date: string; label: string };
 // of causes (flow) when the day is explained by a sequence.
 export type ChartTable = { columns: string[]; rows: string[][]; align?: ("left" | "right" | "center")[]; highlight?: number[] };
 export type FlowStep = { title: string; text?: string };
-export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind | "table" | "flow"; table?: ChartTable; steps?: FlowStep[]; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[]; events?: ChartEvent[]; annotate?: ("max" | "min")[]; rangeLabel?: string };
+export type ResearchChart = { id: string; section: string; title: string; caption: string; source: string; date: string; page: number; image: string; width: number; height: number; origin?: ChartOrigin; kind?: "image" | DataKind | "table" | "flow"; table?: ChartTable; steps?: FlowStep[]; xLabel?: string; unit?: string; decimals?: number; series?: DataSeries[]; references?: ChartReference[]; events?: ChartEvent[]; annotate?: ("max" | "min")[]; rangeLabel?: string; zone?: ChartZone };
+export type ChartZone = { from: number; to: number; label: string };
 export type BriefCard = { title: string; text: string; attribution?: string; date?: string; label?: string };
 export type Stance = "Sobreponderar" | "Neutral" | "Subponderar";
 // Positioning is by asset class, tenor and currency. Tickers are rejected (CNV framework).
@@ -55,12 +63,15 @@ export function getBriefing(edition: ResearchEdition): Briefing {
 }
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 function validPoint(kind: DataKind, p: DataPoint) {
-  if (!p || !Number.isFinite(p.y)) return false;
+  if (!p || (kind !== "span" && !Number.isFinite(p.y))) return false;
   if (kind === "curve") return typeof p.x === "number" && Number.isFinite(p.x);
   if (kind === "line" || kind === "timeline") return typeof p.x === "string" && ISO_DATE.test(p.x) && Number.isFinite(Date.parse(p.x));
+  // A span row ends at its maturity (x) and starts at `start` or the chart date.
+  if (kind === "span") return typeof p.x === "string" && ISO_DATE.test(p.x) && Number.isFinite(Date.parse(p.x)) && typeof p.label === "string" && p.label.trim().length > 0 && p.label.length <= 40 && (p.start === undefined || (ISO_DATE.test(p.start) && Date.parse(p.start) < Date.parse(p.x)));
   return typeof p.label === "string" && p.label.trim().length > 0 && p.label.length <= 40;
 }
-const LIMITS: Record<DataKind, { series: number; points: number }> = { curve: { series: 4, points: 40 }, line: { series: 4, points: 400 }, bar: { series: 1, points: 40 }, hbar: { series: 1, points: 12 }, range: { series: 2, points: 24 }, timeline: { series: 1, points: 24 } };
+const LIMITS: Record<DataKind, { series: number; points: number }> = { curve: { series: 4, points: 40 }, line: { series: 4, points: 400 }, bar: { series: 1, points: 40 }, hbar: { series: 1, points: 12 }, range: { series: 2, points: 24 }, timeline: { series: 1, points: 24 },
+  compare: { series: 2, points: 12 }, scale: { series: 1, points: 8 }, waterfall: { series: 1, points: 12 }, span: { series: 1, points: 12 }, stacked: { series: 5, points: 12 } };
 const shortText = (v: unknown, max: number) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
 function validTable(t?: ChartTable) {
   if (!t || !Array.isArray(t.columns) || t.columns.length < 2 || t.columns.length > 6 || !t.columns.every(c => shortText(c, 30))) return false;
@@ -81,7 +92,7 @@ export function isDataChart(c: ResearchChart) {
     c.series.every(s => s && typeof s.name === "string" && Array.isArray(s.points) && s.points.length > 0 && s.points.length <= lim.points && s.points.every(p => validPoint(kind, p))))) return false;
   if (c.references !== undefined && !(Array.isArray(c.references) && c.references.length <= 3 && c.references.every(r => r && Number.isFinite(r.value) && typeof r.label === "string" && r.label.length <= 60))) return false;
   // Events only on dated axes; annotations only on lines.
-  if (c.events !== undefined && !((kind === "line" || kind === "timeline") && Array.isArray(c.events) && c.events.length <= 3 && c.events.every(e => e && typeof e.date === "string" && ISO_DATE.test(e.date) && Number.isFinite(Date.parse(e.date)) && typeof e.label === "string" && e.label.trim().length > 0 && e.label.length <= 40))) return false;
+  if (c.events !== undefined && !((kind === "line" || kind === "timeline" || kind === "span") && Array.isArray(c.events) && c.events.length <= 3 && c.events.every(e => e && typeof e.date === "string" && ISO_DATE.test(e.date) && Number.isFinite(Date.parse(e.date)) && typeof e.label === "string" && e.label.trim().length > 0 && e.label.length <= 40))) return false;
   if (c.annotate !== undefined && !(kind === "line" && Array.isArray(c.annotate) && c.annotate.every(a => a === "max" || a === "min"))) return false;
   // A range chart needs low <= y <= high on its first series; a second series (observed) has to
   // use the same categories.
@@ -91,10 +102,20 @@ export function isDataChart(c: ResearchChart) {
     const cats = new Set(expected.points.map(p => p.label));
     if (observed && !observed.points.every(p => cats.has(p.label))) return false;
   }
+  // Forms whose series must share categories: both ends of a comparison, every layer of a stack.
+  if (kind === "compare" || kind === "stacked") {
+    if (c.series.length < 2) return false;
+    const cats = c.series[0].points.map(p => p.label).join("|");
+    if (!c.series.every(s => s.points.map(p => p.label).join("|") === cats)) return false;
+    if (kind === "stacked" && !c.series.every(s => s.points.every(p => p.y >= 0))) return false;
+  }
+  if (kind === "scale" && c.series[0].points.length < 2) return false;
+  if (kind === "waterfall" && c.series[0].points.length < 2) return false;
+  if (c.zone !== undefined && !(kind === "scale" && c.zone && Number.isFinite(c.zone.from) && Number.isFinite(c.zone.to) && c.zone.from < c.zone.to && shortText(c.zone.label, 60))) return false;
   return true;
 }
 export function validCharts(charts: ResearchChart[] = []) {
-  return charts.filter(c => isDataChart(c) || (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0)).slice(0, 8);
+  return charts.filter(c => isDataChart(c) || (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.image.length < 2_000_000 && c.width > 0 && c.height > 0)).slice(0, 10);
 }
 // Hosts of brokers and research houses: their pages carry their logo, contacts and terms of use.
 const THIRD_PARTY_HOSTS = /(^|\.)(portfoliopersonal\.com|stonex\.com|allaria\.com\.ar|cohen\.com\.ar|1816\.com\.ar|alberdi[a-z]*\.com|mariva\.com\.ar|balanz\.com|iolinvertironline\.com|bullmarketbrokers\.com|megaqm\.com|researchfortraders\.com|outlier\.com\.ar|one618\.com\.ar|consultatio\.com\.ar)$/i;

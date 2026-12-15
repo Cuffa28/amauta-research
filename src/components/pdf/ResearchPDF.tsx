@@ -78,12 +78,17 @@ function Narrative({ text }: { text: string }) {
 // Editorial chart: tinted panel, title, legend at top right, Amauta palette. Drawn from data
 // with the same geometry as the web (research-chart.ts), so labels and scales match.
 const SERIES = ["#621044", "#231F20", "#8C6A7E", "#B8A9B0"];
-const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11", BAND = "#EADDE4";
+const INK = "#231F20", MUTED = "#756D71", GRID = "#E6E0E3", REF = "#F3CF11", BAND = "#EADDE4", ZONE = "#FCEB8F";
+// Layers of a stack and the parts of a waterfall: bordó, charcoal, mauve, light mauve.
+const TONES = ["#621044", "#231F20", "#B8A9B0", "#8C6A7E"];
 const LABEL_SIZE = 6.6;
 function Legend({ chart }: { chart: ResearchChart }) {
   const kind = chartKind(chart);
   const items = [
-    ...(kind === "bar" || kind === "hbar" ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: kind === "timeline"
+    ...(kind === "stacked" ? (chart.series || []).map((x, i) => ({ name: x.name, swatch: <Svg width={9} height={7}><Rect x={1} y={0.5} width={6} height={6} fill={TONES[i % 4]}/></Svg> })) : []),
+    ...(kind === "compare" ? (chart.series || []).map((x, i) => ({ name: x.name, swatch: <Svg width={9} height={7}><Circle cx={4.5} cy={3.5} r={2.6} fill={SERIES[i % 4]}/></Svg> })) : []),
+    ...(chart.zone ? [{ name: chart.zone.label, swatch: <Svg width={14} height={7}><Rect x={0} y={1.5} width={14} height={4} fill={ZONE}/></Svg> }] : []),
+    ...(["bar", "hbar", "stacked", "compare", "scale", "waterfall", "span"].includes(kind) ? [] : (chart.series || []).map((x, i) => ({ name: x.name, swatch: kind === "timeline"
       ? <Svg width={14} height={7}><Line x1={7} x2={7} y1={7} y2={3} stroke={SERIES[i % 4]} strokeWidth={1}/><Circle cx={7} cy={3} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg>
       : <Svg width={14} height={7}><Line x1={0} x2={14} y1={3.5} y2={3.5} stroke={SERIES[i % 4]} strokeWidth={1.6}/><Circle cx={7} cy={3.5} r={2.3} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.6}/></Svg> }))),
     ...(kind === "range" ? [{ name: chart.rangeLabel || "Rango esperado", swatch: <Svg width={14} height={7}><Rect x={4} y={0.5} width={6} height={6} fill={BAND} stroke={SERIES[0]} strokeWidth={0.5} strokeDasharray="1.5 1"/></Svg> }] : []),
@@ -102,13 +107,16 @@ function DataChart({ chart, width, size = LABEL_SIZE }: { chart: ResearchChart; 
     {layout.xTicks.map((x, i) => <Text key={`x${i}`} x={x.at} y={layout.plot.bottom + 10 + (x.dy || 0)} style={t(6.4, MUTED, "middle")}>{pdfText(x.text)}</Text>)}
     {layout.events.map((e, i) => <React.Fragment key={`e${i}`}><Line x1={e.line.x1} x2={e.line.x2} y1={e.line.y1} y2={e.line.y2} stroke={MUTED} strokeWidth={0.8} strokeDasharray="2 2"/><Text x={e.label.x} y={e.label.y} style={t(LABEL_SIZE, MUTED, e.label.anchor, 700)}>{pdfText(e.text)}</Text></React.Fragment>)}
     {layout.bands.map((b, i) => <Rect key={`d${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={BAND} stroke={SERIES[0]} strokeWidth={0.5} strokeDasharray="2 1.5"/>)}
-    {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]}/>)}
-    <Line x1={layout.axis.x1} x2={layout.axis.x2} y1={layout.axis.y1} y2={layout.axis.y2} stroke={INK} strokeWidth={0.7}/>
+    {(layout.zones || []).map((z, i) => <Rect key={`z${i}`} x={z.x} y={z.y} width={z.w} height={z.h} fill={ZONE}/>)}
+    {layout.bars.map((b, i) => <Rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : b.tone !== undefined ? TONES[b.tone] : SERIES[0]}/>)}
+    <Line x1={layout.axis.x1} x2={layout.axis.x2} y1={layout.axis.y1} y2={layout.axis.y2} stroke={layout.kind === "scale" ? "#D9D2D5" : INK} strokeWidth={layout.kind === "scale" ? 3 : 0.7}/>
     {layout.references.map((r, i) => <React.Fragment key={`r${i}`}><Line x1={r.line.x1} x2={r.line.x2} y1={r.line.y1} y2={r.line.y2} stroke={REF} strokeWidth={1.4} strokeDasharray="4 3"/><Text x={r.label.x} y={r.label.y} style={t(LABEL_SIZE, INK, r.label.anchor, 700)}>{pdfText(r.text)}</Text></React.Fragment>)}
-    {layout.stems.map((st, i) => <Line key={`t${i}`} x1={st.x1} x2={st.x2} y1={st.y1} y2={st.y2} stroke={SERIES[0]} strokeWidth={1}/>)}
+    {layout.stems.map((st, i) => <Line key={`t${i}`} x1={st.x1} x2={st.x2} y1={st.y1} y2={st.y2} stroke={layout.kind === "waterfall" ? MUTED : layout.kind === "compare" ? "#B8A9B0" : SERIES[0]} strokeWidth={layout.kind === "compare" ? 2 : layout.kind === "waterfall" ? 0.6 : 1} strokeDasharray={layout.kind === "waterfall" ? "2 1.5" : undefined}/>)}
     {layout.series.map((x, i) => <React.Fragment key={`s${i}`}>
       {x.connect && x.points.length > 1 && <Polyline points={x.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={1.6}/>}
-      {x.markers && x.points.map((p, j) => <Circle key={j} cx={p.cx} cy={p.cy} r={2.6} fill={SERIES[i % 4]} stroke="#FFFFFF" strokeWidth={0.8}/>)}
+      {x.markers && x.points.map((p, j) => layout.kind === "scale" && p.highlight
+        ? <Polyline key={j} points={`${p.cx - 4},${p.cy} ${p.cx},${p.cy - 4} ${p.cx + 4},${p.cy} ${p.cx},${p.cy + 4} ${p.cx - 4},${p.cy}`} fill={INK} stroke={INK} strokeWidth={0.5}/>
+        : <Circle key={j} cx={p.cx} cy={p.cy} r={layout.kind === "scale" ? 3.2 : 2.6} fill={layout.kind === "scale" ? "#FFFFFF" : SERIES[i % 4]} stroke={layout.kind === "scale" ? MUTED : "#FFFFFF"} strokeWidth={layout.kind === "scale" ? 1 : 0.8}/>)}
     </React.Fragment>)}
     {layout.labels.map((l, i) => <Text key={`l${i}`} x={l.x} y={l.y} style={t(LABEL_SIZE, l.inverse ? "#FFFFFF" : INK, l.anchor)}>{pdfText(l.text)}</Text>)}
   </Svg>;

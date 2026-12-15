@@ -79,7 +79,7 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   [...perSection].filter(([, n]) => n > 2).forEach(([sec, n]) => add("aviso", "graficos", `La sección «${sec}» tiene ${n} gráficos; el máximo es dos por sección.`));
   if (charts.filter(c => c.kind === "flow").length > 1) add("aviso", "graficos", "Hay más de una cadena (flow). Usar como máximo una, y solo si la secuencia es la noticia del día.");
   const images = charts.filter(c => !isDataChart(c));
-  if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva visuales dibujados por Amauta con datos: curve, line, bar, hbar, range, timeline, table o flow.`);
+  if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva visuales dibujados por Amauta con datos: curve, line, bar, hbar, range, timeline, compare, scale, waterfall, span, stacked, table o flow.`);
   if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");
   charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${host(c.source)}).`));
 
