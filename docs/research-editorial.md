@@ -50,7 +50,7 @@ Gráficos: todos nativos, dibujados con datos y la paleta Amauta (web y PDF): `c
 (plazo/rendimiento), `line` (serie temporal, con `annotate` máx./mín.), `bar`
 (categorías), `hbar` (ranking horizontal), `range` (valor central con rango, p. ej. REM)
 y `timeline` (valores sobre fechas), con `references` punteadas y `events` (fechas
-marcadas en ejes de fechas). Entre dos y cinco por informe. El PDF no imprime imágenes; las de ediciones anteriores quedan en el archivo
+marcadas en ejes de fechas). La cantidad la decide cada edición, sin mínimo ni máximo. El PDF no imprime imágenes; las de ediciones anteriores quedan en el archivo
 web. El control marca error ante una imagen o un enlace privado (Gmail, ChatGPT, Drive).
 
 El PDF cierra con el aviso CNV 1029 (`CNV_DISCLAIMER`). Su texto debe validarlo

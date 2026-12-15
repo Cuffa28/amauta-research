@@ -96,7 +96,7 @@ para conservar información material verificada, dejando el motivo en controles
 privados. No hay un máximo rígido de páginas. No achicar tipografía ni gráficos
 para cumplir una extensión.
 
-Conservar de dos a cinco visuales nativos pertinentes, dibujados con valores
+Usar los visuales nativos que haga falta, sin mínimo ni máximo, dibujados con valores
 exactos y fuentes públicas. No arrastrar sensibilidades o Macro Lab automáticamente.
 Integrar visión y riesgos sin duplicar argumentos; respetar la estructura del
 exportador vigente y el único PDF de la edición.

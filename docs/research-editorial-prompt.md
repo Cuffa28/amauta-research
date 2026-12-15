@@ -1,4 +1,4 @@
-# Redacción, lectura y gráficos del FA Research Daily (v2.5 · 14/12/2026)
+# Redacción, lectura y gráficos del FA Research Daily (v2.6 · 15/12/2026)
 
 Fuente versionada del bloque de la tarea programada (Codex/ChatGPT) que reemplaza a
 "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE (prevalece sobre
@@ -11,7 +11,7 @@ coinciden con `EDITORIAL_LIMITS` en `src/lib/research-editorial-lint.ts`.
 ---
 
 ```
-REDACCIÓN, LECTURA Y GRÁFICOS · v2.5 · 14/12/2026. Este bloque reemplaza y prevalece
+REDACCIÓN, LECTURA Y GRÁFICOS · v2.6 · 15/12/2026. Este bloque reemplaza y prevalece
 sobre: "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE
 (prevalece sobre TODO límite…)", "FORMATO DAILY Y NOTA SEPARADA", "ESCENARIOS Y
 RIESGOS — REGLA PERMANENTE", "LECTURA VISUAL" y "GRÁFICOS". Fuente versionada:
@@ -163,10 +163,19 @@ GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
   inflación → barras por componente y el dato contra el REM; liquidez en el centro →
   money market contra caución; semana de vencimientos → `timeline`; golpe externo →
   `line` con la fecha del evento.
-- Entre dos y cinco visuales por informe, sumando gráficos, tablas y cadenas (el
-  publicador no publica con menos de dos). Cada uno, junto al párrafo que prueba, con
-  título que diga la conclusión y una línea que diga qué mirar ("la barra amarilla es el
-  resto: no bajó"). Cada uno sostiene una decisión distinta; nunca dos del mismo dato.
+- CANTIDAD: sin mínimo ni máximo. La ejecución decide cuántos visuales necesita cada
+  rueda (decisión de Facundo, 15/12/2026): pueden ser ninguno o siete. Cada uno, junto al
+  párrafo que prueba, con título que diga la conclusión y una línea que diga qué mirar
+  ("la barra amarilla es el resto: no bajó"). Cada uno sostiene una decisión distinta;
+  nunca dos del mismo dato.
+- VARIEDAD: cada visual aporta algo que el resumen no tenía. Antes de elegir, mirar los
+  visuales de las últimas cinco ediciones publicadas y no repetir tipo y tema salvo que
+  el dato del día lo exija (una licitación pide su tabla de resultados). Buscar el
+  visual que nadie más hace: cuentas de fuentes y usos (de dónde salen los dólares de un
+  vencimiento), umbrales sobre un eje de precios (hasta qué dólar le gana la tasa fija,
+  contra el futuro y el techo de la banda), ritmo implícito de los futuros por mes con la
+  elección marcada, componentes contra lo esperado, menú de plazos con las fechas que
+  importan. Referencia de estilo: el "Research diario" de Stefano Fortino del 11/12/2026.
 - Todos dibujados por Amauta con datos. Nunca imágenes ni recortes de otros documentos.
 - Los valores salen de tablas o series con número exacto y fecha (cierre de mercado,
   INDEC, BCRA, Estadística Ciudad). Nunca estimar valores leyendo el gráfico de otra
@@ -218,9 +227,9 @@ AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
 3. ¿Hay como máximo tres frases del tipo "es X, no Y" / "no equivale a"?
 4. ¿Ningún ticker aparece en título, resumen, cuerpo, briefing, nota ni gráficos?
 5. ¿Cada `chart.section` coincide exactamente con un encabezado `## …` del cuerpo?
-6. ¿Hay entre dos y cinco visuales dibujados por Amauta (gráficos, tablas o una
-   cadena), elegidos por los mensajes del día y no por costumbre, cada uno para una
-   decisión distinta, con datos exactos y fuente pública?
+6. ¿Cada visual está dibujado por Amauta (gráficos, tablas o una cadena), elegido por
+   los mensajes del día y no por costumbre, para una decisión distinta, con datos
+   exactos y fuente pública, y aporta algo que no mostraron las últimas cinco ediciones?
 7. ¿`strategyNote` es de esta rueda, `status: "working"`, con `thesis`, 4–8
    preferencias con `stance` válido, `scenarios`, `triggers` y "Para nosotros"?
 8. ¿Hay dos o tres tarjetas de "Lo central" propias?
