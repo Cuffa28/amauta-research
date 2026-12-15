@@ -1,21 +1,13 @@
-# Redacción, lectura y gráficos del FA Research Daily (v2.6 · 15/12/2026)
+# Redacción, lectura y gráficos del FA Research Daily (v2.7 · 15/12/2026)
 
-Fuente versionada del bloque de la tarea programada (Codex/ChatGPT) que reemplaza a
-"CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE (prevalece sobre
-TODO límite…)", "FORMATO DAILY Y NOTA SEPARADA", "ESCENARIOS Y RIESGOS — REGLA
-PERMANENTE", "LECTURA VISUAL" y "GRÁFICOS". Los demás bloques de la tarea (calendario,
-fuentes, contenido, guardado y versiones, control 08:46, RfT, 1816/Outlier, histórico,
-semanal) siguen vigentes. Mantener esta copia y la de la tarea iguales. Los números
-coinciden con `EDITORIAL_LIMITS` en `src/lib/research-editorial-lint.ts`.
+Guía editorial que siguen las tareas programadas de Claude, junto con `research-run.md`
+(procedimiento) y `research-sources.md` (datos). Los números coinciden con `EDITORIAL_LIMITS` en
+`src/lib/research-editorial-lint.ts`.
 
 ---
 
 ```
-REDACCIÓN, LECTURA Y GRÁFICOS · v2.6 · 15/12/2026. Este bloque reemplaza y prevalece
-sobre: "CRITERIO VIGENTE · RESPUESTAS DE NUESTRA LECTURA", "CRITERIO VIGENTE
-(prevalece sobre TODO límite…)", "FORMATO DAILY Y NOTA SEPARADA", "ESCENARIOS Y
-RIESGOS — REGLA PERMANENTE", "LECTURA VISUAL" y "GRÁFICOS". Fuente versionada:
-web/docs/research-editorial-prompt.md. Los demás bloques siguen vigentes.
+REDACCIÓN, LECTURA Y GRÁFICOS · v2.7 · 15/12/2026.
 
 PARA QUIÉN. Asesores de Amauta que leen a las 8:45, en el celular, antes de decidir
 dónde dejar la caja de sus clientes. Competimos con 1816, PPI y Consultatio: el lector
@@ -215,6 +207,9 @@ GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
     `rangeLabel` dice qué es el rango. Con la inflación de empate como `references`.
   · `timeline`: valores sobre un eje de fechas sin línea que los una, `{x:
     "2027-02-16", y, label: "16 feb"}`, hasta 24 (menú de vencimientos, licitación).
+  · Fecha de un visual (`date`): la del dato, no la de la consulta. Datos mensuales
+    (IPC, EMAE, REM): "AAAA-MM" ("2026-10"), que el PDF imprime "datos de octubre de
+    2026"; diarios: "AAAA-MM-DD".
   · `table`: `table: {columns: [...], rows: [[...]], align?: ["left", "right", …],
     highlight?: [índices de fila]}`, de 2 a 6 columnas y hasta 10 filas, con los números
     ya formateados ("2,33%", "$5,59 billones") y sin tickers ("Lecap abril 2027").
@@ -273,7 +268,10 @@ AUTOCHEQUEO ANTES DE ENCOLAR (todas las respuestas tienen que ser "sí")
     ventana del CER y la inflación de empate por tramo? Si se habla de caución: ¿se
     compara solo con money market (tres fondos y su promedio), nunca con Lecaps ni plazo
     fijo?
-Después exportar la fila candidata a work/edicion.json, correr
-  node web/scripts/lint-research-edition.mjs work/edicion.json
-y no encolar si da algún ERROR. Los avisos se corrigen o se registra el motivo.
+Después correr el control y el armado de research-run.md (sección 5):
+  node scripts/lint-research-edition.mjs edicion.json
+  npx --yes tsx scripts/render-research-pdf.cts edicion.json edicion.pdf
+  node scripts/check-research-pdf.mjs edicion.pdf
+y no encolar si el control da algún ERROR o el armado marca problemas. Los avisos se
+corrigen o se registra el motivo.
 ```
