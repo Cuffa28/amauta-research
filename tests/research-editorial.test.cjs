@@ -209,13 +209,24 @@ test('Tables and flows are native visuals; malformed ones are rejected', () => {
   const fr = lint(ed); assert.ok(fr.some(f => f.rule === 'tickers'), JSON.stringify(fr.map(f => f.rule)));
 });
 
-test('PDF tables split between rows, never inside one, and keep their header with the first row', () => {
-  const src = require('fs').readFileSync(require('path').join(__dirname, '../src/components/pdf/ResearchPDF.tsx'), 'utf8');
-  // Moving a whole table to the next page left half a page empty (edition of 15/12).
-  assert.match(src, /note\.positioning\?\.length \? <View style=\{\{ marginBottom: 12 \}\}>/);
-  assert.match(src, /note\.scenarios\?\.length \? <View style=\{\{ marginBottom: 12 \}\}>/);
-  assert.match(src, /<View style=\{s\.tr\} wrap=\{false\}>/);
-  assert.match(src, /<PrefRow p=\{note\.positioning\[0\]\}\/><\/View><\/View>/);
+test('The reading is laid out in blocks that never split, planned page by page', () => {
+  const src = fs.readFileSync('src/components/pdf/ResearchPDF.tsx', 'utf8');
+  // Cut tables and titles left at the foot of a page read as broken (edition of 15/12).
+  assert.match(src, /planReading\(/); assert.match(src, /<View key=\{b\.id\} wrap=\{b\.height > PAGE1\.content\}>/);
+  assert.doesNotMatch(src, /break=\{/); // react-pdf loops on `break` over a block that cannot split
+  const { planReading, bodyEnd, agendaMode } = load('./research-pdf-fit');
+  const { getStrategyNote, researchChartGroups, printableCharts, CNV_DISCLAIMER } = load('./research-briefing');
+  const ed = JSON.parse(fs.readFileSync('tests/fixtures/research-edicion-larga.json', 'utf8'));
+  const note = getStrategyNote(ed), charts = printableCharts(researchChartGroups(ed).strategy);
+  const plan = planReading(note, charts, CNV_DISCLAIMER);
+  assert.equal(plan[0].id, 'open'); assert.ok(plan[0].breakBefore);
+  assert.equal(plan.filter(b => b.last).length, 1); assert.ok(plan[plan.length - 1].last);
+  // Every planned page fits: blocks never exceed the page, so nothing is cut.
+  let room = 0; plan.forEach(b => { if (b.breakBefore) room = 702 - 16; room -= b.height; assert.ok(room > -60, b.id); });
+  // Starts where the analysis ends when the opening fits there.
+  assert.equal(planReading(note, charts, CNV_DISCLAIMER, 690)[0].breakBefore, false);
+  // The body simulation lands on the real end of the analysis (page 4, about y=349).
+  const end = bodyEnd(ed, agendaMode(ed).mode); assert.equal(end.page, 4); assert.ok(Math.abs(end.y - 349) < 25, String(end.y));
 });
 
 test('Annotated line labels max and min besides the last value', () => {
@@ -325,7 +336,7 @@ test('A reference label that would cover the bars moves to the legend with its v
 
 test('The PDF layout check flags spilled openings, orphan headings and half-empty pages', () => {
   const src = fs.readFileSync('scripts/check-research-pdf.mjs', 'utf8');
-  for (const s of ['la portada se pasó', 'queda al pie sin su texto', 'hueco grande', 'renglón(es) suelto(s)', 'fuera del margen']) assert.ok(src.includes(s), s);
+  for (const s of ['la portada se pasó', 'queda al pie sin su texto', 'hueco grande', 'renglón(es) suelto(s)', 'fuera del margen', 'NUESTRALECTURA', '12.8']) assert.ok(src.includes(s), s);
   const run = fs.readFileSync('docs/research-run.md', 'utf8');
   assert.match(run, /check-research-pdf\.mjs/);
 });

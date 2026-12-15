@@ -4,7 +4,9 @@
 // widths and picks how much of the agenda to print in full.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { getBriefing, editionDate, getStrategyNote, type ResearchEdition } from "./research-briefing";
+import { getBriefing, editionDate, getStrategyNote, isDataChart, researchChartGroups, printableCharts, type ResearchEdition, type StrategyNote, type ResearchChart } from "./research-briefing";
+import { pdfSections, pdfParagraph, isAgendaSection } from "./research-pdf-layout";
+import { dataChartHeight, pairable } from "./research-chart";
 
 type Font = { unitsPerEm: number; layout: (t: string) => { advanceWidth: number } };
 let fonts: { regular: Font; bold: Font } | null | undefined;
@@ -75,4 +77,133 @@ export function agendaMode(edition: ResearchEdition): { mode: AgendaMode; fits: 
   const room = PAGE1.content - 28;
   for (const mode of ["full", "compact-upcoming", "compact"] as AgendaMode[]) if (openingHeight(edition, mode) <= room) return { mode, fits: true };
   return { mode: "compact", fits: false };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Reading pages ("Nuestra lectura"). The reading starts on a new page and is made of blocks
+// that never split: the opening (title, thesis, preferences), scenarios | triggers, each chart
+// row, and the texts in pairs of columns. Its height is known block by block, so the pages are
+// planned here: a block that does not fit is replaced by a later one that does, and only when
+// none fits does a page break. The risks and the CNV notice travel with the last block.
+
+const FULL = 515, HALF = 248;
+// Preferences table: the "why" column gets the room, so each row takes two lines, not three.
+export const PREF = { asset: 104, stance: 76, tenor: 82 };
+export type ReadingBlock = { id: string; kind: "open" | "st" | "figs" | "texts"; charts?: ResearchChart[]; sections?: number[]; height: number; breakBefore: boolean; last: boolean };
+
+function prefRowHeight(p: NonNullable<StrategyNote["positioning"]>[number]) {
+  const lines = Math.max(lineCount(p.asset, 8.6, PREF.asset - 8, true), 1, lineCount(p.tenor, 8.6, PREF.tenor - 8), lineCount(p.why, 8.6, FULL - PREF.asset - PREF.stance - PREF.tenor - 8));
+  return 8 + lines * 8.6 * 1.35 + 1;
+}
+function openHeight(note: StrategyNote) {
+  let y = 19 + 3 + 14 + 7.4 * 1.45 + 7 + h(note.title, 23, 1.15, FULL, true) + 7 + 7.5 * 1.4;
+  if (note.thesis) y += 4 + h(`La tesis. ${note.thesis}`, 11, 1.45, FULL) + 9;
+  else if (note.intro) y += 9 + h(note.intro, 11, 1.45, FULL) + 9;
+  if (note.positioning?.length) y += 8 + 11 * 1.45 + 4 + h("Lectura de trabajo de FA Research para el equipo: no son recomendaciones ni posiciones aprobadas. La decisión es de cada asesor con su cliente.", 7.5, 1.4, FULL) + 6 + 1 + 4 + 7.4 * 1.45 + 4 + 1 + note.positioning.reduce((a, p) => a + prefRowHeight(p), 0) + 4;
+  return y;
+}
+const blockTitle = 11 * 1.45 + 4;
+function scenHeight(note: StrategyNote) {
+  return blockTitle + (note.scenarios || []).reduce((a, x) => a + 1 + 5 + 9.5 * 1.45 + h(`Si: ${x.condition}`, 8.8, 1.45, HALF) + h(`Hacemos: ${x.action}`, 8.8, 1.45, HALF) + 6, 0);
+}
+function trigHeight(note: StrategyNote, width = HALF) {
+  return blockTitle + (note.triggers || []).reduce((a, t) => a + h(t, 9.5, 1.45, width - 10) + 4, 0);
+}
+function textHeight(text: string, title: string, width: number) {
+  return h(title, 11, 1.45, width, true) + 4 + text.split(/\n\s*\n/).reduce((a, p) => a + h(p, 9.5, 1.45, width), 0);
+}
+export function figureHeight(c: ResearchChart, width: number) {
+  const half = width < 300, inner = width - 20, size = half ? 6 : 6.6;
+  let y = 20 + h(c.title, half ? 8.2 : 9, 1.35, inner, true);
+  if (c.kind === "table") y += 4 + 12 + (c.table?.rows.length || 0) * Math.max(...(c.table?.rows || [[""]]).map(r => Math.max(...r.map(x => lineCount(x, half ? 6.8 : 7.4, inner / Math.max(1, r.length))))) ) * 9.5 + (c.table?.rows.length || 0) * 6.4;
+  else if (c.kind === "flow") y += 6 + 60;
+  else y += 12 + dataChartHeight(c, inner, size) + (c.xLabel ? 11 : 0);
+  return y + 3 + h(c.caption, half ? 6.8 : 7.5, 1.4, inner) + 2 + 7 * 1.4;
+}
+function chartRows(charts: ResearchChart[]) {
+  const rows: ResearchChart[][] = [];
+  for (let i = 0; i < charts.length; i++) {
+    if (i + 1 < charts.length && isDataChart(charts[i]) && isDataChart(charts[i + 1]) && pairable(charts[i]) && pairable(charts[i + 1])) { rows.push([charts[i], charts[i + 1]]); i++; }
+    else rows.push([charts[i]]);
+  }
+  return rows;
+}
+export function closingHeight(note: StrategyNote, disclaimer: string) {
+  return 10 + (note.risks ? h(`Riesgos: ${note.risks}`, 8, 1.4, FULL) : 0) + 18 + 8 + 1 + h(disclaimer, 6.8, 1.4, FULL);
+}
+export const LONG_TEXT = 1400;
+// startRoom: room left on the last page of the analysis (bodyEnd). When the opening fits there,
+// the reading starts on that page; otherwise on a new one.
+export function planReading(note: StrategyNote, charts: ResearchChart[], disclaimer: string, startRoom?: number): ReadingBlock[] {
+  const blocks: Omit<ReadingBlock, "breakBefore" | "last">[] = [{ id: "open", kind: "open", height: openHeight(note) }];
+  const scen = note.scenarios?.length ? scenHeight(note) : 0, trig = note.triggers?.length ? trigHeight(note, scen ? HALF : FULL) : 0;
+  if (scen || trig) blocks.push({ id: "st", kind: "st", height: 10 + Math.max(scen, trig) });
+  chartRows(charts).forEach((row, i) => blocks.push({ id: `figs${i}`, kind: "figs", charts: row, height: 12 + Math.max(...row.map(c => figureHeight(c, row.length === 2 ? 231 : 470))) }));
+  // Texts: two per row, side by side; a very long one alone, full width.
+  const secs = note.sections;
+  for (let i = 0; i < secs.length;) {
+    const a = secs[i], b = secs[i + 1];
+    if (b && a.text.length <= LONG_TEXT && b.text.length <= LONG_TEXT) { blocks.push({ id: `t${i}`, kind: "texts", sections: [i, i + 1], height: 10 + Math.max(textHeight(a.text, a.title, HALF), textHeight(b.text, b.title, HALF)) }); i += 2; }
+    else { blocks.push({ id: `t${i}`, kind: "texts", sections: [i], height: 10 + textHeight(a.text, a.title, FULL) }); i += 1; }
+  }
+  const capacity = PAGE1.content - 16, closing = closingHeight(note, disclaimer);
+  const out: ReadingBlock[] = [];
+  let room = capacity;
+  const queue = blocks.slice();
+  const first = queue.shift()!;
+  const inline = startRoom !== undefined && first.height <= startRoom;
+  if (inline) room = startRoom!;
+  out.push({ ...first, breakBefore: !inline, last: false }); room -= first.height;
+  while (queue.length) {
+    const need = (b: typeof queue[number]) => b.height + (queue.length === 1 ? closing : 0);
+    let k = queue.findIndex(b => need(b) <= room);
+    // Keep the reading order unless the next block does not fit and a later one does.
+    let breakBefore = false;
+    if (k === -1) { k = 0; breakBefore = true; room = capacity; }
+    const [b] = queue.splice(k, 1);
+    out.push({ ...b, breakBefore, last: queue.length === 0 });
+    room -= b.height + (queue.length === 0 ? closing : 0);
+  }
+  if (out.length) out[out.length - 1].last = true;
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Where the analysis ends. The body is simulated with the same rules as ResearchPDF.tsx: the
+// heading travels with the first paragraph, charts and chart rows never split, paragraphs do
+// (with three lines at least on each side). The result says how much room is left on the last
+// page of the analysis, so the reading can start there when its opening fits.
+const TOP = 96, BOTTOM = 842 - 44, LH = 10 * 1.45;
+export function bodyEnd(edition: ResearchEdition, mode: AgendaMode) {
+  const brief = getBriefing(edition), groups = researchChartGroups(edition), charts = printableCharts(groups.daily);
+  const sections = pdfSections(edition.body).filter(sec => !(brief.today.length && isAgendaSection(sec.title)));
+  let page = 1, y = TOP + openingHeight(edition, mode) + 22;
+  const trace = process.env.FIT_TRACE ? (w: string) => console.error(`p${page} y${Math.round(y)} ${w}`) : () => {};
+  // Near the foot the estimate cannot tell (±10 pt): assume the block moves, the safe side.
+  const block = (H: number) => { if (y + H > BOTTOM - 15) { page++; y = TOP; } y += H; trace(`block ${Math.round(H)}`); };
+  const paraLines = (t: string, width: number) => lineCount(pdfParagraph(t), 10, width * 0.97);
+  const para = (t: string) => {
+    const L = paraLines(t, FULL), avail = Math.floor((BOTTOM - y) / LH);
+    if (L <= avail) { y += L * LH + 8; trace(`para ${L}`); return; }
+    page++;
+    if (avail >= 3 && L - avail >= 3) y = TOP + (L - avail) * LH + 8; else y = TOP + L * LH + 8;
+  };
+  const heading = (t: string) => 12 + lineCount(t, 15, FULL, true) * 15 * 1.25 + 11;
+  sections.forEach(sec => {
+    const figs = charts.filter(c => c.section === sec.title), ps = sec.paragraphs;
+    if (!figs.length && ps.join(" ").length < 1500) { block((sec.title ? heading(sec.title) : 0) + ps.reduce((a, p) => a + paraLines(p, FULL) * LH + 8, 0)); return; }
+    let p = 0;
+    if (ps.length) block((sec.title ? heading(sec.title) : 0) + paraLines(ps[p++], FULL) * LH + 8);
+    else if (sec.title) block(heading(sec.title));
+    const rows = chartRows(figs), wide = (r: ResearchChart[]) => r.length === 1 && !(isDataChart(r[0]) && pairable(r[0]));
+    [...rows.filter(wide), ...rows.filter(r => !wide(r))].forEach(row => {
+      const single = row.length === 1 && isDataChart(row[0]) && pairable(row[0]);
+      if (single && p < ps.length) block(2 + Math.max(figureHeight(row[0], 231), paraLines(ps[p++], 272) * LH + 8) + 10);
+      else if (row.length === 2) block(2 + Math.max(...row.map(c => figureHeight(c, 231))) + 10);
+      else block(2 + figureHeight(row[0], 470) + 10);
+      if (p < ps.length) para(ps[p++]);
+    });
+    while (p < ps.length) para(ps[p++]);
+  });
+  return { page, y, room: BOTTOM - y };
 }

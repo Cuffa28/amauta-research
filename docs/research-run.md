@@ -109,7 +109,11 @@ consulta, y qué va en `source`, está en [`research-sources.md`](research-sourc
 4. `node scripts/check-research-pdf.mjs edicion.pdf`: control de armado (portada que se
    pasa de la página 1, títulos solos al pie, renglones sueltos, huecos grandes, texto
    fuera del margen). Si marca algo, se corrige el contenido (acortar portada, mover un
-   gráfico de sección, ajustar un párrafo) y se vuelve a generar hasta que dé OK.
+   gráfico de sección, ajustar un párrafo) y se vuelve a generar hasta que dé OK. Los
+   avisos no bloquean: el más común es que el análisis termine con espacio libre porque
+   la apertura de la lectura no entra; se resuelve acortando el análisis si vale la pena.
+   El armado de la lectura es automático (bloques que no se cortan, en dos columnas,
+   planificados página por página): no se fuerza con saltos ni espacios en el texto.
 5. Mirar todas las páginas como imagen: etiquetas superpuestas o cortadas en los
    gráficos, tablas legibles. El control automático no ve dentro de los gráficos.
 6. Responder todos los puntos del autochequeo de la guía.
