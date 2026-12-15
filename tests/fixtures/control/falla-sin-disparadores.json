@@ -1,0 +1,425 @@
+{
+ "id": "prueba-control-valida",
+ "market_date": "2026-12-14",
+ "status": "draft",
+ "title": "La fija ya cobró la desinflación; el dólar, la elección",
+ "summary": "",
+ "body": "## La Fed sigue firme y la deuda emergente lo paga\n\nAfuera no hubo alivio. Wall Street cayó 1,2% el lunes y el dólar global subió a 105,9 puntos, mientras los futuros asignan 82,7% de probabilidad a otra suba de la Fed en enero. Eso encarece cualquier financiamiento en dólares justo cuando el Tesoro tiene que cerrar el de enero. Esta mañana los futuros de Wall Street suben 0,6% y el petróleo toca su menor nivel desde agosto.\n\n## La fija ya cobró la desinflación y el dólar cobra la elección\n\nLa curva de tasa fija bajó el lunes: paga 2,01% cada 30 días a enero, 2,26% a abril y 2,35% a junio, desde la liquidación del 15/12. A abril empata con una inflación de 1,82% mensual y el REM de noviembre espera 1,84% en la ventana del CER: el premio de 0,19 pp del viernes desapareció.\n\nMás largo, la cuenta se reparte. A junio la fija paga 0,06 pp por mes más que el REM; a un año, la inflación implícita bajó a 19,6% contra 23,5% del REM y manda el CER.\n\nContra el dólar, la fija todavía gana. La Lecap a junio empata con un mayorista de $1.897 el 30/6; el futuro de junio marca $1.875 y el techo de la banda está hoy en $2.009. El futuro pone precio a la elección: sube entre 2,1% y 2,4% por mes hasta agosto y entre 4,1% y 4,7% por mes de agosto a noviembre.\n\nHoy se liquida la licitación y el canje del BCRA le quita presión: el rollover sube a 95% y la inyección neta se acota a unos $0,7 billones, según estima PPI. La caución subió a 24,2% TNA, con techo: el BCRA volvió a inyectar pesos para que la tasa entre bancos no pase de 25%.\n\nEl dólar sigue quieto. El mayorista cerró en $1.629, sin cambios, el contado con liquidación en $1.760 y la brecha en 8,0%; el BCRA no compra divisas desde el 9/12.\n\n## Los bonos esperan ver cómo se paga enero\n\nLos Globales cayeron entre 0,6% y 1,1% y el riesgo país subió 32 pb, a 972. Las acciones fueron a contramano: el Merval ganó 1,65% en dólares.\n\nEl mercado espera una señal de Washington. Caputo se reúne hoy a las 13:30 con el secretario del Tesoro de EE.UU. en el G20, y el embajador estadounidense ya anticipó novedades de ese lado. Un respaldo financiero como el de 2025 resolvería enero de una vez.\n\nLas cuentas de enero cierran justo. Contra pagos por unos USD 4.400 millones, el Tesoro tiene USD 361 millones depositados, espera unos USD 1.200 millones del FMI y de AySA, debe comprar USD 1.800 millones con pesos y negocia un préstamo de bancos por unos USD 1.000 millones.\n\nSin anuncio, todo pasa por ese préstamo: llegaría como adelanto en efectivo antes del pago del 9/1, con las garantías de CAF y Fonplata formalizadas durante enero.\n\nComprar esos dólares cuesta unos $2,9 billones, de los $4,4 billones que tenía en el BCRA al 10/12: la mitad que a fines de octubre. Sin el préstamo, advierte Alberdi, el Tesoro se queda sin colchón o retira pesos de los bancos.\n\n## El núcleo de hoy decide entre fija y CER\n\nA las 16:00 el INDEC publica el IPC de noviembre. El REM espera 1,8% para el general y para el núcleo; las estimaciones privadas más recientes rondan 1,7% y hay quien espera 1,5%, el dato más bajo del año. En octubre el general fue 2,2%, pero el núcleo marcó 1,5%: empujaron los estacionales (5,5%) y los regulados (2,9%). En CABA, noviembre dio 1,6% y el resto se mantuvo en 1,8%.\n\nLo que mueve nuestra preferencia es el núcleo. Si queda en 1,5% o menos, la desinflación es genuina y la fija a junio conserva su ventaja. Si sube a 1,8% o más, aunque el general baje por estacionales, el CER pasa adelante desde abril.\n\nBreves: el miércoles Diputados vota la reforma política que suspende las PASO y el jueves el Senado trata el Presupuesto 2027 con cambios. Argentina fue el primer país de América en firmar con EE.UU. el Pacto de Prosperidad Tecnológica; de ahí sale el financiamiento de hasta USD 3.500 millones del Eximbank para el centro de datos de inteligencia artificial de Pampa Energía y Kaszek.",
+ "coverage": "partial",
+ "sources": [
+  {
+   "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+   "title": "IPC octubre",
+   "provider": "INDEC",
+   "status": "read",
+   "observed_on": "2026-10-31",
+   "published_on": "2026-11-12"
+  },
+  {
+   "url": "https://fonditos.ar",
+   "title": "Curvas de tasa fija y CER, cierre 14/12",
+   "provider": "Fonditos",
+   "status": "read",
+   "observed_on": "2026-12-14"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fut",
+   "section": "La fija ya cobró la desinflación y el dólar cobra la elección",
+   "title": "El dólar futuro duplica su ritmo en los meses de la elección",
+   "kind": "bar",
+   "caption": "Qué mirar: las barras resaltadas son los meses que rodean la elección del 24/10/2027; la tasa fija a junio paga 2,35% cada 30 días. Suba del dólar futuro de cada mes contra el anterior, pasada a 30 días. Fuente: ROFEX vía La Pizarra; cálculo FA Research.",
+   "source": "https://fonditos.ar",
+   "date": "2026-12-14",
+   "page": 1,
+   "image": "",
+   "width": 1000,
+   "height": 550,
+   "origin": "amauta",
+   "series": [
+    {
+     "name": "Suba mensual",
+     "points": [
+      {
+       "label": "ene",
+       "y": 2.3,
+       "highlight": false
+      },
+      {
+       "label": "feb",
+       "y": 2.3,
+       "highlight": false
+      },
+      {
+       "label": "mar",
+       "y": 2.2,
+       "highlight": false
+      },
+      {
+       "label": "abr",
+       "y": 2.4,
+       "highlight": false
+      },
+      {
+       "label": "may",
+       "y": 2.3,
+       "highlight": false
+      },
+      {
+       "label": "jun",
+       "y": 2.1,
+       "highlight": false
+      },
+      {
+       "label": "jul",
+       "y": 2.3,
+       "highlight": false
+      },
+      {
+       "label": "ago",
+       "y": 2.1,
+       "highlight": false
+      },
+      {
+       "label": "sep",
+       "y": 4.2,
+       "highlight": true
+      },
+      {
+       "label": "oct",
+       "y": 4.7,
+       "highlight": true
+      },
+      {
+       "label": "nov",
+       "y": 4.1,
+       "highlight": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teso",
+   "section": "Los bonos esperan ver cómo se paga enero",
+   "title": "El colchón en pesos del Tesoro se achicó a la mitad",
+   "kind": "line",
+   "caption": "Qué mirar: la línea punteada es lo que cuesta comprar los dólares que faltan para enero, al mayorista del 14/12. Saldo en billones de pesos. Fuente: BCRA vía Monitor Argy.",
+   "source": "https://fonditos.ar",
+   "date": "2026-12-10",
+   "page": 1,
+   "image": "",
+   "width": 1000,
+   "height": 550,
+   "origin": "amauta",
+   "unit": "",
+   "decimals": 1,
+   "annotate": [
+    "max"
+   ],
+   "references": [
+    {
+     "value": 2.9,
+     "label": "Comprar USD 1.800 M"
+    }
+   ],
+   "series": [
+    {
+     "name": "Depósitos del Tesoro en el BCRA, $ billones",
+     "points": [
+      {
+       "x": "2026-09-05",
+       "y": 7.8
+      },
+      {
+       "x": "2026-09-19",
+       "y": 8.0
+      },
+      {
+       "x": "2026-10-03",
+       "y": 8.0
+      },
+      {
+       "x": "2026-10-17",
+       "y": 7.9
+      },
+      {
+       "x": "2026-10-24",
+       "y": 9.0
+      },
+      {
+       "x": "2026-10-31",
+       "y": 9.1
+      },
+      {
+       "x": "2026-11-07",
+       "y": 9.0
+      },
+      {
+       "x": "2026-11-14",
+       "y": 7.0
+      },
+      {
+       "x": "2026-11-21",
+       "y": 4.8
+      },
+      {
+       "x": "2026-11-28",
+       "y": 4.9
+      },
+      {
+       "x": "2026-12-03",
+       "y": 3.9
+      },
+      {
+       "x": "2026-12-10",
+       "y": 4.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ipc",
+   "section": "El núcleo de hoy decide entre fija y CER",
+   "title": "En octubre el núcleo ya estaba en 1,5%",
+   "kind": "bar",
+   "caption": "Qué mirar: la barra resaltada es el núcleo, el que decide entre fija y CER. Fuente: INDEC vía Monitor Argy; REM de noviembre (BCRA).",
+   "source": "https://fonditos.ar",
+   "date": "2026-10",
+   "page": 1,
+   "image": "",
+   "width": 1000,
+   "height": 550,
+   "origin": "amauta",
+   "references": [
+    {
+     "value": 1.8,
+     "label": "REM nov."
+    }
+   ],
+   "series": [
+    {
+     "name": "IPC octubre",
+     "points": [
+      {
+       "label": "General",
+       "y": 2.2
+      },
+      {
+       "label": "Núcleo",
+       "y": 1.5,
+       "highlight": true
+      },
+      {
+       "label": "Regulados",
+       "y": 2.9
+      },
+      {
+       "label": "Estacionales",
+       "y": 5.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empate",
+   "section": "Escenarios y riesgos",
+   "title": "A abril empatan; a junio gana la fija; a un año, el CER",
+   "kind": "range",
+   "caption": "Qué mirar: si el punto del REM queda a la derecha del empate, el CER paga más; a la izquierda, la fija. Inflación mensual equivalente.",
+   "source": "https://fonditos.ar",
+   "date": "2026-12-14",
+   "page": 1,
+   "image": "",
+   "width": 1000,
+   "height": 550,
+   "origin": "amauta",
+   "decimals": 2,
+   "rangeLabel": "Distancia",
+   "series": [
+    {
+     "name": "Inflación de empate fija/CER",
+     "points": [
+      {
+       "label": "Abril 2027",
+       "y": 1.82,
+       "low": 1.82,
+       "high": 1.84
+      },
+      {
+       "label": "Junio 2027",
+       "y": 1.87,
+       "low": 1.8,
+       "high": 1.87
+      },
+      {
+       "label": "Un año",
+       "y": 1.48,
+       "low": 1.48,
+       "high": 1.77
+      }
+     ]
+    },
+    {
+     "name": "REM de noviembre",
+     "points": [
+      {
+       "label": "Abril 2027",
+       "y": 1.84
+      },
+      {
+       "label": "Junio 2027",
+       "y": 1.8
+      },
+      {
+       "label": "Un año",
+       "y": 1.77
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "briefing": {
+  "version": 1,
+  "intro": "La tasa fija ya cobró la desinflación en el tramo corto; el núcleo del IPC de hoy decide si el CER pasa adelante.",
+  "metrics": [
+   {
+    "label": "Riesgo país",
+    "value": "972 pb",
+    "context": "Cierre 14/12 · +32 pb vs 11/12"
+   },
+   {
+    "label": "Inflación implícita a un año",
+    "value": "19,6%",
+    "context": "Cierre 14/12 · -0,5 pp vs 11/12"
+   },
+   {
+    "label": "Caución a 1 día",
+    "value": "24,2% TNA",
+    "context": "Promedio 14/12 · +0,4 pp vs 11/12"
+   },
+   {
+    "label": "Dólar mayorista",
+    "value": "$1.629",
+    "context": "Cierre 14/12 · sin cambios vs 11/12"
+   }
+  ],
+  "today": [
+   {
+    "date": "2026-12-15",
+    "title": "IPC de noviembre",
+    "text": "16:00, INDEC. El REM espera 1,8% general y núcleo; un núcleo de 1,8% o más nos hace revisar el CER."
+   },
+   {
+    "date": "2026-12-16",
+    "title": "Actividad y Congreso",
+    "text": "16:00, PIB del tercer trimestre y salarios. Diputados vota la reforma política que suspende las PASO."
+   }
+  ],
+  "yesterday": [
+   {
+    "date": "2026-12-14",
+    "title": "Sin premio corto",
+    "text": "A abril la fija empata con el REM: el margen de 0,19 pp del viernes se fue."
+   },
+   {
+    "date": "2026-12-14",
+    "title": "Enero, sin cerrar",
+    "text": "El riesgo país subió a 972 pb mientras el Tesoro busca USD 1.000 millones de bancos."
+   }
+  ],
+  "macroSeries": [],
+  "cutoff": "2026-12-15T11:20:00Z",
+  "strategyNote": {
+   "date": "2026-12-14",
+   "market_date": "2026-12-14",
+   "status": "working",
+   "cutoff": "2026-12-15T11:20:00Z",
+   "title": "Fija a junio; el CER a un año espera el núcleo",
+   "intro": "",
+   "thesis": "La fija corta ya no paga premio: a abril empata con 1,82% mensual y el REM espera 1,84%. La ventaja que queda está a junio, 0,06 pp por mes, y a un año manda el CER: el mercado descuenta 19,6% y el REM, 23,5%. Bajamos la fija hasta abril a neutral y el núcleo de hoy define el resto.",
+   "positioning": [
+    {
+     "asset": "Pesos · tasa fija",
+     "stance": "Neutral",
+     "tenor": "Hasta abril de 2027",
+     "why": "Empata con 1,82% mensual y el REM espera 1,84%: el premio de 0,19 pp del viernes desapareció con la baja de tasas del lunes."
+    },
+    {
+     "asset": "Pesos · tasa fija",
+     "stance": "Sobreponderar",
+     "tenor": "Mayo a junio de 2027",
+     "why": "A junio empata con 1,87% mensual contra 1,80% del REM: es el tramo de fija que todavía paga sobre la encuesta."
+    },
+    {
+     "asset": "Pesos · CER",
+     "stance": "Neutral",
+     "tenor": "Un año",
+     "why": "La inflación implícita bajó a 19,6% contra 23,5% del REM; pasa a sobreponderar con un núcleo de 1,8% o más."
+    },
+    {
+     "asset": "Pesos · liquidez",
+     "stance": "Neutral",
+     "tenor": "Hasta fin de enero",
+     "why": "Caución en 24,2% TNA y rollover de 95%: la caja de fin de año tiene que calzar con los pagos."
+    },
+    {
+     "asset": "Dólares · soberanos",
+     "stance": "Neutral",
+     "tenor": "Tramos cortos y medios",
+     "why": "El riesgo país subió 32 pb, a 972, sin confirmar el financiamiento de unos USD 4.400 millones de enero."
+    },
+    {
+     "asset": "Dólares · corporativos",
+     "stance": "Neutral",
+     "tenor": "Por emisor",
+     "why": "Con el soberano en 972 pb, exigimos a cada emisor caja propia en dólares para sus vencimientos de 2027."
+    },
+    {
+     "asset": "Acciones",
+     "stance": "Neutral",
+     "tenor": "Cartera diversificada",
+     "why": "El Merval ganó 1,65% en dólares mientras caían los bonos; sin financiamiento de enero, no extrapolamos la suba."
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "Base",
+     "condition": "IPC entre 1,7% y 1,9%, núcleo entre 1,5% y 1,7%, y el FMI aprueba la revisión.",
+     "action": "Fija a junio; fija corta y CER a un año, neutrales; dólares sin cambios."
+    },
+    {
+     "name": "Alivio",
+     "condition": "Núcleo de 1,4% o menos, o respaldo financiero de EE.UU. con el riesgo país debajo de 940 pb.",
+     "action": "Extender fija hasta julio y revisar soberanos cortos."
+    },
+    {
+     "name": "Tensión",
+     "condition": "Núcleo de 1,8% o más, o caución sobre 26% TNA por compras de dólares del Tesoro.",
+     "action": "Pasar plazo a CER desde abril y a un año; acortar en dólares."
+    }
+   ],
+   "triggers": [],
+   "sections": [
+    {
+     "title": "Qué significa para nuestros clientes",
+     "text": "Hoy conviene una conversación concreta con quienes tienen pesos para invertir hasta mitad de 2027: la tasa fija corta ya no rinde más que la inflación esperada, así que no hay apuro por renovar a abril. Si la caja puede esperar a junio, ese plazo todavía paga algo más. Con quienes miran un año, vale anticipar que el CER puede ganar si la inflación no baja tan rápido como suponen los bonos; lo confirmamos con el dato de las 16:00. Con empresas y familias que pagan aguinaldos y vencimientos, primero la caja de enero. Y no mover posiciones en dólares antes de ver al FMI y el financiamiento de enero."
+    },
+    {
+     "title": "Para nosotros",
+     "text": "¿Renovar enero o ir a junio? Junio, solo con caja que pueda esperar: renovar enero empata si entre enero y junio se consigue 2,41% cada 30 días, y hoy el tramo abril–junio paga 2,26% a 2,35%. Lo cambia un núcleo de 1,8% o más, que nos llevaría a CER.\n\n¿Fija o CER? Depende del plazo y del dato de hoy. A abril da igual contra el REM; a junio gana la fija por 0,06 pp por mes; a un año gana el CER por unos 0,29 pp por mes si el REM acierta. Con un núcleo bajo, el mercado tiene razón y la ventaja del CER a un año se achica."
+    }
+   ],
+   "risks": "Un núcleo alto, un FMI que demora la revisión o un Tesoro que compra dólares retirando pesos de los bancos cambian la lectura.",
+   "chartIds": [
+    "empate"
+   ]
+  },
+  "weeklyOpening": false
+ },
+ "published_at": "2026-12-15T11:45:00Z"
+}

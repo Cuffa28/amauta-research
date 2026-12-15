@@ -1,5 +1,5 @@
 import { editionDate, getStrategyNote, isDataChart, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
-import { agendaMode } from "./research-pdf-fit";
+import { agendaMode, openingHeight, PAGE1 } from "./research-pdf-fit";
 
 // Editorial control for the daily, run by the editorial task before queueing a draft.
 // It does not judge the analysis: it measures the habits that made the daily read like a
@@ -11,8 +11,11 @@ export type LintFinding = { level: LintLevel; rule: string; detail: string };
 export const EDITORIAL_LIMITS = {
   // Same reference as docs/research-editorial-prompt.md (a warning, not a block). Monday editions cover the weekend too.
   bodyWords: { min: 400, max: 600, mondayMax: 800 },
-  // Market data goes unattributed in the text (the source stays in `sources`).
-  attributionsPer100Words: 1.2,
+  // Mentions of private houses in visible prose (decision of 15/12): one hard cap, the same in the
+  // guide, the self-check and here. Market data goes unattributed (the source stays in `sources`).
+  houseMentions: { daily: 3, weekly: 4 },
+  // "Qué significa para nuestros clientes", in words.
+  clientsWords: { daily: [60, 120], weekly: [80, 120] },
   // "es X, no Y" / "no equivale a" / "no implica": one or two can be precise, more is a tic.
   defensiveClarifications: 3,
   paragraphWords: 75,
@@ -30,6 +33,30 @@ const weekday = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).getUT
 export function isMondayEdition(edition: Pick<ResearchEdition, "market_date" | "published_at">) {
   return weekday(editionDate(edition)) === 1 || weekday(edition.market_date) === 5;
 }
+// First opening of the market week: what the run read in the market calendar (briefing.weeklyOpening);
+// only without that flag, the weekday heuristic.
+export function isWeeklyOpening(edition: ResearchEdition) {
+  const flag = edition.briefing?.weeklyOpening;
+  return typeof flag === "boolean" ? flag : isMondayEdition(edition);
+}
+// Visible prose where mentions of houses are counted: everything a reader sees, except the source
+// lines of the visuals ("Fuente: …") and the private `sources` record.
+export function visibleProse(edition: ResearchEdition) {
+  const b = edition.briefing, n = b?.strategyNote;
+  const caption = (c: string) => (c || "").replace(/\bFuentes?:[\s\S]*$/i, "");
+  return [edition.title, edition.summary, edition.body, b?.intro,
+    ...(b?.metrics || []).flatMap(m => [m.label, m.value, m.context]),
+    ...(b?.today || []).flatMap(c => [c.title, c.text]), ...(b?.yesterday || []).flatMap(c => [c.title, c.text]),
+    n?.title, n?.intro, n?.thesis, n?.risks, ...(n?.sections || []).flatMap(s => [s.title, s.text]), ...(n?.triggers || []),
+    ...(n?.scenarios || []).flatMap(s => [s.name, s.condition, s.action]), ...(n?.positioning || []).flatMap(p => [p.asset, p.tenor, p.why]),
+    ...(edition.charts || []).flatMap(c => [c.title, caption(c.caption)])].filter(Boolean).join("\n");
+}
+export function houseMentions(edition: ResearchEdition) {
+  const text = visibleProse(edition);
+  return HOUSES.map(h => [h, (text.match(new RegExp(`(?<![\\p{L}\\p{N}])${h.replace(/ /g, "\\s+")}(?![\\p{L}\\p{N}])`, "gu")) || []).length] as const).filter(([, k]) => k > 0);
+}
+// Numbers as written in Spanish ("1.629", "24,2"), to check that a figure on the cover is backed in the text.
+const figures = (s: string) => (s.match(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g) || []);
 const TICKERS = new RegExp(TICKER_PATTERN.source, "g");
 export function findTickers(text: string) { return [...new Set(text.match(TICKERS) || [])]; }
 
@@ -48,10 +75,11 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   if (total > max) add("aviso", "extension", `El cuerpo tiene ${total} palabras; la referencia es ${max}${max === EDITORIAL_LIMITS.bodyWords.mondayMax ? " (edición de lunes)" : ""}. Superarla solo para conservar información material verificada, sin repeticiones, y registrar el motivo internamente.`);
   if (total && total < EDITORIAL_LIMITS.bodyWords.min) add("aviso", "extension", `El cuerpo tiene ${total} palabras; la referencia mínima es ${EDITORIAL_LIMITS.bodyWords.min}.`);
 
-  const mentions = HOUSES.map(h => [h, (text.match(new RegExp(`\\b${h.replace(/ /g, "\\s+")}\\b`, "g")) || []).length] as const).filter(([, n]) => n > 0);
+  const weekly = isWeeklyOpening(edition);
+  const mentions = houseMentions(edition);
   const attributions = mentions.reduce((a, [, n]) => a + n, 0);
-  const allowed = Math.ceil(total / 100 * EDITORIAL_LIMITS.attributionsPer100Words);
-  if (attributions > allowed) add("error", "voz-propia", `Menciona a terceros ${attributions} veces (${mentions.map(([h, n]) => `${h} ${n}`).join(", ")}); el máximo para ${total} palabras es ${allowed}. Los datos de mercado van sin atribución; atribuir solo opiniones que Amauta discute.`);
+  const allowed = weekly ? EDITORIAL_LIMITS.houseMentions.weekly : EDITORIAL_LIMITS.houseMentions.daily;
+  if (attributions > allowed) add("error", "voz-propia", `Menciona a terceros ${attributions} veces (${mentions.map(([h, n]) => `${h} ${n}`).join(", ")}); el máximo es ${allowed} ${weekly ? "en la primera apertura de la semana" : "en el diario"} (título, bajada, cuerpo, portada, lectura y gráficos; no cuentan las líneas «Fuente:» ni el registro privado de fuentes). Los datos de mercado van sin atribución; atribuir solo opiniones que Amauta discute.`);
   const doubleSourced = text.match(/seg[uú]n [A-Z][\w]+; [A-Z][\w]+ lo ubica/g);
   if (doubleSourced) add("aviso", "voz-propia", `Mismo dato con dos fuentes: «${doubleSourced[0]}». Elegir una y llevarla al pie.`);
 
@@ -81,21 +109,53 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   if (charts.filter(c => c.kind === "flow").length > 1) add("aviso", "graficos", "Hay más de una cadena (flow). Usar como máximo una, y solo si la secuencia es la noticia del día.");
   const images = charts.filter(c => !isDataChart(c));
   if (images.length) add("error", "grafico-no-nativo", `${images.length} gráfico(s) son imágenes (${images.map(c => c.id).join(", ")}). El informe solo lleva visuales dibujados por Amauta con datos: curve, line, bar, hbar, range, timeline, table o flow.`);
-  if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");
   if ((edition.charts || []).length > EDITORIAL_LIMITS.charts.max) add("aviso", "graficos", `El informe tiene ${(edition.charts || []).length} gráficos; el máximo es ${EDITORIAL_LIMITS.charts.max}. Quedarse con los que sostienen una decisión.`);
   charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${host(c.source)}).`));
   // Page 1 of the PDF: the opening has to fit beside the rail, or cards land alone on page 2.
   const fit = agendaMode(edition);
-  if (!fit.fits) add("aviso", "portada", "La portada no entra en la página 1 ni con la agenda solo en títulos: acortar la bajada, «Lo central» o la cantidad de eventos de la agenda.");
-  else if (fit.mode !== "full") add("aviso", "portada", `La portada no entra completa en la página 1: la agenda ${fit.mode === "compact" ? "entera" : "de los próximos días"} se imprime solo con títulos. Si el detalle importa, acortar «Lo central» o la bajada.`);
+  // Today's events never shrink to fit (A12): if they do not fit, the opening has to be shortened.
+  // The estimate runs up to ~40 pt short or long against the rendered PDF: within that band the
+  // rendered check (scripts/check-research-pdf.mjs) decides and blocks a spilled opening.
+  if (!fit.fits && openingHeight(edition, "link") > PAGE1.content) add("error", "portada", "La portada no entra en la página 1 con los eventos de hoy completos: acortar la bajada, «Lo central» o los textos de la agenda de hoy. La agenda nunca se recorta.");
+  else if (!fit.fits) add("aviso", "portada", "La portada queda al límite de la página 1 con los eventos de hoy completos. Decide el control de armado del PDF: si la portada se pasa, es error y hay que acortar la bajada, «Lo central» o los textos de la agenda de hoy. La agenda nunca se recorta.");
+  else if (fit.mode !== "full") add("aviso", "portada", `Los próximos días van ${fit.mode === "continued" ? "en una línea cada uno en la portada y" : "solo enlazados en la portada y"} con su detalle completo en «Agenda · próximos días», al final del análisis.`);
   if (!edition.published_at) add("aviso", "fecha-edicion", "Sin published_at, el PDF fecha la edición en la rueda y manda los eventos de hoy a «Próximos días». En el archivo de trabajo, poner la publicación prevista (08:45 ART del día de edición).");
 
+  // A5: required structure. These block queueing; they say nothing about whether the numbers are
+  // right (that is scripts/research-calc.mjs).
+  if (!(edition.sources || []).length) add("error", "fuentes", "La edición no tiene fuentes (sources vacío): el publicador la rechaza y no se puede auditar. Registrar cada original con URL, fecha y estado de lectura.");
+  if (!edition.briefing?.strategyNote) add("error", "lectura", "Falta la lectura (briefing.strategyNote): tesis, preferencias, escenarios, disparadores, «Qué significa para nuestros clientes» y «Para nosotros».");
+  // Figures on the cover have to be backed in the text: a "972000 pb" against "972" in the body blocks.
+  const backing = [edition.body, edition.briefing?.strategyNote ? JSON.stringify(edition.briefing.strategyNote) : "", ...(edition.charts || []).map(c => JSON.stringify([c.title, c.caption, c.series, c.table]))].join(" ");
+  (edition.briefing?.metrics || []).forEach(m => figures(m.value).filter(f => !backing.includes(f)).forEach(f => add("error", "cifras", `La portada dice «${m.label}: ${m.value}» y ${f} no aparece en el cuerpo, la lectura ni los gráficos. Una cifra de portada tiene que salir del mismo dato que el texto.`)));
+  // Visuals (decision of 15/12): two; one only with a recorded failure that prevents the second; zero blocks.
+  const nVisuals = validCharts(edition.charts).length, exc = edition.briefing?.visualException;
+  const excOk = !!(exc && exc.fuente?.trim() && exc.fecha?.trim() && exc.motivo?.trim() && exc.afectado?.trim());
+  if (nVisuals === 0) add("error", "visuales", "La edición no tiene visuales: cero bloquea siempre.");
+  else if (nVisuals === 1 && !excOk) add("error", "visuales", "Hay un solo visual. Se admite solo con briefing.visualException completo (fuente caída o atrasada, fecha, motivo y qué visual quedó afectado). Si el segundo visual es posible, rige el mínimo de dos.");
+  else if (nVisuals === 1) add("aviso", "visuales", `Un solo visual por excepción registrada: ${exc!.fuente} (${exc!.fecha}) · ${exc!.motivo}. Afectado: ${exc!.afectado}.`);
+  else if (exc) add("aviso", "visuales", "Hay excepción de visual registrada pero la edición tiene dos o más: quitar visualException.");
+  // Caución compares only with money market funds (rule of the guide; the map of sources was fixed).
+  const allProse = visibleProse(edition);
+  allProse.split(/(?<=[.!?])\s+/).filter(sen => /cauci[oó]n/i.test(sen) && /plazo fijo|lecap|boncap|letras? del tesoro|cuentas? remunerad/i.test(sen) && /\b(contra|frente a|vs\.?|m[aá]s que|menos que|le gana|rinde m[aá]s|conviene)\b/i.test(sen))
+    .forEach(sen => add("error", "caucion", `Compara la caución con plazo fijo, Lecap o cuentas remuneradas: «${sen.slice(0, 110)}». La caución se compara solo con fondos money market (tres fondos y su promedio).`));
+
   const note = getStrategyNote(edition);
-  if (edition.briefing?.strategyNote && !note) add("error", "lectura", "La nota de lectura no pasa la validación (tickers en el posicionamiento, campos vacíos o rueda distinta): no se imprimiría.");
+  if (edition.briefing?.strategyNote && !note) {
+    const raw = edition.briefing.strategyNote, missing = [!raw.thesis && "tesis", !raw.positioning?.length && "preferencias", !raw.scenarios?.length && "escenarios", !raw.triggers?.length && "disparadores", !raw.sections?.length && "secciones"].filter(Boolean);
+    add("error", "lectura", `La lectura no pasa la validación${missing.length ? `: falta ${missing.join(", ")}` : " (tickers en el posicionamiento, campos vacíos o rueda distinta)"}. No se imprimiría.`);
+  }
   if (note) {
     if (!note.thesis) add("error", "lectura", "Falta la tesis de la lectura (thesis): una postura afirmada en 2–4 oraciones.");
     else if (words(note.thesis) > EDITORIAL_LIMITS.thesisWords) add("aviso", "lectura", `La tesis tiene ${words(note.thesis)} palabras (máximo ${EDITORIAL_LIMITS.thesisWords}).`);
     if (!note.positioning?.length) add("error", "lectura", "Falta la tabla de posicionamiento por clase de activo, plazo y moneda.");
+    if (!note.scenarios?.length) add("error", "lectura", "Faltan los escenarios de la lectura (condición y acción por eje).");
+    if (!note.triggers?.length) add("error", "lectura", "Faltan los disparadores («Qué cambiaría nuestra visión»).");
+    const clients = note.sections.find(sec => /qu[eé] significa para nuestros clientes/i.test(sec.title));
+    const forUs = note.sections.find(sec => /^para nosotros$/i.test(sec.title.trim()));
+    if (!clients) add("error", "lectura", "Falta «Qué significa para nuestros clientes» en la lectura.");
+    else { const [lo, hi] = weekly ? EDITORIAL_LIMITS.clientsWords.weekly : EDITORIAL_LIMITS.clientsWords.daily, nw = words(clients.text); if (nw < lo || nw > hi) add("error", "lectura", `«Qué significa para nuestros clientes» tiene ${nw} palabras; ${weekly ? "en la primera apertura de la semana" : "en el diario"} van de ${lo} a ${hi}.`); }
+    if (!forUs) add("error", "lectura", "Falta «Para nosotros» en la lectura (obligatorio y distinto de «Qué significa para nuestros clientes»).");
     const all = [note.thesis, note.intro, ...note.sections.map(s => s.text), ...(note.triggers || []), ...(note.scenarios || []).flatMap(s => [s.condition, s.action])].join(" ");
     const ticker = all.match(TICKER_PATTERN);
     if (ticker) add("error", "cnv", `La lectura nombra un instrumento (${ticker[0]}). Expresar la preferencia por clase de activo, plazo y moneda.`);

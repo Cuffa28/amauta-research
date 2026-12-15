@@ -46,7 +46,11 @@ const h = (text: string, size: number, lh: number, width: number, bold = false) 
 
 // Same numbers as the styles in ResearchPDF.tsx.
 export const PAGE1 = { content: 842 - 96 - 44, column: 372, title: 490 };
-export type AgendaMode = "full" | "compact-upcoming" | "compact";
+// full: the whole agenda on page 1. continued: today's events in full on page 1, the coming days
+// as one line each (date, time, title) and their full detail in "Agenda · próximos días" at the
+// end of the analysis. link: today's events in full and only a link line to that block. No mode
+// drops an hour, a condition or an uncertain date (A12): the detail moves, it is never cut.
+export type AgendaMode = "full" | "continued" | "link";
 
 export function openingHeight(edition: ResearchEdition, mode: AgendaMode = "full") {
   const brief = getBriefing(edition), note = getStrategyNote(edition), W = PAGE1.column, publication = editionDate(edition);
@@ -63,20 +67,36 @@ export function openingHeight(edition: ResearchEdition, mode: AgendaMode = "full
   const central = (edition.briefing?.yesterday || []).filter(c => c.text?.trim());
   if (central.length) y += 11 + 7.4 * 1.45 + central.reduce((a, c) => a + 4 + h(`${c.title}. ${c.text}`, 8.5, 1.4, W), 0);
   const today = brief.today.filter(c => !c.date || c.date <= publication), upcoming = brief.today.filter(c => c.date && c.date > publication);
-  const card = (c: { title: string; text: string; date?: string }, compact: boolean) => compact
-    ? 4 + h(`${c.date ? "00/00/0000 · " : ""}${c.title}`, 9.5, 1.3, W, true) + 4 + 1
-    : 5 + h(`${c.date ? "00/00/0000 · " : ""}${c.title}`, 9.5, 1.3, W, true) + 1 + h(c.text, 8.5, 1.4, W) + 5 + 1;
   if (today.length || upcoming.length) y += 11 + 7.4 * 1.45;
-  if (today.length) y += 7 + 7.4 * 1.45 + today.reduce((a, c) => a + card(c, mode === "compact"), 0);
-  if (upcoming.length) y += 7 + 7.4 * 1.45 + upcoming.reduce((a, c) => a + card(c, mode !== "full"), 0);
+  if (today.length) y += 7 + 7.4 * 1.45 + today.reduce((a, c) => a + agendaCardHeight(c, W, false), 0);
+  if (upcoming.length) {
+    if (mode === "full") y += 7 + 7.4 * 1.45 + upcoming.reduce((a, c) => a + agendaCardHeight(c, W, false), 0);
+    else if (mode === "continued") y += 7 + 7.4 * 1.45 + upcoming.reduce((a, c) => a + agendaCardHeight(c, W, true), 0) + 4 + 8 * 1.4;
+    else y += 7 + 8 * 1.4 * 2;
+  }
   return y;
 }
-// The first mode whose opening fits page 1; "compact" when none does (the lint warns then).
+export function agendaCardHeight(c: { title: string; text: string; date?: string; label?: string }, W: number, line: boolean) {
+  const head = `${c.date ? "00/00/0000 · " : ""}${line && c.label ? `${c.label} · ` : ""}${c.title}`;
+  return line ? 4 + h(head, 9.5, 1.3, W, true) + 4 + 1 : 5 + h(head, 9.5, 1.3, W, true) + 1 + h(c.text, 8.5, 1.4, W) + 5 + 1;
+}
+// Today's events always print in full on page 1. If even that does not fit, the lint blocks:
+// the opening has to be shortened, never the agenda.
 export function agendaMode(edition: ResearchEdition): { mode: AgendaMode; fits: boolean } {
-  // Measured against rendered PDFs, the estimate runs 5-10 pt short; 28 pt keeps a safe margin.
-  const room = PAGE1.content - 28;
-  for (const mode of ["full", "compact-upcoming", "compact"] as AgendaMode[]) if (openingHeight(edition, mode) <= room) return { mode, fits: true };
-  return { mode: "compact", fits: false };
+  // Measured against rendered PDFs the opening runs up to ~40 pt over the estimate (metrics and the
+  // thesis box); 55 pt of margin. Falling short only moves detail to the continuation, never
+  // drops it, and the layout check blocks a spilled opening anyway.
+  const room = PAGE1.content - 55;
+  for (const mode of ["full", "continued", "link"] as AgendaMode[]) if (openingHeight(edition, mode) <= room) return { mode, fits: true };
+  return { mode: "link", fits: false };
+}
+// Height of the "Agenda · próximos días" block that carries the detail at the end of the analysis.
+export function agendaContinuationHeight(edition: ResearchEdition, mode: AgendaMode) {
+  if (mode === "full") return 0;
+  const brief = getBriefing(edition), publication = editionDate(edition);
+  const upcoming = brief.today.filter(c => c.date && c.date > publication);
+  if (!upcoming.length) return 0;
+  return 16 + 7.4 * 1.45 + 4 + upcoming.reduce((a, c) => a + agendaCardHeight(c, FULL, false), 0) + 8;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -136,9 +156,9 @@ export const LONG_TEXT = 1400;
 // the reading starts on that page; otherwise on a new one.
 export function planReading(note: StrategyNote, charts: ResearchChart[], disclaimer: string, startRoom?: number): ReadingBlock[] {
   const blocks: Omit<ReadingBlock, "breakBefore" | "last">[] = [{ id: "open", kind: "open", height: openHeight(note) }];
+  chartRows(charts).forEach((row, i) => blocks.push({ id: `figs${i}`, kind: "figs", charts: row, height: 12 + Math.max(...row.map(c => figureHeight(c, row.length === 2 ? 231 : 470))) }));
   const scen = note.scenarios?.length ? scenHeight(note) : 0, trig = note.triggers?.length ? trigHeight(note, scen ? HALF : FULL) : 0;
   if (scen || trig) blocks.push({ id: "st", kind: "st", height: 10 + Math.max(scen, trig) });
-  chartRows(charts).forEach((row, i) => blocks.push({ id: `figs${i}`, kind: "figs", charts: row, height: 12 + Math.max(...row.map(c => figureHeight(c, row.length === 2 ? 231 : 470))) }));
   // Texts: two per row, side by side; a very long one alone, full width.
   const secs = note.sections;
   for (let i = 0; i < secs.length;) {
@@ -154,13 +174,13 @@ export function planReading(note: StrategyNote, charts: ResearchChart[], disclai
   const inline = startRoom !== undefined && first.height <= startRoom;
   if (inline) room = startRoom!;
   out.push({ ...first, breakBefore: !inline, last: false }); room -= first.height;
+  // Fixed order (A15): conclusion, its proof, what would change it, then what it means. A block
+  // that does not fit starts a new page; no later block is pulled forward to fill the space.
   while (queue.length) {
     const need = (b: typeof queue[number]) => b.height + (queue.length === 1 ? closing : 0);
-    let k = queue.findIndex(b => need(b) <= room);
-    // Keep the reading order unless the next block does not fit and a later one does.
     let breakBefore = false;
-    if (k === -1) { k = 0; breakBefore = true; room = capacity; }
-    const [b] = queue.splice(k, 1);
+    if (need(queue[0]) > room) { breakBefore = true; room = capacity; }
+    const [b] = queue.splice(0, 1);
     out.push({ ...b, breakBefore, last: queue.length === 0 });
     room -= b.height + (queue.length === 0 ? closing : 0);
   }
@@ -205,5 +225,7 @@ export function bodyEnd(edition: ResearchEdition, mode: AgendaMode) {
     });
     while (p < ps.length) para(ps[p++]);
   });
+  const cont = agendaContinuationHeight(edition, mode);
+  if (cont) block(cont);
   return { page, y, room: BOTTOM - y };
 }

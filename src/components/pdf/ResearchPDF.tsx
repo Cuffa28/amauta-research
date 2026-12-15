@@ -295,8 +295,10 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
         {note?.thesis && <Link src="#research-strategy" style={{ textDecoration: "none", color: "#231F20" }}><View style={s.thesisBox} wrap={false}><Text style={s.label}>NUESTRA LECTURA</Text><Text style={s.thesisText}>{pdfParagraph(note.thesis)}</Text></View></Link>}
         {centralCards.length>0&&<View style={{marginTop:11}} wrap={false}><Text style={s.label}>LO CENTRAL</Text>{centralCards.map((card,i)=><Text key={i} style={[s.agendaText,{marginTop:4}]}><Text style={{fontWeight:700,color:"#231F20"}}>{pdfText(card.title)}. </Text>{pdfText(card.text)}</Text>)}</View>}
         {(today.length > 0 || upcoming.length > 0) && <Text id="research-agenda" style={[s.label, { marginTop: 11 }]}>AGENDA</Text>}
-        {today.length > 0 && <><Text style={s.agendaGroup}>HOY · {shortDate(publication)}</Text>{today.map((card,i) => <AgendaCard key={i} card={card} compact={fit.mode === "compact"}/>)}</>}
-        {upcoming.length > 0 && <><Text style={s.agendaGroup}>PRÓXIMOS DÍAS</Text>{upcoming.map((card,i) => <AgendaCard key={i} card={card} compact={fit.mode !== "full"}/>)}</>}
+        {today.length > 0 && <><Text style={s.agendaGroup}>HOY · {shortDate(publication)}</Text>{today.map((card,i) => <AgendaCard key={i} card={card}/>)}</>}
+        {upcoming.length > 0 && fit.mode === "full" && <><Text style={s.agendaGroup}>PRÓXIMOS DÍAS</Text>{upcoming.map((card,i) => <AgendaCard key={i} card={card}/>)}</>}
+        {upcoming.length > 0 && fit.mode === "continued" && <><Text style={s.agendaGroup}>PRÓXIMOS DÍAS</Text>{upcoming.map((card,i) => <AgendaCard key={i} card={card} compact/>)}<Link src="#research-agenda-next" style={[s.muted, { marginTop: 4, color: "#621044" }]}>Detalle de cada evento: «Agenda · próximos días», al final del análisis.</Link></>}
+        {upcoming.length > 0 && fit.mode === "link" && <><Text style={s.agendaGroup}>PRÓXIMOS DÍAS</Text><Link src="#research-agenda-next" style={[s.muted, { color: "#621044" }]}>{`${upcoming.length} eventos con fecha, hora y condición: «Agenda · próximos días», al final del análisis.`}</Link></>}
       </View>
     </View>
     {/* No forced page break: when the opening runs long, the analysis continues right after it
@@ -312,6 +314,8 @@ export function ResearchPDF({ edition }: { edition: ResearchEdition }) {
     })}
     {charts.filter(chart => !matched.has(chart.section)).map(chart => <Figure key={chart.id} chart={chart}/>)}
     {macro?.series.length ? <><Text style={s.sectionHeading} minPresenceAhead={140}>Macro Lab · contexto con fecha</Text><Text style={s.muted}>Snapshot disponible al publicar: {dateTimeART(macro.generatedAt)} ART. Cada serie conserva su fecha observada; no son cotizaciones en vivo.</Text><View style={s.noteGrid}>{macro.series.map(series => <MacroFigure key={series.id} series={series}/>)}</View>{macro.failures.length > 0 && <Text style={s.caption}>Las series retenidas conservan su fecha y están identificadas.</Text>}</> : null}
+    {/* A12: when the coming days do not fit page 1, their full detail closes the analysis. */}
+    {upcoming.length > 0 && fit.mode !== "full" && <View wrap={false} style={{ marginTop: 16 }}><Text id="research-agenda-next" style={s.label}>AGENDA · PRÓXIMOS DÍAS (CONTINUACIÓN DE LA PORTADA)</Text>{upcoming.map((card,i) => <AgendaCard key={i} card={card}/>)}</View>}
     {!note && <Disclaimer/>}
     {note && <StrategyReading part="inline" note={note} header={readingHeader} closing={<Disclaimer/>} plan={plan} chrome={null}/>}
     </Page>

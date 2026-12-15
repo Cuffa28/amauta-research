@@ -1,0 +1,115 @@
+{
+ "descripcion": "Errores reales de la candidata del 15/12 (texto y tabla reales): deben bloquear.",
+ "calculos": [
+  {
+   "id": "empate-junio",
+   "tipo": "dato",
+   "convencion": "30d",
+   "fuente": "Candidata del 15/12, tabla de preferencias",
+   "fecha": "2026-12-14",
+   "insumos": {
+    "valor": 1.87
+   },
+   "publicado": {
+    "valor": "1,87",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "rem-junio",
+   "tipo": "dato",
+   "convencion": "30d",
+   "fuente": "Candidata del 15/12, tabla de preferencias",
+   "fecha": "2026-12-14",
+   "insumos": {
+    "valor": 1.8
+   },
+   "publicado": {
+    "valor": "1,80",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "ventaja-junio",
+   "tipo": "diferencia",
+   "insumos": {
+    "a": "@empate-junio",
+    "b": "@rem-junio"
+   },
+   "publicado": {
+    "valor": "0,06",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "implicita-1a",
+   "tipo": "anual_a_30d",
+   "insumos": {
+    "tasa_anual": 19.6
+   },
+   "publicado": {
+    "valor": "1,48",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "rem-12m",
+   "tipo": "anual_a_mensual",
+   "insumos": {
+    "tasa_anual": 23.5
+   },
+   "publicado": {
+    "valor": "1,77",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "ventaja-cer-1a",
+   "tipo": "diferencia",
+   "insumos": {
+    "a": "@rem-12m",
+    "b": "@implicita-1a"
+   },
+   "publicado": {
+    "valor": "0,29",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "futuro-enero-30d",
+   "tipo": "devaluacion_implicita_30d",
+   "insumos": {
+    "spot": 1629,
+    "futuro": 1676,
+    "dias": 47
+   },
+   "publicado": {
+    "valor": "2,3",
+    "decimales": 1
+   }
+  },
+  {
+   "id": "reinversion-sin-fecha",
+   "tipo": "tasa_futura_reinversion",
+   "insumos": {
+    "r_corto": 2.01,
+    "d_corto": null,
+    "r_largo": 2.35,
+    "d_largo": 197
+   },
+   "publicado": {
+    "valor": "2,41",
+    "decimales": 2
+   }
+  },
+  {
+   "id": "dato-sin-fecha",
+   "tipo": "dato",
+   "convencion": "30d",
+   "fuente": "Fonditos",
+   "insumos": {
+    "valor": 2.26
+   }
+  }
+ ]
+}
