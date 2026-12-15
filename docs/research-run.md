@@ -35,8 +35,8 @@ MODO: SOMBRA
 
 | Hora | Rol | Entrega |
 | --- | --- | --- |
-| 19:17 | Cierre | Candidata completa de la próxima edición, con PDF y cálculos. Guarda el estado en Drive. No encola. |
-| 07:50 | Apertura | Recupera el estado, suma lo llegado de noche, pasa controles y encola antes de las 08:25 (modo activo). Repaso de 08:35 (ver sección 8). Nota interna para Facundo. |
+| 19:17 | Cierre | Termómetro de tasas y comentarios siempre; PDF solo si hay cambios grandes (sección 8). Deja en Drive el borrador de la próxima edición y el estado. No encola. |
+| 07:50 | Apertura | Recupera el estado, suma lo llegado de noche, pasa controles y encola antes de las 08:25 (modo activo). Repaso de 08:35 (ver sección 9). Nota interna para Facundo. |
 | 08:45 | Publicación | `pg_cron` en Supabase. No es una tarea de Claude. |
 | 08:50 | Comprobación | Tarea de solo lectura: resultado de `research_publication_runs` y edición publicada. Avisa si no se publicó. |
 | 10:05 | Revisión | Solo corrige datos publicados con error confirmado, con revisión archivada. Todo lo nuevo pasa al próximo cierre. |
@@ -205,12 +205,56 @@ node scripts/research-calc.mjs calculos.json edicion.json --json calculos-result
    gráficos, tablas legibles. El control automático no ve dentro de los gráficos.
 7. Responder todos los puntos del autochequeo de la guía.
 8. Subir a Drive el respaldo exacto (candidata, cálculos y PDF), bloquearlo, y después
-   el archivo de estado (sección 2).
+   el archivo de estado (sección 2). En un cierre sin cambios grandes no hay PDF: se
+   respaldan la candidata y los cálculos, y el estado lleva `"pdf": null` con el motivo.
+
+## 8. Cierre: termómetro de tasas y cuándo hay PDF
+
+Decisión de Facundo (15/12): el cierre hace el PDF solo si hay cambios grandes. Si no,
+entrega comentarios y el termómetro. En los dos casos deja en Drive la candidata de la
+próxima edición (con cálculos y control) para que la apertura no empiece de cero.
+
+**Termómetro de tasas** (siempre, al principio de la entrega del cierre). Una tabla corta
+con valor, fecha del dato, cambio contra el cierre anterior y fuente, según
+`research-sources.md`:
+
+| Fila | Unidad |
+| --- | --- |
+| Caución a 1 día | TNA |
+| Lecap más corta | tasa cada 30 días |
+| Tasa fija a ~1 año | tasa cada 30 días |
+| CER a ~1 año | tasa real anual |
+| TAMAR | TNA |
+| Dólar mayorista | pesos |
+| Brecha con el contado con liquidación | % |
+| Riesgo país | puntos básicos |
+
+Las tasas cada 30 días y los cambios salen del programa de cálculo (sección 5). Un dato
+que falta o está atrasado se marca así en su fila, con su fecha; no se completa.
+
+**Hay cambios grandes** (y entonces se hace el PDF) si pasa al menos una de estas cosas
+desde el cierre anterior. Son criterios de trabajo, no pronósticos:
+
+- Caución o TAMAR: 1 punto de TNA o más.
+- Lecap corta o tasa fija a ~1 año: 0,10 puntos o más en la tasa cada 30 días.
+- CER a ~1 año: 0,50 puntos o más de tasa real.
+- Dólar mayorista: 1,5% o más; brecha: 3 puntos o más; riesgo país: 50 puntos básicos o
+  más.
+- Salió un dato del INDEC que la lectura sigue (inflación, actividad), hubo licitación del
+  Tesoro, una decisión del BCRA (tasas, encajes, bandas) o un anuncio oficial que cambia
+  una expectativa.
+- Cambia la tesis o alguna preferencia de la lectura.
+
+Si no hay cambios grandes, la entrega es el termómetro y comentarios breves: qué se movió
+poco, qué casas dijeron algo relevante y qué queda para la apertura. Ante la duda, se
+hace el PDF.
+
+La apertura siempre genera el PDF completo y pasa todos los controles.
 
 Hay un solo PDF por edición: el del portal. No se entregan versiones alternativas ni
 "estilos" de otro formato.
 
-## 8. Entre las 08:25 y las 08:45
+## 9. Entre las 08:25 y las 08:45
 
 La apertura encola antes de las 08:25. No termina ahí:
 
@@ -226,7 +270,7 @@ La apertura encola antes de las 08:25. No termina ahí:
    cierre.
 4. En modo SOMBRA se hace igual, pero sin escribir: se registra qué se habría hecho.
 
-## 9. Revisión de las 10:05
+## 10. Revisión de las 10:05
 
 Una sola regla: **se corrigen datos publicados con error confirmado, nada más**.
 
@@ -238,21 +282,22 @@ Una sola regla: **se corrigen datos publicados con error confirmado, nada más**
   `pendientes` del estado para el cierre de las 19:17.
 - En modo SOMBRA no se escribe en Supabase: se entrega la corrección que se haría.
 
-## 10. Guardado (solo en modo ACTIVO)
+## 11. Guardado (solo en modo ACTIVO)
 
 Seguir `research-publication.md`: borrador en `research_daily_editions`, cola con los
 cuatro hashes y el enlace privado de Drive del PDF respaldado, y toda corrección de una
 edición publicada con su revisión archivada en `research_daily_revisions`, conservando
 `published_at`. Releer después de escribir. Nunca publicar a mano ni marcar `published`.
 
-## 11. Entrega
+## 12. Entrega
 
 Mensaje final de cada ejecución, en español claro:
 
+- Cierre: primero el termómetro de tasas y si hubo cambios grandes (sección 8).
 - Qué se hizo y en qué modo; si hubo un bloqueo, cuál.
 - Qué estado se recuperó de Drive (o por qué no) y cuál se guardó.
 - La candidata o la revisión: titular, los mensajes elegidos y los visuales.
-- El PDF (uno solo), el resultado del control de armado y el de los cálculos.
+- El PDF (uno solo; en el cierre, solo si hubo cambios grandes), el resultado del control de armado y el de los cálculos.
 - El resultado completo del control y las respuestas del autochequeo.
 - El inventario del correo, resumido: cuántas piezas, cuáles se usaron y las que no se
   pudieron leer.

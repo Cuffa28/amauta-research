@@ -150,7 +150,7 @@ reescribe después de publicada: el encuadre "la apertura de hoy" deja de ser ci
 vez que pasaron los eventos del día. Lo que llegue después (RfT, 1816, Outlier,
 resultados de licitación) va al cierre siguiente, aunque sea material. La única
 excepción, a las 10:05, es corregir un error de dato ya publicado, sin cambiar el resto
-y con revisión archivada (research-run.md, sección 9).
+y con revisión archivada (research-run.md, sección 10).
 
 GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR
 - Ningún gráfico es fijo ni obligatorio todos los días. Primero elegir los dos o tres
