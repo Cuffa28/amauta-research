@@ -3,8 +3,10 @@
 Este documento es el procedimiento de las tareas programadas de Claude. Las reglas de
 redacción, lectura y gráficos están en [`research-editorial-prompt.md`](research-editorial-prompt.md);
 publicación e historial, en [`research-publication.md`](research-publication.md); la
-apertura de los lunes, en [`research-weekly-opening.md`](research-weekly-opening.md).
-Leer los cuatro completos al empezar cada ejecución, en la versión de `main`.
+apertura de los lunes, en [`research-weekly-opening.md`](research-weekly-opening.md);
+de dónde sale cada dato y qué preguntas responde cada fuente, en
+[`research-sources.md`](research-sources.md). Leer los cinco completos al empezar cada
+ejecución, en la versión de `main`.
 
 ## Modo vigente
 
@@ -57,17 +59,17 @@ No buscar por palabras clave: así se pierden informes que llegan reenviados por
 
 ## 3. Datos
 
-Una sola fuente por dato y la fecha del dato, no la de la consulta.
+Una sola fuente por dato y la fecha del dato, no la de la consulta. Monitor Argy,
+Fonditos y La Pizarra son las fuentes de datos del daily: qué dato sale de cuál, con qué
+consulta, y qué va en `source`, está en [`research-sources.md`](research-sources.md).
 
-- **Monitor Argy**: riesgo país, dólar mayorista, MEP, CCL, brechas, reservas, compras
-  del BCRA, TAMAR, BADLAR y el calendario oficial de publicaciones con hora.
-- **Fonditos**: tasas de mercado (caución, TAMAR, Lecap corta, inflación implícita),
-  flujos de fondos por categoría, rendimientos por categoría, curvas y expectativas
-  del REM.
-- **La Pizarra**: primero `estado_fuentes`; después Lecap/Boncap (TEM, TIR, duration),
-  futuros, bandas, mercados del mundo y resultados de licitaciones.
-- **Oficiales**: INDEC, BCRA, Secretaría de Finanzas, Estadística Ciudad y BYMA para
-  confirmar fechas, resultados y llamados.
+1. Hacer el barrido fijo de `research-sources.md` (sección 2) antes de leer a las casas,
+   y anotar "lo que cambió" contra el cierre anterior, con valor y fecha.
+2. Los números y los visuales salen de esas tres fuentes. Las casas aportan opinión,
+   contexto e ideas; sus cifras no se copian si el dato está en las fuentes.
+3. **Oficiales** (INDEC, BCRA, Secretaría de Finanzas, Estadística Ciudad, BYMA): para
+   confirmar fechas, comunicados y llamados, o cuando el dato todavía no llegó a las
+   tres fuentes.
 
 ## 4. De la información a la historia
 
@@ -75,7 +77,9 @@ Una sola fuente por dato y la fecha del dato, no la de la consulta.
    dónde coinciden y dónde no.
 2. Elegir los dos o tres mensajes que cambian una decisión. La mirada propia sale de
    cruzar los datos con la matriz, no de resumir a las casas.
-3. Elegir los visuales por esos mensajes, según la guía. Ninguno es fijo.
+3. Elegir los visuales por esos mensajes, según la guía. Ninguno es fijo. Usar el menú
+   de preguntas de `research-sources.md` (sección 3) y mirar antes los visuales de las
+   últimas cinco ediciones para no repetirlos (sección 4).
 4. Hay libertad para contar y graficar. Las reglas duras son pocas: datos exactos con
    fecha y fuente, sin tickers, marco CNV, sin notas de proceso en el informe y
    horarios.
@@ -108,6 +112,8 @@ Mensaje final de cada ejecución, en español claro:
 - El resultado completo del control y las respuestas del autochequeo.
 - El inventario del correo, resumido: cuántas piezas, cuáles se usaron y las que no se
   pudieron leer.
+- Uso de fuentes: qué consultas del barrido se hicieron, cuáles fallaron o estaban
+  atrasadas, y qué visuales salieron de cada fuente.
 - Apertura (07:50): nota interna para Facundo con lo que dijo cada casa, en 5 a 8 líneas.
 - Sugerencias, separadas: no se aplican sin una decisión en `main`.
 

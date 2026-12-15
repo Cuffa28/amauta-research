@@ -276,6 +276,16 @@ test('The guide states the 30-day convention and the break-even formula used in 
   assert.match(prompt, /1,80% por mes de junio a noviembre 2027/);
 });
 
+test('Data sources: Monitor Argy, Fonditos and La Pizarra are mapped one source per datum and wired into the run and the guide', () => {
+  const map = fs.readFileSync('docs/research-sources.md', 'utf8');
+  const run = fs.readFileSync('docs/research-run.md', 'utf8');
+  const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
+  for (const s of ['Monitor Argy', 'Fonditos', 'La Pizarra']) assert.match(map, new RegExp(s));
+  assert.match(map, /Una sola fuente por dato/); assert.match(map, /Barrido fijo/); assert.match(map, /expectativas_rem/); assert.match(map, /Nunca `…\/api\/…`/);
+  assert.match(run, /research-sources\.md/); assert.match(run, /Leer los cinco completos/); assert.match(run, /Uso de fuentes/);
+  assert.match(prompt, /docs\/research-sources\.md/); assert.match(prompt, /últimas cinco ediciones/);
+});
+
 test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () => {
   for (const w of ['regular', 'bold']) {
     const font = fs.readFileSync(`public/fonts/amauta-report-${w}.woff`);
