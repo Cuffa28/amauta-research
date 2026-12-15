@@ -1,4 +1,4 @@
-# Fuentes de datos del FA Research Daily (v1 · 15/12/2026)
+# Fuentes de datos del FA Research Daily (v1.1 · 15/12/2026)
 
 Monitor Argy, Fonditos y La Pizarra son las fuentes de datos del daily. Antes de buscar
 un dato en otro lado, se busca acá. Los informes de las casas dan opiniones, contexto e
@@ -61,6 +61,25 @@ de atraso.
 En La Pizarra, `estado_fuentes` va primero: si una fuente está caída o atrasada, el dato
 de esa tarjeta no se usa ese día.
 
+### Fuentes caídas, atrasadas o en disputa
+
+- **Vigencia por serie**: cada dato vale para la fecha que informa su fuente (en Monitor
+  Argy, `ultimaFecha` y `frescura`). Diarios de mercado: de la última rueda. Mensuales:
+  el último período publicado según su calendario. Si `frescura` es "demorado" o
+  "vencido", o la fecha no es la esperada, el dato está atrasado.
+- **Si la fuente asignada falla o está atrasada**: se reintenta una vez. Si sigue,
+  se usa la página oficial del organismo que produce el dato, con su fecha; si no
+  hay dato oficial con la fecha correcta, el dato no se publica y el mensaje que dependía de
+  él se retira o se reformula sin ese número. Nunca se usa un valor de otro día como si
+  fuera de hoy.
+- **Disputa**: si dos fuentes dan valores distintos para el mismo dato y fecha, manda la
+  fuente asignada en la tabla; si la diferencia cambia una conclusión, se confirma con el
+  organismo oficial y, si no se puede, el dato no se usa. La discrepancia va a la entrega,
+  no al informe.
+- **Visual afectado**: si por esto queda un solo visual, se completa
+  `briefing.visualException` (`fuente`, `fecha`, `motivo`, `afectado`).
+- Todo fallo se anota en `fuentes_fallidas` del estado de Drive y en la entrega.
+
 ### Qué va en `source`
 
 La URL pública del dato original, nunca la dirección de una API ni la de un correo.
@@ -93,7 +112,7 @@ objetivo es saber qué se movió entre el cierre anterior y este, con números p
    `reservas`, `reservas_compras_divisas`, `tasa_tamar`.
 9. La Pizarra `rofex` y `fx` (bandas): devaluación implícita y distancia al techo.
 10. La Pizarra `mercados-mundo`.
-11. Lunes, y el día que sale un dato de actividad o precios: Monitor Argy `coyuntura`.
+11. Primera apertura de la semana, y el día que sale un dato de actividad o precios: Monitor Argy `coyuntura`.
 12. Cuando cambia el relevamiento del REM o se compara fija con CER: Fonditos
     `expectativas_rem`.
 
@@ -118,9 +137,11 @@ los dos o tres mensajes, y para que no se repitan siempre los mismos.
 - ¿Qué TAMAR descuenta el mercado mes a mes? `tamar_forwards`, `timeline`.
 - ¿Dónde se concentró la liquidez? `volumen_bonos` de la rueda, `hbar` por tipo de
   instrumento (sin tickers: "Lecap abril 2027").
-- ¿Cuánto rinde hoy el plazo fijo contra la caución y los fondos? Tasa de plazo fijo
-  (Monitor Argy) y caución y fondos (Fonditos), solo cuando la liquidez es noticia,
-  según la regla de caución contra money market de la guía.
+- ¿Cuánto rinde la liquidez en pesos? Caución contra fondos money market (T+0): los
+  tres fondos de la guía y su promedio, con la caución como referencia (Fonditos), solo
+  cuando la liquidez es noticia. La caución nunca se compara con plazo fijo, Lecaps,
+  Boncaps ni cuentas remuneradas; la tasa de plazo fijo (Monitor Argy) se muestra sola,
+  como dato de depósitos.
 
 **Inflación y actividad**
 - ¿Es desinflación de verdad? IPC por componente con el núcleo resaltado (Monitor Argy

@@ -23,7 +23,11 @@ export type Stance = "Sobreponderar" | "Neutral" | "Subponderar";
 export type Positioning = { asset: string; stance: Stance; tenor: string; why: string };
 export type Scenario = { name: string; condition: string; action: string };
 export type StrategyNote = { title: string; market_date: string; date: string; cutoff: string; status: "working"; intro: string; sections: { title: string; text: string }[]; chartIds?: string[]; thesis?: string; positioning?: Positioning[]; scenarios?: Scenario[]; triggers?: string[]; risks?: string };
-export type Briefing = { version: 1; cutoff?: string; intro: string; metrics: { label: string; value: string; context: string }[]; yesterday: BriefCard[]; today: BriefCard[]; strategyNote?: StrategyNote; macroSeries?: string[] };
+// weeklyOpening: first opening of the market week, set by the run from the market calendar (a Tuesday
+// after a Monday holiday counts). visualException: the only way to publish one visual (decision of
+// 15/12): a failed or late source, recorded, that prevents a second valid visual.
+export type VisualException = { fuente: string; fecha: string; motivo: string; afectado: string };
+export type Briefing = { version: 1; cutoff?: string; intro: string; metrics: { label: string; value: string; context: string }[]; yesterday: BriefCard[]; today: BriefCard[]; strategyNote?: StrategyNote; macroSeries?: string[]; weeklyOpening?: boolean; visualException?: VisualException };
 export type MacroSeries = { id: string; name: string; unit: string; provider: string; sourceUrl: string; retrievedAt: string; note: string; derived: boolean; retained: boolean; points: { date: string; value: number }[] };
 export type MacroContext = { generatedAt: string; source: string; failures: string[]; series: MacroSeries[] };
 export type ResearchEdition = { id?: string; market_date: string; published_at?: string; title: string; summary: string; body: string; coverage: string; sources: { title: string; provider: string; url: string; observed_on: string; status: string }[]; charts?: ResearchChart[]; briefing?: Briefing | null; macro?: MacroContext | null };

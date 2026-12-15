@@ -110,7 +110,11 @@ test('Editorial control flags a press-summary daily and passes a research daily'
   const rules = lintEdition(dirty).filter(f => f.level === 'error').map(f => f.rule);
   for (const r of ['voz-propia', 'aclaraciones', 'lectura', 'grafico-no-nativo']) assert.ok(rules.includes(r), r);
   const clean = { ...dirty, charts: [{ ...curve, section: 'Pesos' }], body: '## Pesos\n\n' + ['La curva de tasa fija paga más que la caución.', words(60)].join(' ') + '\n\n' + Array.from({ length: 6 }, () => 'Seguimos prefiriendo plazo. ' + words(60)).join('\n\n'), briefing: { ...dirty.briefing, strategyNote: note } };
-  assert.deepEqual(lintEdition(clean).filter(f => f.level === 'error'), []);
+  const cleanRules = lintEdition(clean).filter(f => f.level === 'error').map(f => f.rule);
+  for (const r of ['voz-propia', 'aclaraciones', 'grafico-no-nativo']) assert.ok(!cleanRules.includes(r), r);
+  // A complete research daily (sources, two visuals, full reading) passes with no errors.
+  const valida = JSON.parse(fs.readFileSync('tests/fixtures/control/valida.json', 'utf8'));
+  assert.deepEqual(lintEdition(valida).filter(f => f.level === 'error'), []);
 });
 
 
@@ -225,8 +229,9 @@ test('The reading is laid out in blocks that never split, planned page by page',
   let room = 0; plan.forEach(b => { if (b.breakBefore) room = 702 - 16; room -= b.height; assert.ok(room > -60, b.id); });
   // Starts where the analysis ends when the opening fits there.
   assert.equal(planReading(note, charts, CNV_DISCLAIMER, 690)[0].breakBefore, false);
-  // The body simulation lands on the real end of the analysis (page 4, about y=349).
-  const end = bodyEnd(ed, agendaMode(ed).mode); assert.equal(end.page, 4); assert.ok(Math.abs(end.y - 349) < 25, String(end.y));
+  // The body simulation lands on the real end of the analysis, now with «Agenda · próximos días»
+  // at its end (rendered PDF of 15/12/2026: page 4, last line at y=455).
+  const end = bodyEnd(ed, agendaMode(ed).mode); assert.equal(end.page, 4); assert.ok(Math.abs(end.y - 455) < 25, String(end.y));
 });
 
 test('Annotated line labels max and min besides the last value', () => {
@@ -258,10 +263,10 @@ test('A chart whose section does not match a body heading exactly is an orphan',
   assert.ok(!rules(base(body, { charts: [{ ...curve, section: 'Pesos: tasas, fondeo y dólar' }, inNote], briefing: { ...base(body).briefing, strategyNote: { ...note, market_date: '2026-12-10', chartIds: ['lectura'] } } })).includes('grafico-huerfano'));
 });
 
-test('Length is a 600-word reference (800 on Mondays): a warning that never blocks the queue', () => {
+test('Length is a 600-word reference (800 on the week opening): a warning that never blocks the queue', () => {
   assert.equal(EDITORIAL_LIMITS.bodyWords.max, 600); assert.equal(EDITORIAL_LIMITS.bodyWords.mondayMax, 800); assert.equal(EDITORIAL_LIMITS.charts.max, 5);
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /400–600 palabras \(lunes hasta 800\)/);
+  assert.match(prompt, /400–600 palabras \(primera apertura de la semana hasta 800\)/);
   const body = '## Pesos\n\n' + words(700);
   assert.ok(!rules(base(body)).includes('extension'));
   assert.ok(lintEdition(base(body)).some(f => f.level === 'aviso' && f.rule === 'extension'));
@@ -280,7 +285,7 @@ test('Front-page metrics without their change are flagged; with it they pass', (
 
 test('The guide states the 30-day convention and the break-even formula used in the reading', () => {
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /v2\.7/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
+  assert.match(prompt, /v2\.8/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
   // 2,12% to 16/2 (67 days) and 2,46% to 16/7 (217 days) from the 11/12 settlement: 2,61% every 30 days.
   const be = Math.pow(Math.pow(1.0246, 217 / 30) / Math.pow(1.0212, 67 / 30), 30 / 150) - 1;
   assert.equal(Math.round(be * 10000) / 100, 2.61);
@@ -309,18 +314,72 @@ test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () 
   }
 });
 
-test('Page 1 fit: a long opening prints the agenda as titles instead of spilling one card onto page 2', () => {
-  const { agendaMode, openingHeight, PAGE1 } = load('./research-pdf-fit');
+test('Page 1 fit: the coming days move to «Agenda · próximos días»; today\'s events and every detail are kept (A12)', () => {
+  const { agendaMode, openingHeight, agendaContinuationHeight, PAGE1 } = load('./research-pdf-fit');
   const ed = JSON.parse(fs.readFileSync('tests/fixtures/research-edicion-larga.json', 'utf8'));
-  // Edition of 15/12: full agenda overflowed page 1 and "Lo central" ended alone on page 2.
+  // Edition of 15/12: the full agenda overflowed page 1.
   assert.ok(openingHeight(ed, 'full') > PAGE1.content - 28);
+  assert.ok(openingHeight(ed, 'link') < openingHeight(ed, 'continued') && openingHeight(ed, 'continued') < openingHeight(ed, 'full'));
   const fit = agendaMode(ed);
-  assert.ok(fit.fits && fit.mode !== 'full');
-  assert.ok(openingHeight(ed, 'compact') < openingHeight(ed, 'compact-upcoming'));
+  assert.notEqual(fit.mode, 'full');
+  // The detail of the coming days is printed at the end of the analysis, never dropped.
+  assert.ok(agendaContinuationHeight(ed, fit.mode) > 0); assert.equal(agendaContinuationHeight(ed, 'full'), 0);
   const short = { ...ed, briefing: { ...ed.briefing, today: ed.briefing.today.slice(0, 2), yesterday: ed.briefing.yesterday.slice(0, 1) } };
   assert.equal(agendaMode(short).mode, 'full');
+  // Near the limit the lint warns and the rendered check decides (this edition fits when rendered).
   const lint = load('./research-editorial-lint');
   assert.ok(lint.lintEdition(ed).some(f => f.rule === 'portada' && f.level === 'aviso'));
+  assert.ok(!lint.lintEdition(ed).some(f => f.rule === 'portada' && f.level === 'error'));
+  // An opening that clearly cannot fit blocks: it is shortened, the agenda of today never is.
+  const huge = { ...ed, briefing: { ...ed.briefing, intro: ed.briefing.intro.repeat(6) } };
+  assert.ok(lint.lintEdition(huge).some(f => f.rule === 'portada' && f.level === 'error'));
+});
+
+test('The PDF keeps the coming days in full in «Agenda · próximos días» with a link from page 1', () => {
+  const src = fs.readFileSync('src/components/pdf/ResearchPDF.tsx', 'utf8');
+  assert.match(src, /id="research-agenda-next"/); assert.match(src, /<Link src="#research-agenda-next"/);
+  const pdfFit = fs.readFileSync('src/lib/research-pdf-fit.ts', 'utf8');
+  assert.doesNotMatch(pdfFit, /"compact"/);
+});
+
+test('House mentions: 3 in the daily, 4 in the week opening (also a Tuesday after a holiday)', () => {
+  const lint = load('./research-editorial-lint');
+  assert.equal(lint.EDITORIAL_LIMITS.houseMentions.daily, 3); assert.equal(lint.EDITORIAL_LIMITS.houseMentions.weekly, 4);
+  assert.deepEqual(lint.EDITORIAL_LIMITS.clientsWords.daily, [60, 120]); assert.deepEqual(lint.EDITORIAL_LIMITS.clientsWords.weekly, [80, 120]);
+  assert.ok(lint.isWeeklyOpening({ market_date: '2026-12-18', published_at: '2026-12-22T11:45:00Z', briefing: { weeklyOpening: true } }));
+  assert.ok(!lint.isWeeklyOpening({ market_date: '2026-12-14', published_at: '2026-12-15T11:45:00Z', briefing: { weeklyOpening: false } }));
+});
+
+test('Control fixtures: each broken case fails with its rule and each valid case passes', () => {
+  const lint = load('./research-editorial-lint');
+  const dir = 'tests/fixtures/control';
+  const expectFail = { 'sin-fuentes': 'fuentes', 'sin-lectura': 'lectura', 'sin-escenarios': 'lectura', 'sin-disparadores': 'lectura', 'sin-que-significa': 'lectura', 'sin-para-nosotros': 'lectura', 'que-significa-corto': 'lectura', 'riesgo-972000': 'cifras', 'cero-visuales': 'visuales', 'un-visual-sin-excepcion': 'visuales', 'caucion-vs-plazo-fijo': 'caucion', 'menciones-diario-4': 'voz-propia', 'menciones-semanal-martes-5': 'voz-propia' };
+  for (const [name, rule] of Object.entries(expectFail)) {
+    const ed = JSON.parse(fs.readFileSync(`${dir}/falla-${name}.json`, 'utf8'));
+    assert.ok(lint.lintEdition(ed).some(f => f.level === 'error' && f.rule === rule), `${name} debería fallar por ${rule}`);
+  }
+  for (const name of ['valida', 'pasa-un-visual-con-excepcion', 'pasa-menciones-diario-3', 'pasa-menciones-semanal-martes-4']) {
+    const ed = JSON.parse(fs.readFileSync(`${dir}/${name}.json`, 'utf8'));
+    assert.deepEqual(lint.lintEdition(ed).filter(f => f.level === 'error'), [], name);
+  }
+});
+
+test('Calculation program: the reference set verifies and the errors of 15/12 are blocked', () => {
+  const { spawnSync } = require('node:child_process');
+  const ok = spawnSync(process.execPath, ['scripts/research-calc.mjs', 'tests/fixtures/calculos/referencia.json'], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+  const bad = spawnSync(process.execPath, ['scripts/research-calc.mjs', 'tests/fixtures/calculos/errores-15-12.json'], { encoding: 'utf8' });
+  assert.equal(bad.status, 1, bad.stdout + bad.stderr);
+});
+
+test('Layout check: the valid PDF passes and each broken PDF fails', () => {
+  const { spawnSync } = require('node:child_process');
+  const which = spawnSync('pdftotext', ['-v'], { encoding: 'utf8' });
+  if (which.error) return; // poppler not installed: the fixtures are checked where it is
+  const dir = 'tests/fixtures/pdf-armado';
+  const run = f => spawnSync(process.execPath, ['scripts/check-research-pdf.mjs', `${dir}/${f}.pdf`], { encoding: 'utf8' }).status;
+  assert.equal(run('valido'), 0);
+  for (const f of ['margen-izquierdo', 'margen-derecho', 'margen-superior', 'margen-inferior', 'titulo-huerfano', 'portada-derramada', 'pagina-vacia', 'hueco']) assert.equal(run(f), 1, f);
 });
 
 test('A reference label that would cover the bars moves to the legend with its value', () => {

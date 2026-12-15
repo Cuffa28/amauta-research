@@ -7,12 +7,13 @@ la edición vigente; no se borra al publicar otra.
 
 ## Reloj y responsabilidades
 
-- 19:30 Argentina: tarea editorial prepara borrador, lee fuentes y agrega observaciones.
+- 19:17 Argentina: tarea editorial prepara borrador, lee fuentes y agrega observaciones.
 - 07:50: tarea editorial completa el borrador y lo deja en la cola antes de las 08:25.
 - 08:45: `pg_cron` ejecuta `research_internal.publish_ready()` en el servidor.
-- 10:05: la revisión verifica que se publicó y avisa si no (`research-run.md`).
+- 08:50: comprobación de solo lectura del resultado de la publicación.
+- 10:05: la revisión verifica que se publicó y corrige solo datos publicados con error confirmado (`research-run.md`).
 
-Las tareas editoriales (cierre 19:30, apertura 07:50, revisión 10:05) son tareas
+Las tareas editoriales (cierre 19:17, apertura 07:50, comprobación 08:50, revisión 10:05) son tareas
 programadas de Claude y dependen de sus conectores; el reloj de publicación funciona en
 Supabase. El procedimiento de cada tarea está en `research-run.md`. El servidor no descarga correos ni redacta
 el informe. Una falla en la preparación no se oculta publicando contenido viejo.
@@ -52,7 +53,9 @@ Si cambia body/sources/charts/briefing, volver a revisar y renovar hashes.
 Los hashes detectan cambios posteriores, no sustituyen el análisis editorial.
 
 El publicador exige última rueda verificada, borrador, fuentes, briefing y al menos dos
-gráficos. Archiva el borrador completo transaccionalmente antes de publicarlo. No publica
+gráficos (uno solo con `briefing.visualException` completo; cero bloquea). El enlace
+privado de la cola es la Page de ChatGPT hasta el relevo, o el PDF respaldado en la
+carpeta privada de Drive. Archiva el borrador completo transaccionalmente antes de publicarlo. No publica
 una segunda edición en el mismo día. Nunca cambiar una edición publicada sin archivar
 una revisión completa. El control posterior conserva portada previa con sus imágenes
 y verifica Page/DB antes de anunciar éxito.

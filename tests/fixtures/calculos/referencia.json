@@ -1,0 +1,27 @@
+{
+ "descripcion": "Referencias numéricas del apartado 4 del pedido consolidado (Astra, 15/12/2026). Comprobaciones aritméticas, no certificación de datos de mercado.",
+ "convencion": "Tasa efectiva cada 30 días sobre días corridos; anual a 30 días con base 365",
+ "calculos": [
+  {"id": "dias-junio", "tipo": "dias", "insumos": {"desde": "2026-12-15", "hasta": "2027-06-30"}, "publicado": {"valor": "197", "decimales": 0}},
+  {"id": "dolar-empate-junio", "tipo": "dolar_empate", "insumos": {"spot": 1629, "tasa_30d": 2.35, "dias": "@dias-junio"}, "publicado": {"valor": "1897", "decimales": 0}, "esperado": 1897.424975943},
+  {"id": "futuro-junio-30d", "tipo": "devaluacion_implicita_30d", "insumos": {"spot": 1629, "futuro": 1875, "dias": "@dias-junio"}, "esperado": 2.1648616996},
+  {"id": "fija-menos-futuro-junio", "tipo": "diferencia", "convencion": "30d", "insumos": {"a": 2.35, "b": "@futuro-junio-30d"}, "esperado": 0.1851383},
+  {"id": "implicita-1a-30d", "tipo": "anual_a_30d", "insumos": {"tasa_anual": 19.6}, "esperado": 1.4819641},
+  {"id": "rem-12m-30d", "tipo": "anual_a_30d", "insumos": {"tasa_anual": 23.5}, "esperado": 1.7499655},
+  {"id": "cer-ventaja-1a-30d", "tipo": "diferencia", "insumos": {"a": "@rem-12m-30d", "b": "@implicita-1a-30d"}, "esperado": 0.2680014},
+  {"id": "implicita-1a-mensual", "tipo": "anual_a_mensual", "insumos": {"tasa_anual": 19.6}, "esperado": 1.5027008},
+  {"id": "rem-12m-mensual", "tipo": "anual_a_mensual", "insumos": {"tasa_anual": 23.5}, "esperado": 1.7744849},
+  {"id": "cer-ventaja-1a-mensual", "tipo": "diferencia", "insumos": {"a": "@rem-12m-mensual", "b": "@implicita-1a-mensual"}, "esperado": 0.2717841},
+  {"id": "reinversion-15ene", "tipo": "tasa_futura_reinversion", "insumos": {"r_corto": 2.01, "d_corto": 31, "r_largo": 2.35, "d_largo": 197}, "publicado": {"valor": "2,41", "decimales": 2}, "esperado": 2.4136194},
+  {"id": "reinversion-15ene-sin-redondear", "tipo": "tasa_futura_reinversion", "insumos": {"r_corto": 2.006662218684152, "d_corto": 31, "r_largo": 2.3456961236909324, "d_largo": 197}, "publicado": {"valor": "2,41", "decimales": 2}, "esperado": 2.4091344},
+  {"id": "reinversion-29ene-hipotetico", "tipo": "tasa_futura_reinversion", "insumos": {"r_corto": 2.01, "d_corto": 45, "r_largo": 2.35, "d_largo": 197}, "esperado": 2.4508751},
+  {"id": "anual-2.01", "tipo": "30d_a_anual", "insumos": {"tasa_30d": 2.01}, "esperado": 27.3953067},
+  {"id": "anual-2.26", "tipo": "30d_a_anual", "insumos": {"tasa_30d": 2.26}, "esperado": 31.246307},
+  {"id": "anual-2.35", "tipo": "30d_a_anual", "insumos": {"tasa_30d": 2.35}, "esperado": 32.658619},
+  {"id": "real-abril", "tipo": "real_30d", "insumos": {"nominal_30d": 2.26, "inflacion_30d": 1.84}, "esperado": 0.4124},
+  {"id": "brecha-ccl", "tipo": "brecha", "insumos": {"a": 1760, "b": 1629}, "publicado": {"valor": "8,0", "decimales": 1}, "esperado": 8.0417434},
+  {"id": "compra-usd-1800", "tipo": "producto", "insumos": {"factores": [1800, 1629], "escala": 0.001}, "esperado": 2932.2},
+  {"id": "enero-sin-cubrir", "tipo": "suma", "insumos": {"terminos": [4400, -361, -1200, -1800, -1000]}, "publicado": {"valor": "39", "decimales": 0}, "esperado": 39},
+  {"id": "depositos-tesoro", "tipo": "variacion", "insumos": {"desde": 9.1, "hasta": 4.4}, "esperado": -51.64835}
+ ]
+}

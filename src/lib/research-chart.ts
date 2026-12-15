@@ -266,7 +266,9 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
     return { y, value: r.value, text, line: { x1: plot.left, y1: y, x2: plot.right, y2: y }, label, show: k(label) === 0 };
   });
   let labels: PlacedLabel[];
-  if (kind === "bar") labels = bars.map(b => { const text = fixed(b.value, vd) + unit, w = textWidth(text, size), y = b.negative ? b.y + b.h + size + 1 : b.y - 3; return { text, x: b.x + b.w / 2, y, anchor: "middle" as const, box: { x: b.x + b.w / 2 - w / 2, y: y - size, w, h: size } }; });
+  // A negative bar's value goes just above the zero line: under the bar it ran into the category
+  // labels ("-1.800" over "Préstamo de bancos", 15/12).
+  if (kind === "bar") labels = bars.map(b => { const text = fixed(b.value, vd) + unit, w = textWidth(text, size), y = b.y - 3; return { text, x: b.x + b.w / 2, y, anchor: "middle" as const, box: { x: b.x + b.w / 2 - w / 2, y: y - size, w, h: size } }; });
   else if (kind === "range") {
     // Each value tries: right of its band, left of it, above the band, below it; keeps the first
     // spot clear of the joining lines, the bands and the labels already placed.
