@@ -178,3 +178,11 @@ export function plotPoints(points: MacroSeries["points"], width = 500, height = 
 }
 
 export function dateTimeART(value: string) { return new Date(value).toLocaleString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+
+// Monthly data ("2026-10") reads as its month; a day ("2026-12-14") as the date of the data.
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+export function dataDateLabel(date: string) {
+  const m = /^(\d{4})-(\d{2})$/.exec(date || "");
+  if (m) return `datos de ${MONTHS[Number(m[2]) - 1]} de ${m[1]}`;
+  return `datos al ${(date || "").split("-").reverse().join("/")}`;
+}

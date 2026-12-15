@@ -8,13 +8,13 @@ la edición vigente; no se borra al publicar otra.
 ## Reloj y responsabilidades
 
 - 19:30 Argentina: tarea editorial prepara borrador, lee fuentes y agrega observaciones.
-- 08:00: tarea editorial completa el borrador. Última búsqueda 08:35–08:40.
-- Antes de 08:45: verifica Page y fila y deja una versión exacta en la cola.
+- 07:50: tarea editorial completa el borrador y lo deja en la cola antes de las 08:25.
 - 08:45: `pg_cron` ejecuta `research_internal.publish_ready()` en el servidor.
-- 08:46: tarea de control verifica resultado, sincroniza portada privada y avisa con enlace.
+- 10:05: la revisión verifica que se publicó y avisa si no (`research-run.md`).
 
-Las tareas editoriales y de control dependen del scheduler de Codex y de sus conectores;
-el reloj de publicación funciona en Supabase. El servidor no descarga correos ni redacta
+Las tareas editoriales (cierre 19:30, apertura 07:50, revisión 10:05) son tareas
+programadas de Claude y dependen de sus conectores; el reloj de publicación funciona en
+Supabase. El procedimiento de cada tarea está en `research-run.md`. El servidor no descarga correos ni redacta
 el informe. Una falla en la preparación no se oculta publicando contenido viejo.
 La función registra `missing_ready_draft`, `calendar_missing` o `blocked_validation`.
 La hora publicada es la real; no se promete tiempo real ni se falsifica un corte.

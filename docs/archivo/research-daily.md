@@ -1,3 +1,6 @@
+> **Archivo histórico (etapa Codex, hasta dic 2026). No usar para ejecutar el daily.**
+> Las reglas vigentes están en `docs/research-run.md` y los documentos que ese archivo enumera.
+
 # Research diario Amauta
 
 ## Ciclo editorial

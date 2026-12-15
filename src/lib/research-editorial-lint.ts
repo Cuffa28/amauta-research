@@ -1,4 +1,5 @@
 import { editionDate, getStrategyNote, isDataChart, isPublicSource, TICKER_PATTERN, validCharts, type ResearchEdition } from "./research-briefing";
+import { agendaMode } from "./research-pdf-fit";
 
 // Editorial control for the daily, run by the editorial task before queueing a draft.
 // It does not judge the analysis: it measures the habits that made the daily read like a
@@ -83,6 +84,11 @@ export function lintEdition(edition: ResearchEdition): LintFinding[] {
   if (!charts.some(isDataChart)) add("aviso", "graficos", "El informe no tiene gráficos propios.");
   if ((edition.charts || []).length > EDITORIAL_LIMITS.charts.max) add("aviso", "graficos", `El informe tiene ${(edition.charts || []).length} gráficos; el máximo es ${EDITORIAL_LIMITS.charts.max}. Quedarse con los que sostienen una decisión.`);
   charts.filter(c => c.source && !isPublicSource(c.source)).forEach(c => add("error", "fuente-privada", `El gráfico ${c.id} enlaza a una dirección privada (${host(c.source)}).`));
+  // Page 1 of the PDF: the opening has to fit beside the rail, or cards land alone on page 2.
+  const fit = agendaMode(edition);
+  if (!fit.fits) add("aviso", "portada", "La portada no entra en la página 1 ni con la agenda solo en títulos: acortar la bajada, «Lo central» o la cantidad de eventos de la agenda.");
+  else if (fit.mode !== "full") add("aviso", "portada", `La portada no entra completa en la página 1: la agenda ${fit.mode === "compact" ? "entera" : "de los próximos días"} se imprime solo con títulos. Si el detalle importa, acortar «Lo central» o la bajada.`);
+  if (!edition.published_at) add("aviso", "fecha-edicion", "Sin published_at, el PDF fecha la edición en la rueda y manda los eventos de hoy a «Próximos días». En el archivo de trabajo, poner la publicación prevista (08:45 ART del día de edición).");
 
   const note = getStrategyNote(edition);
   if (edition.briefing?.strategyNote && !note) add("error", "lectura", "La nota de lectura no pasa la validación (tickers en el posicionamiento, campos vacíos o rueda distinta): no se imprimiría.");

@@ -1,12 +1,23 @@
 # Ejecución de FA Research en Claude
 
-Este documento es el procedimiento de las tareas programadas de Claude. Las reglas de
-redacción, lectura y gráficos están en [`research-editorial-prompt.md`](research-editorial-prompt.md);
-publicación e historial, en [`research-publication.md`](research-publication.md); la
-apertura de los lunes, en [`research-weekly-opening.md`](research-weekly-opening.md);
-de dónde sale cada dato y qué preguntas responde cada fuente, en
-[`research-sources.md`](research-sources.md). Leer los cinco completos al empezar cada
-ejecución, en la versión de `main`.
+Este documento es la puerta de entrada y el procedimiento de las tareas programadas de
+Claude. Cuando dos documentos parecen decir cosas distintas, manda este; si la duda
+sigue, se resuelve en la entrega como sugerencia, sin improvisar una regla nueva.
+
+## Qué leer
+
+Leer los cinco completos al empezar cada ejecución, en la versión de `main`:
+
+| Documento | Para qué |
+| --- | --- |
+| `research-run.md` (este) | Procedimiento, horarios, modo, control y entrega. |
+| [`research-sources.md`](research-sources.md) | De dónde sale cada dato, barrido fijo, menú de preguntas y variedad de gráficos. |
+| [`research-editorial-prompt.md`](research-editorial-prompt.md) | Redacción, lectura, tipos de gráfico y autochequeo. |
+| [`research-publication.md`](research-publication.md) | Cola, publicación, revisiones e historial en Supabase. |
+| [`research-weekly-opening.md`](research-weekly-opening.md) | Solo la primera apertura de la semana. |
+
+No leer ni seguir `docs/archivo/`: son reglas viejas de la etapa Codex. Los `.sql` de
+`docs/` son el esquema de la base, no instrucciones.
 
 ## Modo vigente
 
@@ -88,12 +99,23 @@ consulta, y qué va en `source`, está en [`research-sources.md`](research-sourc
 
 ## 5. Control y PDF
 
-1. Guardar la candidata en un archivo de trabajo fuera del repositorio.
-2. `node scripts/lint-research-edition.mjs edicion.json`: un error impide encolar.
-3. `npx --yes tsx scripts/render-research-pdf.cts edicion.json edicion.pdf` y revisar
-   todas las páginas como imagen: tablas enteras, títulos con su texto, sin huecos
-   grandes ni etiquetas superpuestas.
-4. Responder todos los puntos del autochequeo de la guía.
+1. Guardar la candidata en un archivo de trabajo fuera del repositorio, con
+   `published_at` igual a la publicación prevista (08:45 ART del día de edición, en
+   ISO). Sin ese dato el PDF fecha la edición en la rueda y manda los eventos de hoy a
+   "Próximos días". En Supabase ese campo lo pone el publicador; no se guarda.
+2. `node scripts/lint-research-edition.mjs edicion.json`: un error impide encolar. Los
+   avisos se corrigen o se explica por qué no en la entrega.
+3. `npx --yes tsx scripts/render-research-pdf.cts edicion.json edicion.pdf`.
+4. `node scripts/check-research-pdf.mjs edicion.pdf`: control de armado (portada que se
+   pasa de la página 1, títulos solos al pie, renglones sueltos, huecos grandes, texto
+   fuera del margen). Si marca algo, se corrige el contenido (acortar portada, mover un
+   gráfico de sección, ajustar un párrafo) y se vuelve a generar hasta que dé OK.
+5. Mirar todas las páginas como imagen: etiquetas superpuestas o cortadas en los
+   gráficos, tablas legibles. El control automático no ve dentro de los gráficos.
+6. Responder todos los puntos del autochequeo de la guía.
+
+Hay un solo PDF por edición: el del portal. No se entregan versiones alternativas ni
+"estilos" de otro formato.
 
 ## 6. Guardado (solo en modo ACTIVO)
 
@@ -108,7 +130,7 @@ Mensaje final de cada ejecución, en español claro:
 
 - Qué se hizo y en qué modo; si hubo un bloqueo, cuál.
 - La candidata o la revisión: titular, los mensajes elegidos y los visuales.
-- El PDF.
+- El PDF (uno solo) y el resultado del control de armado.
 - El resultado completo del control y las respuestas del autochequeo.
 - El inventario del correo, resumido: cuántas piezas, cuáles se usaron y las que no se
   pudieron leer.
@@ -119,6 +141,8 @@ Mensaje final de cada ejecución, en español claro:
 
 ## Lo que nunca se hace
 
+- Crear, cambiar o borrar tareas programadas o recordatorios: eso lo decide Facundo.
+- Entregar más de un PDF por edición o versiones "estilo" de otra persona.
 - Enviar correos, WhatsApp ni mensajes a terceros.
 - Subir informes, PDFs de fuentes, datos de clientes ni archivos de trabajo a GitHub.
 - Publicar dos ediciones el mismo día o cambiar una publicada sin revisión archivada.
