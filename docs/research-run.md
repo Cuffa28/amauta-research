@@ -114,7 +114,7 @@ No buscar por palabras clave: así se pierden informes que llegan reenviados por
    paginando hasta el final. Los hilos de `correos_procesados` se marcan como ya vistos,
    salvo que tengan mensajes nuevos.
 2. Clasificar cada hilo: research de casas (PPI, StoneX, Allaria, Alberdi, RfT, Cohen,
-   ABBACO, Balanz, Mariva, MNH, Facimex, Adcap, SBS, Hipotecario, 1816, Outlier, Assur y
+   ABBACO, Balanz, BAVSA, Mariva, MNH, Facimex, Adcap, SBS, Hipotecario, 1816, Outlier, Assur y
    otras), fondos (fonditos, One618, Schroders, MEGAQM), alertas y noticias (LSEG,
    Bloomberg Línea), avisos de emisión, interno y clientes.
 3. Correo interno o de clientes: no se lee ni se cita ni se guarda.
@@ -229,8 +229,20 @@ con valor, fecha del dato, cambio contra el cierre anterior y fuente, según
 | Brecha con el contado con liquidación | % |
 | Riesgo país | puntos básicos |
 
+| TAMAR menos caución | puntos (cada una con su fecha) |
+
 Las tasas cada 30 días y los cambios salen del programa de cálculo (sección 5). Un dato
 que falta o está atrasado se marca así en su fila, con su fecha; no se completa.
+
+**Fondeo y liquidez** (segundo bloque, cuando llegó el «Termómetro de Tasas» de BAVSA de
+la rueda). Son datos que nuestras tres fuentes no tienen, así que se toman de ese
+informe con su atribución y su fecha: tasa de REPO entre partes (RIX) y piso del BCRA,
+simultáneas, volumen de caución en pesos, caución en dólares MEP y CCL, y la relación de
+tasas entre BYMA y A3 Mercados. Una línea de lectura: si el fondeo está más caro o más
+barato que en la rueda anterior y si la caución quedó por encima o por debajo de la
+TAMAR. La tasa de caución de la tabla principal sigue saliendo de Fonditos (promedio de
+BYMA y MAE): no se reemplaza ni se mezcla con la de BYMA sola que publica BAVSA. Si el
+informe no llegó, el bloque no va y se dice en una línea.
 
 **Hay cambios grandes** (y entonces se hace el PDF) si pasa al menos una de estas cosas
 desde el cierre anterior. Son criterios de trabajo, no pronósticos:
