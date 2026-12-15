@@ -45,6 +45,12 @@ const overlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < 
 const area = (a: Box, b: Box) => overlap(a, b) ? (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * (Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)) : 0;
 // Approximate advance of Fira Sans at this size; enough to keep labels apart.
 export const textWidth = (text: string, size: number) => text.length * size * 0.53;
+// Legend entry of a reference line: its label, plus its value when the plot cannot print it.
+export function referenceLegend(chart: { unit?: string; decimals?: number; kind?: string }, r: { label: string; value: number }, shown: boolean) {
+  if (shown) return r.label;
+  const d = chart.decimals ?? (chart.kind === "curve" ? 2 : 1);
+  return `${r.label} · ${r.value.toFixed(d).replace(".", ",")}${chart.unit ?? "%"}`;
+}
 
 // Small boxes along a polyline, so labels can avoid crossing the drawn line.
 export function segmentBoxes(points: { cx: number; cy: number }[], step = 3, half = 1.2): Box[] {
@@ -92,7 +98,7 @@ export type ChartLayout = {
   bands: Box[];
   stems: Seg[];
   zero: number | null;
-  references: { y: number; value: number; text: string; line: Seg; label: PlacedLabel }[];
+  references: { y: number; value: number; text: string; line: Seg; label: PlacedLabel; show: boolean }[];
   events: { text: string; line: Seg; label: PlacedLabel }[];
   labels: PlacedLabel[];
 };
@@ -152,7 +158,7 @@ function hbarLayout(chart: ResearchChart, width: number, height: number, size: n
   for (let v = x0; v <= x1 + step / 1e6; v += step) { const r = Math.round(v * 1e6) / 1e6; xTicks.push({ at: sx(r), text: fmt(r, td) }); }
   const references = refs.map(r => { const x = sx(r.value), text = `${r.label} · ${fmt(r.value, vd)}`, w = textWidth(text, size), y = plot.top - 4;
     const label: PlacedLabel = x + 3 + w <= width - 2 ? { text, x: x + 3, y, anchor: "start", box: { x: x + 3, y: y - size, w, h: hh } } : { text, x: x - 3, y, anchor: "end", box: { x: x - 3 - w, y: y - size, w, h: hh } };
-    return { y: plot.top, value: r.value, text, line: { x1: x, y1: plot.top - 2, x2: x, y2: plot.bottom }, label }; });
+    return { y: plot.top, value: r.value, text, line: { x1: x, y1: plot.top - 2, x2: x, y2: plot.bottom }, label, show: true }; });
   // Value at the end of the bar; inside it (white on bordó) when it would cross a reference line.
   const refXs = references.map(r => r.line.x1);
   const labels = bars.map(b => { const text = fmt(b.value, vd), w = textWidth(text, size), y = b.y + b.h / 2 + size * 0.36;
@@ -253,9 +259,11 @@ export function dataChartLayout(chart: ResearchChart, width: number, height: num
       ...(lastX !== null ? [{ text, x: lastX + 6, y: y - 3, anchor: "start" as const, box: { x: lastX + 6, y: y - 3 - size, w, h: hh } }] : []),
     ];
     const obstacles = [...seriesBoxes, ...barBoxes, ...stemBoxes, ...eventBoxes];
-    const out = (b: Box) => b.y < plot.top - 1 || b.y + b.h > plot.bottom ? 1e6 : 0, k = (c: PlacedLabel) => cost(c.box, obstacles) + out(c.box);
+    // A label never leaves the plot, on any side (one past the last bar was cut at the edge).
+    const out = (b: Box) => b.y < plot.top - 1 || b.y + b.h > plot.bottom || b.x < plot.left - 1 || b.x + b.w > plot.right + 1 ? 1e6 : 0, k = (c: PlacedLabel) => cost(c.box, obstacles) + out(c.box);
     const label = spots.reduce((best, c) => k(c) < k(best) ? c : best, spots[0]);
-    return { y, value: r.value, text, line: { x1: plot.left, y1: y, x2: plot.right, y2: y }, label };
+    // No clean spot (a line across bars): the value moves to the legend instead of covering data.
+    return { y, value: r.value, text, line: { x1: plot.left, y1: y, x2: plot.right, y2: y }, label, show: k(label) === 0 };
   });
   let labels: PlacedLabel[];
   if (kind === "bar") labels = bars.map(b => { const text = fixed(b.value, vd) + unit, w = textWidth(text, size), y = b.negative ? b.y + b.h + size + 1 : b.y - 3; return { text, x: b.x + b.w / 2, y, anchor: "middle" as const, box: { x: b.x + b.w / 2 - w / 2, y: y - size, w, h: size } }; });
