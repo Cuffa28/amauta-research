@@ -1,4 +1,4 @@
-import { dataChartLayout, dataChartHeight, chartKind } from "@/lib/research-chart";
+import { dataChartLayout, dataChartHeight, chartKind, referenceLegend } from "@/lib/research-chart";
 import type { ResearchChart } from "@/lib/research-briefing";
 
 // Web twin of the PDF chart: same geometry and label positions, Amauta palette.
@@ -28,7 +28,7 @@ export default function ResearchDataChart({ chart }: { chart: ResearchChart }) {
   const legend = [
     ...(kind === "bar" || kind === "hbar" ? [] : (chart.series || []).map((s, i) => ({ name: s.name, color: SERIES[i % 4], style: kind === "timeline" ? "stem" : "line" }))),
     ...(kind === "range" ? [{ name: chart.rangeLabel || "Rango esperado", color: SERIES[0], style: "band" }] : []),
-    ...(chart.references || []).map(r => ({ name: r.label, color: REF, style: "dashed" })),
+    ...(chart.references || []).map((r, i) => ({ name: referenceLegend(chart, r, layout?.references[i]?.show !== false), color: REF, style: "dashed" })),
   ];
   return <div style={{ background: "#FAF8F9", border: "1px solid #EAE5E7", padding: "12px 14px", color: INK }}>
     {legend.length > 0 && <div style={{ display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: 14, fontSize: 12, color: MUTED, marginBottom: 4 }}>
@@ -46,7 +46,7 @@ export default function ResearchDataChart({ chart }: { chart: ResearchChart }) {
       {layout.bands.map((b, i) => <rect key={`d${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={BAND} stroke={SERIES[0]} strokeWidth={0.8} strokeDasharray="3 2" />)}
       {layout.bars.map((b, i) => <rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.highlight ? REF : SERIES[0]} />)}
       <line {...layout.axis} stroke={INK} />
-      {layout.references.map((r, i) => <g key={`r${i}`}><line {...r.line} stroke={REF} strokeWidth={2} strokeDasharray="6 4" /><text x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} fontSize={LABEL} fontWeight={700} fill={INK}>{r.text}</text></g>)}
+      {layout.references.map((r, i) => <g key={`r${i}`}><line {...r.line} stroke={REF} strokeWidth={2} strokeDasharray="6 4" />{r.show && <text x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} fontSize={LABEL} fontWeight={700} fill={INK}>{r.text}</text>}</g>)}
       {layout.stems.map((st, i) => <line key={`t${i}`} {...st} stroke={SERIES[0]} strokeWidth={1.5} />)}
       {layout.series.map((s, i) => <g key={`s${i}`}>
         {s.connect && s.points.length > 1 && <polyline points={s.points.map(p => `${p.cx},${p.cy}`).join(" ")} fill="none" stroke={SERIES[i % 4]} strokeWidth={2.2} />}

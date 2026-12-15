@@ -209,10 +209,24 @@ test('Tables and flows are native visuals; malformed ones are rejected', () => {
   const fr = lint(ed); assert.ok(fr.some(f => f.rule === 'tickers'), JSON.stringify(fr.map(f => f.rule)));
 });
 
-test('PDF keeps the scenarios and preferences tables whole', () => {
-  const src = require('fs').readFileSync(require('path').join(__dirname, '../src/components/pdf/ResearchPDF.tsx'), 'utf8');
-  assert.match(src, /note\.positioning\?\.length \? <View style=\{\{ marginBottom: 12 \}\} wrap=\{false\}>/);
-  assert.match(src, /note\.scenarios\?\.length \? <View style=\{\{ marginBottom: 12 \}\} wrap=\{false\}>/);
+test('The reading is laid out in blocks that never split, planned page by page', () => {
+  const src = fs.readFileSync('src/components/pdf/ResearchPDF.tsx', 'utf8');
+  // Cut tables and titles left at the foot of a page read as broken (edition of 15/12).
+  assert.match(src, /planReading\(/); assert.match(src, /<View key=\{b\.id\} wrap=\{b\.height > PAGE1\.content\}>/);
+  assert.doesNotMatch(src, /break=\{/); // react-pdf loops on `break` over a block that cannot split
+  const { planReading, bodyEnd, agendaMode } = load('./research-pdf-fit');
+  const { getStrategyNote, researchChartGroups, printableCharts, CNV_DISCLAIMER } = load('./research-briefing');
+  const ed = JSON.parse(fs.readFileSync('tests/fixtures/research-edicion-larga.json', 'utf8'));
+  const note = getStrategyNote(ed), charts = printableCharts(researchChartGroups(ed).strategy);
+  const plan = planReading(note, charts, CNV_DISCLAIMER);
+  assert.equal(plan[0].id, 'open'); assert.ok(plan[0].breakBefore);
+  assert.equal(plan.filter(b => b.last).length, 1); assert.ok(plan[plan.length - 1].last);
+  // Every planned page fits: blocks never exceed the page, so nothing is cut.
+  let room = 0; plan.forEach(b => { if (b.breakBefore) room = 702 - 16; room -= b.height; assert.ok(room > -60, b.id); });
+  // Starts where the analysis ends when the opening fits there.
+  assert.equal(planReading(note, charts, CNV_DISCLAIMER, 690)[0].breakBefore, false);
+  // The body simulation lands on the real end of the analysis (page 4, about y=349).
+  const end = bodyEnd(ed, agendaMode(ed).mode); assert.equal(end.page, 4); assert.ok(Math.abs(end.y - 349) < 25, String(end.y));
 });
 
 test('Annotated line labels max and min besides the last value', () => {
@@ -266,7 +280,7 @@ test('Front-page metrics without their change are flagged; with it they pass', (
 
 test('The guide states the 30-day convention and the break-even formula used in the reading', () => {
   const prompt = fs.readFileSync('docs/research-editorial-prompt.md', 'utf8');
-  assert.match(prompt, /v2\.6/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
+  assert.match(prompt, /v2\.7/); assert.match(prompt, /Ningún gráfico es fijo/); assert.match(prompt, /TASA FIJA VS CER CON EL REM/); assert.match(prompt, /CAUCIÓN VS MONEY MARKET/); assert.match(prompt, /resto IPCBA/); assert.match(prompt, /cada 30 días/); assert.match(prompt, /DÍAS DE LICITACIÓN/); assert.match(prompt, /HORARIO DE LA APERTURA/);
   // 2,12% to 16/2 (67 days) and 2,46% to 16/7 (217 days) from the 11/12 settlement: 2,61% every 30 days.
   const be = Math.pow(Math.pow(1.0246, 217 / 30) / Math.pow(1.0212, 67 / 30), 30 / 150) - 1;
   assert.equal(Math.round(be * 10000) / 100, 2.61);
@@ -293,4 +307,36 @@ test('The report font has no ligatures, so copied text keeps "fi" and "fl"', () 
     for (let i = 0; i < tables; i++) tags.push(font.toString('ascii', 44 + i * 20, 48 + i * 20));
     assert.ok(tags.includes('cmap') && !tags.includes('GSUB'), `${w}: ${tags.join(',')}`);
   }
+});
+
+test('Page 1 fit: a long opening prints the agenda as titles instead of spilling one card onto page 2', () => {
+  const { agendaMode, openingHeight, PAGE1 } = load('./research-pdf-fit');
+  const ed = JSON.parse(fs.readFileSync('tests/fixtures/research-edicion-larga.json', 'utf8'));
+  // Edition of 15/12: full agenda overflowed page 1 and "Lo central" ended alone on page 2.
+  assert.ok(openingHeight(ed, 'full') > PAGE1.content - 28);
+  const fit = agendaMode(ed);
+  assert.ok(fit.fits && fit.mode !== 'full');
+  assert.ok(openingHeight(ed, 'compact') < openingHeight(ed, 'compact-upcoming'));
+  const short = { ...ed, briefing: { ...ed.briefing, today: ed.briefing.today.slice(0, 2), yesterday: ed.briefing.yesterday.slice(0, 1) } };
+  assert.equal(agendaMode(short).mode, 'full');
+  const lint = load('./research-editorial-lint');
+  assert.ok(lint.lintEdition(ed).some(f => f.rule === 'portada' && f.level === 'aviso'));
+});
+
+test('A reference label that would cover the bars moves to the legend with its value', () => {
+  const { dataChartLayout, dataChartHeight, referenceLegend } = load('./research-chart');
+  const ed = JSON.parse(fs.readFileSync('tests/fixtures/research-edicion-larga.json', 'utf8'));
+  const ipc = ed.charts.find(c => c.id === 'ipc');
+  const l = dataChartLayout(ipc, 211, dataChartHeight(ipc, 211, 6), 6);
+  assert.equal(l.references[0].show, false);
+  assert.equal(referenceLegend(ipc, ipc.references[0], false), 'REM nov. · 1,8%');
+  // No label ever leaves the plot on the right (it was cut at the edge).
+  l.references.filter(r => r.show).forEach(r => assert.ok(r.label.box.x + r.label.box.w <= l.plot.right + 1));
+});
+
+test('The PDF layout check flags spilled openings, orphan headings and half-empty pages', () => {
+  const src = fs.readFileSync('scripts/check-research-pdf.mjs', 'utf8');
+  for (const s of ['la portada se pasó', 'queda al pie sin su texto', 'hueco grande', 'renglón(es) suelto(s)', 'fuera del margen', 'NUESTRALECTURA', '12.8']) assert.ok(src.includes(s), s);
+  const run = fs.readFileSync('docs/research-run.md', 'utf8');
+  assert.match(run, /check-research-pdf\.mjs/);
 });
