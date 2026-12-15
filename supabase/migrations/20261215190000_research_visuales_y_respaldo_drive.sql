@@ -1,6 +1,5 @@
 -- FA Research · visuales y respaldo privado (decisiones de Facundo del 15/12/2026).
--- ESCRITA, NO APLICADA. Aplicarla en producción requiere la autorización de Facundo: en modo
--- SOMBRA el agente no escribe en Supabase.
+-- Autorizada por Facundo el 15/12/2026 a las 14:24 ART y aplicada en producción ese día.
 --
 -- 1) Visuales: dos en una edición normal; uno solo con briefing.visualException completo (fuente
 --    caída o atrasada, fecha, motivo y visual afectado); cero bloquea. Reemplaza la versión
