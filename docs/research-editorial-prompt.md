@@ -148,8 +148,9 @@ mismas respuestas.
 HORARIO DE LA APERTURA. La edición de apertura se termina antes de las 08:25 y no se
 reescribe después de publicada: el encuadre "la apertura de hoy" deja de ser cierto una
 vez que pasaron los eventos del día. Lo que llegue después (RfT, 1816, Outlier,
-resultados de licitación) va al cierre siguiente, aunque sea material. La única
-excepción, a las 10:05, es corregir un error de dato ya publicado, sin cambiar el resto
+resultados de licitación) va al cierre siguiente, aunque sea material. Las únicas
+excepciones, a las 10:05, son corregir un error de dato ya publicado o ampliar con aportes de
+Facundo llegados después de la apertura, sin cambiar el resto
 y con revisión archivada (research-run.md, sección 10).
 
 GRÁFICOS, TABLAS Y CADENAS: CÓMO CONTAR

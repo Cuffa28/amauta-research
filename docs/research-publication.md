@@ -11,7 +11,7 @@ la edición vigente; no se borra al publicar otra.
 - 07:50: tarea editorial completa el borrador y lo deja en la cola antes de las 08:25.
 - 08:45: `pg_cron` ejecuta `research_internal.publish_ready()` en el servidor.
 - 08:50: comprobación de solo lectura del resultado de la publicación.
-- 10:05: la revisión verifica que se publicó y corrige solo datos publicados con error confirmado (`research-run.md`).
+- 10:05: la revisión verifica que se publicó, corrige datos publicados con error confirmado y amplía con aportes de Facundo, con revisión archivada (`research-run.md`, sección 10).
 
 Las tareas editoriales (cierre 19:17, apertura 07:50, comprobación 08:50, revisión 10:05) son tareas
 programadas de Claude y dependen de sus conectores; el reloj de publicación funciona en
