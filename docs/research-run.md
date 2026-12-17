@@ -21,7 +21,7 @@ No leer ni seguir `docs/archivo/`: son reglas viejas de la etapa Codex. Los `.sq
 
 ## Modo vigente
 
-MODO: SOMBRA
+MODO: ACTIVO
 
 - **SOMBRA** (transición): se lee y se calcula todo, pero no se escribe nada en
   Supabase. La candidata, el PDF, el inventario de correo y el autochequeo se entregan
