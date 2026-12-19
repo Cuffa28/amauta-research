@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T21:11:05.338654+00:00",
+  "generatedAt": "2026-12-19T00:32:07.897776+00:00",
   "series": [
     {
       "id": "crianza0",
@@ -1390,7 +1390,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/1",
-      "retrievedAt": "2026-12-18T21:10:14.775594+00:00",
+      "retrievedAt": "2026-12-19T00:30:39.531631+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Reservas internacionales brutas; no netas ni de libre disponibilidad.",
       "points": [
         {
@@ -4335,7 +4335,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78",
-      "retrievedAt": "2026-12-18T21:10:15.118542+00:00",
+      "retrievedAt": "2026-12-19T00:30:39.852006+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Factor de variación de reservas por compra de divisas; conservar fecha de observación y metodología. No equivale a la variación total de reservas ni necesariamente al momento de concertación de la intervención.",
       "points": [
         {
@@ -7276,7 +7276,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27",
-      "retrievedAt": "2026-12-18T21:10:15.430798+00:00",
+      "retrievedAt": "2026-12-19T00:30:40.098211+00:00",
       "note": "IPC publicado por BCRA, variable 27. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -8439,7 +8439,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/28",
-      "retrievedAt": "2026-12-18T21:10:15.749340+00:00",
+      "retrievedAt": "2026-12-19T00:30:40.342064+00:00",
       "note": "IPC publicado por BCRA, variable 28. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -9603,7 +9603,7 @@
       "frequency": "D",
       "official": false,
       "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
-      "retrievedAt": "2026-12-18T21:10:16.430242+00:00",
+      "retrievedAt": "2026-12-19T00:30:41.011377+00:00",
       "note": "Referencia de riesgo país distribuida por ArgentinaDatos, que identifica a Ámbito como fuente. Servicio no oficial; no es una conexión directa al EMBI de J.P. Morgan. No se mezcla con la estimación propia de BondTerminal. Fecha de observación diaria; puede tener rezago. Datos: https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais",
       "points": [
         {
@@ -55634,7 +55634,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-18T21:10:50.568378+00:00",
+      "retrievedAt": "2026-12-19T00:31:55.062936+00:00",
       "inputs": [
         "salarios",
         "ipc"
@@ -56126,7 +56126,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-18T21:10:50.568450+00:00",
+      "retrievedAt": "2026-12-19T00:31:55.063044+00:00",
       "inputs": [
         "salarios_reg",
         "ipc"
@@ -56618,7 +56618,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-18T21:10:50.568496+00:00",
+      "retrievedAt": "2026-12-19T00:31:55.063119+00:00",
       "inputs": [
         "salarios_priv",
         "ipc"
@@ -57110,7 +57110,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-18T21:10:50.568535+00:00",
+      "retrievedAt": "2026-12-19T00:31:55.063218+00:00",
       "inputs": [
         "salarios_pub",
         "ipc"
@@ -57602,7 +57602,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-18T21:10:50.571344+00:00",
+      "retrievedAt": "2026-12-19T00:31:55.066750+00:00",
       "inputs": [
         "salarios_no_reg",
         "ipc"
@@ -58092,7 +58092,7 @@
       "unit": "Pesos argentinos por dólar estadounidense",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/5",
-      "retrievedAt": "2026-12-18T21:10:16.163476+00:00",
+      "retrievedAt": "2026-12-19T00:30:40.839521+00:00",
       "note": "Tipo de cambio mayorista de referencia del BCRA (Comunicación A 3500), pesos por dólar. Fecha de observación diaria. Fuente: API Monetarias v4 del BCRA, variable 5.",
       "points": [
         {
@@ -67775,37 +67775,37 @@
     {
       "source": "INDEC",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:11.261116+00:00"
+      "at": "2026-12-19T00:30:36.981000+00:00"
     },
     {
       "source": "INDEC · ipc_nacional",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:22.136561+00:00"
+      "at": "2026-12-19T00:30:46.708345+00:00"
     },
     {
       "source": "INDEC · indice_salarios",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:27.815060+00:00"
+      "at": "2026-12-19T00:31:08.933557+00:00"
     },
     {
       "source": "INDEC · estimador-mensual-de-actividad-economica-nivel-general",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:33.506830+00:00"
+      "at": "2026-12-19T00:31:22.139896+00:00"
     },
     {
       "source": "INDEC · ipi_manufacturero",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:39.161547+00:00"
+      "at": "2026-12-19T00:31:36.402236+00:00"
     },
     {
       "source": "INDEC · estimador-mensual-de-actividad-economica-sectores",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:44.867823+00:00"
+      "at": "2026-12-19T00:31:41.499407+00:00"
     },
     {
       "source": "INDEC · valorizacion_canastas_cba_cbt",
       "message": "El proveedor devolvió HTTP 500.",
-      "at": "2026-12-18T21:10:50.568162+00:00"
+      "at": "2026-12-19T00:31:55.062690+00:00"
     }
   ],
   "updatedSources": [
@@ -67822,7 +67822,7 @@
   "expectations": {
     "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/rem/ultimo",
     "provider": "BCRA REM vía ArgentinaDatos",
-    "retrievedAt": "2026-12-18T21:10:50.806120+00:00",
+    "retrievedAt": "2026-12-19T00:31:55.268502+00:00",
     "rows": [
       {
         "informe": "2026-10",
@@ -71262,11 +71262,11 @@
   "monitor": {
     "provider": "Monitor Argy",
     "sourceUrl": "https://monitorargy.com",
-    "retrievedAt": "2026-12-18T21:10:50.806138+00:00",
+    "retrievedAt": "2026-12-19T00:31:55.268525+00:00",
     "attribution": "Monitor Argy (monitorargy.com), con datos de los organismos indicados en cada serie. Cálculos propios de Monitor Argy: CC BY 4.0.",
     "errors": [],
     "catalog": {
-      "generado": "2026-12-18T21:02:22.477580+00:00",
+      "generado": "2026-12-18T22:09:09.670862+00:00",
       "paneles": [
         {
           "id": "precios",
@@ -91416,8 +91416,8 @@
       ]
     },
     "calendar": {
-      "generado": "2026-12-18T21:02:22.477580+00:00",
-      "indecConsultado": "2026-12-18T21:01:44.876097+00:00",
+      "generado": "2026-12-18T22:09:09.670862+00:00",
+      "indecConsultado": "2026-12-18T22:08:29.132130+00:00",
       "series": {
         "ipc_nivel_general": {
           "metodo": "oficial",
@@ -153092,7 +153092,7 @@
         }
       ],
       "amautaExtra": {
-        "generado": "2026-12-18T21:11:05.338615+00:00",
+        "generado": "2026-12-19T00:32:07.897740+00:00",
         "conteo": 123,
         "tipos": [
           "eeuu",
@@ -153105,7 +153105,7 @@
       }
     },
     "outlook": {
-      "generado": "2026-12-18T21:02:22.477580+00:00",
+      "generado": "2026-12-18T20:51:48.365315+00:00",
       "meses": [
         "2025-12-01",
         "2026-01-01",
@@ -154299,7 +154299,7 @@
         "observaciones": 273,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-11-24T19:04:58.139874+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -154662,7 +154662,7 @@
           "de": "ipc_nivel_general"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-15T19:13:43.772203+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -155030,7 +155030,7 @@
         "observaciones": 177,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-15T21:04:50.983196+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -155390,7 +155390,7 @@
         "observaciones": 23,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-11-16T11:14:21.067843+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -155518,7 +155518,7 @@
         "observaciones": 1935,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-18T20:54:08.517687+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -162304,7 +162304,7 @@
         "observaciones": 443,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-18T19:08:52.762998+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -162672,7 +162672,7 @@
         "observaciones": 531,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-18T20:50:42.623579+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -164834,7 +164834,7 @@
         "observaciones": 1933,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-18T20:57:07.719284+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -171612,7 +171612,7 @@
         "observaciones": 131,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-17T17:33:55.247017+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -171980,7 +171980,7 @@
         "observaciones": 117,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-11-25T19:08:37.080147+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -172340,7 +172340,7 @@
         "observaciones": 178,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-09T19:14:37.915102+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -172704,7 +172704,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-09T19:03:16.284064+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173068,7 +173068,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-01T21:03:42.597875+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173243,7 +173243,7 @@
           "de": "ipip_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-01T21:03:42.622737+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173367,7 +173367,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-01T21:03:45.228695+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173539,7 +173539,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-10T19:38:06.718890+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173718,7 +173718,7 @@
           "de": "ventas_minoristas_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-10T19:38:06.750435+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173846,7 +173846,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-18T21:02:22.477580+00:00",
+        "generado": "2026-12-18T22:09:09.670862+00:00",
         "vintage": "2026-12-10T19:38:09.077287+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173997,8 +173997,8 @@
       }
     },
     "sync": {
-      "attemptedAt": "2026-12-18T21:10:04.639645+00:00",
-      "catalogReceivedAt": "2026-12-18T21:10:50.806138+00:00",
+      "attemptedAt": "2026-12-19T00:30:25.619484+00:00",
+      "catalogReceivedAt": "2026-12-19T00:31:55.268525+00:00",
       "addedIds": [],
       "removedIds": [],
       "camePresent": [
@@ -174012,7 +174012,7 @@
       "cameMissing": []
     }
   },
-  "collectionStartedAt": "2026-12-18T21:10:04.639645+00:00",
+  "collectionStartedAt": "2026-12-19T00:30:25.619484+00:00",
   "retainedSeries": [
     "crianza0",
     "crianza1",
