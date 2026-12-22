@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T20:16:09.843722+00:00",
+  "generatedAt": "2026-12-22T02:12:21.033049+00:00",
   "series": [
     {
       "id": "crianza0",
@@ -10,7 +10,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-21T20:15:38.444410+00:00",
+      "retrievedAt": "2026-12-22T02:11:49.372575+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -355,7 +355,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-21T20:15:38.444646+00:00",
+      "retrievedAt": "2026-12-22T02:11:49.372834+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -700,7 +700,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-21T20:15:38.444744+00:00",
+      "retrievedAt": "2026-12-22T02:11:49.372930+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1045,7 +1045,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-21T20:15:38.444835+00:00",
+      "retrievedAt": "2026-12-22T02:11:49.373021+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1390,7 +1390,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/1",
-      "retrievedAt": "2026-12-21T20:15:40.665340+00:00",
+      "retrievedAt": "2026-12-22T02:11:54.585961+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Reservas internacionales brutas; no netas ni de libre disponibilidad.",
       "points": [
         {
@@ -4324,6 +4324,10 @@
         {
           "date": "2026-12-16",
           "value": 50251.0
+        },
+        {
+          "date": "2026-12-17",
+          "value": 51577.0
         }
       ]
     },
@@ -4335,7 +4339,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78",
-      "retrievedAt": "2026-12-21T20:15:40.948015+00:00",
+      "retrievedAt": "2026-12-22T02:11:54.971341+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Factor de variación de reservas por compra de divisas; conservar fecha de observación y metodología. No equivale a la variación total de reservas ni necesariamente al momento de concertación de la intervención.",
       "points": [
         {
@@ -7265,6 +7269,10 @@
         {
           "date": "2026-12-15",
           "value": 101.0
+        },
+        {
+          "date": "2026-12-16",
+          "value": 175.5
         }
       ]
     },
@@ -7276,7 +7284,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27",
-      "retrievedAt": "2026-12-21T20:15:41.189193+00:00",
+      "retrievedAt": "2026-12-22T02:11:55.316982+00:00",
       "note": "IPC publicado por BCRA, variable 27. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -8439,7 +8447,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/28",
-      "retrievedAt": "2026-12-21T20:15:41.433139+00:00",
+      "retrievedAt": "2026-12-22T02:11:55.661625+00:00",
       "note": "IPC publicado por BCRA, variable 28. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -9603,7 +9611,7 @@
       "frequency": "D",
       "official": false,
       "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
-      "retrievedAt": "2026-12-21T20:15:42.520110+00:00",
+      "retrievedAt": "2026-12-22T02:11:56.373773+00:00",
       "note": "Referencia de riesgo país distribuida por ArgentinaDatos, que identifica a Ámbito como fuente. Servicio no oficial; no es una conexión directa al EMBI de J.P. Morgan. No se mezcla con la estimación propia de BondTerminal. Fecha de observación diaria; puede tener rezago. Datos: https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais",
       "points": [
         {
@@ -40697,7 +40705,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipc_nacional?descripcion=ilike.%2Ageneral%2A&region=ilike.%2Anacional%2A&tipo_de_indicador=eq.Indice&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:43.525562+00:00",
+      "retrievedAt": "2026-12-22T02:11:57.929156+00:00",
       "dimensions": {},
       "note": "INDEC · IPC nacional · nivel general. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -41188,7 +41196,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:44.859171+00:00",
+      "retrievedAt": "2026-12-22T02:11:59.542840+00:00",
       "dimensions": {
         "codigo": "0"
       },
@@ -41677,7 +41685,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:44.859655+00:00",
+      "retrievedAt": "2026-12-22T02:11:59.543305+00:00",
       "dimensions": {
         "codigo": "100"
       },
@@ -42166,7 +42174,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:44.860089+00:00",
+      "retrievedAt": "2026-12-22T02:11:59.543750+00:00",
       "dimensions": {
         "codigo": "110"
       },
@@ -42655,7 +42663,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:44.860495+00:00",
+      "retrievedAt": "2026-12-22T02:11:59.544181+00:00",
       "dimensions": {
         "codigo": "120"
       },
@@ -43144,7 +43152,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:44.860916+00:00",
+      "retrievedAt": "2026-12-22T02:11:59.544599+00:00",
       "dimensions": {
         "codigo": "200"
       },
@@ -43633,7 +43641,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+desestacionalizada",
-      "retrievedAt": "2026-12-21T20:15:45.933973+00:00",
+      "retrievedAt": "2026-12-22T02:12:01.171299+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie desestacionalizada"
       },
@@ -44746,7 +44754,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+original",
-      "retrievedAt": "2026-12-21T20:15:45.934694+00:00",
+      "retrievedAt": "2026-12-22T02:12:01.172027+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie original"
       },
@@ -45859,7 +45867,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipi_manufacturero?descripcion=eq.IPI+Manufacturero+-+Nivel+general&tipo_de_indicador=eq.%C3%8Dndice&serie=eq.Serie+desestacionalizada&periodo=gte.201601",
-      "retrievedAt": "2026-12-21T20:15:46.762742+00:00",
+      "retrievedAt": "2026-12-22T02:12:02.369832+00:00",
       "dimensions": {},
       "note": "INDEC · Industria · desestacionalizada. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -46394,7 +46402,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.A",
-      "retrievedAt": "2026-12-21T20:15:49.063165+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.914933+00:00",
       "dimensions": {
         "codigo": "A"
       },
@@ -46883,7 +46891,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.B",
-      "retrievedAt": "2026-12-21T20:15:49.064289+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.916084+00:00",
       "dimensions": {
         "codigo": "B"
       },
@@ -47372,7 +47380,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.C",
-      "retrievedAt": "2026-12-21T20:15:49.065365+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.917233+00:00",
       "dimensions": {
         "codigo": "C"
       },
@@ -47861,7 +47869,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.D",
-      "retrievedAt": "2026-12-21T20:15:49.066448+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.918330+00:00",
       "dimensions": {
         "codigo": "D"
       },
@@ -48350,7 +48358,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.E",
-      "retrievedAt": "2026-12-21T20:15:49.067528+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.919417+00:00",
       "dimensions": {
         "codigo": "E"
       },
@@ -48839,7 +48847,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.F",
-      "retrievedAt": "2026-12-21T20:15:49.068642+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.920516+00:00",
       "dimensions": {
         "codigo": "F"
       },
@@ -49328,7 +49336,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.G",
-      "retrievedAt": "2026-12-21T20:15:49.069747+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.921606+00:00",
       "dimensions": {
         "codigo": "G"
       },
@@ -49817,7 +49825,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.H",
-      "retrievedAt": "2026-12-21T20:15:49.070837+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.922708+00:00",
       "dimensions": {
         "codigo": "H"
       },
@@ -50306,7 +50314,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.I",
-      "retrievedAt": "2026-12-21T20:15:49.071920+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.923795+00:00",
       "dimensions": {
         "codigo": "I"
       },
@@ -50795,7 +50803,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.J",
-      "retrievedAt": "2026-12-21T20:15:49.073030+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.924898+00:00",
       "dimensions": {
         "codigo": "J"
       },
@@ -51284,7 +51292,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.K",
-      "retrievedAt": "2026-12-21T20:15:49.074105+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.925978+00:00",
       "dimensions": {
         "codigo": "K"
       },
@@ -51773,7 +51781,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.L",
-      "retrievedAt": "2026-12-21T20:15:49.075209+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.927065+00:00",
       "dimensions": {
         "codigo": "L"
       },
@@ -52262,7 +52270,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.M",
-      "retrievedAt": "2026-12-21T20:15:49.076300+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.928172+00:00",
       "dimensions": {
         "codigo": "M"
       },
@@ -52751,7 +52759,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.N",
-      "retrievedAt": "2026-12-21T20:15:49.077370+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.929255+00:00",
       "dimensions": {
         "codigo": "N"
       },
@@ -53240,7 +53248,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.O",
-      "retrievedAt": "2026-12-21T20:15:49.078514+00:00",
+      "retrievedAt": "2026-12-22T02:12:05.930336+00:00",
       "dimensions": {
         "codigo": "O"
       },
@@ -53729,7 +53737,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA&tipo_de_indicador=eq.CBA&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.316827+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.839452+00:00",
       "dimensions": {
         "codigo": "CBA",
         "tipo_de_indicador": "CBA"
@@ -54223,7 +54231,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT&tipo_de_indicador=eq.CBT&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.317267+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.839903+00:00",
       "dimensions": {
         "codigo": "CBT",
         "tipo_de_indicador": "CBT"
@@ -54717,7 +54725,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.317644+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.840302+00:00",
       "dimensions": {
         "codigo": "CBA H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55211,7 +55219,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.318599+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.841145+00:00",
       "dimensions": {
         "codigo": "CBT H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55706,7 +55714,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.318879+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.841439+00:00",
       "inputs": [
         "salarios",
         "ipc"
@@ -56198,7 +56206,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.318945+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.841489+00:00",
       "inputs": [
         "salarios_reg",
         "ipc"
@@ -56690,7 +56698,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.318988+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.841533+00:00",
       "inputs": [
         "salarios_priv",
         "ipc"
@@ -57182,7 +57190,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.319028+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.841575+00:00",
       "inputs": [
         "salarios_pub",
         "ipc"
@@ -57674,7 +57682,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-21T20:15:50.319068+00:00",
+      "retrievedAt": "2026-12-22T02:12:07.841613+00:00",
       "inputs": [
         "salarios_no_reg",
         "ipc"
@@ -58164,7 +58172,7 @@
       "unit": "Pesos argentinos por dólar estadounidense",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/5",
-      "retrievedAt": "2026-12-21T20:15:41.957069+00:00",
+      "retrievedAt": "2026-12-22T02:11:56.110839+00:00",
       "note": "Tipo de cambio mayorista de referencia del BCRA (Comunicación A 3500), pesos por dólar. Fecha de observación diaria. Fuente: API Monetarias v4 del BCRA, variable 5.",
       "points": [
         {
@@ -67838,6 +67846,10 @@
         {
           "date": "2026-12-18",
           "value": 1622.943
+        },
+        {
+          "date": "2026-12-21",
+          "value": 1627.8935
         }
       ],
       "official": true
@@ -67860,7 +67872,7 @@
   "expectations": {
     "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/rem/ultimo",
     "provider": "BCRA REM vía ArgentinaDatos",
-    "retrievedAt": "2026-12-21T20:15:50.684219+00:00",
+    "retrievedAt": "2026-12-22T02:12:08.071902+00:00",
     "rows": [
       {
         "informe": "2026-10",
@@ -71300,11 +71312,11 @@
   "monitor": {
     "provider": "Monitor Argy",
     "sourceUrl": "https://monitorargy.com",
-    "retrievedAt": "2026-12-21T20:15:50.684250+00:00",
+    "retrievedAt": "2026-12-22T02:12:08.071924+00:00",
     "attribution": "Monitor Argy (monitorargy.com), con datos de los organismos indicados en cada serie. Cálculos propios de Monitor Argy: CC BY 4.0.",
     "errors": [],
     "catalog": {
-      "generado": "2026-12-21T19:54:44.106930+00:00",
+      "generado": "2026-12-21T22:09:05.765753+00:00",
       "paneles": [
         {
           "id": "precios",
@@ -71533,11 +71545,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-16",
-          "ultimoValor": 50251,
-          "variacionUltimo": 124,
+          "ultimaFecha": "2026-12-17",
+          "ultimoValor": 51577,
+          "variacionUltimo": 1326,
           "frescura": "vigente",
-          "observaciones": 1931
+          "observaciones": 1932
         },
         {
           "id": "tc_mayorista",
@@ -71552,11 +71564,11 @@
             "web": "https://www.bcra.gob.ar/tipo-cambio-referencia-comunicacion-a-3500-tcnpm/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-18",
-          "ultimoValor": 1622.943,
-          "variacionUltimo": 5.2637,
+          "ultimaFecha": "2026-12-21",
+          "ultimoValor": 1627.8935,
+          "variacionUltimo": 4.9505,
           "frescura": "vigente",
-          "observaciones": 1933
+          "observaciones": 1934
         },
         {
           "id": "tc_mayorista_en_el_mes",
@@ -71571,11 +71583,11 @@
             "web": "https://www.bcra.gob.ar/tipo-cambio-referencia-comunicacion-a-3500-tcnpm/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-18",
-          "ultimoValor": 0.899831,
-          "variacionUltimo": 0.327249,
+          "ultimaFecha": "2026-12-21",
+          "ultimoValor": 1.207608,
+          "variacionUltimo": 0.307777,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "tc_mayorista_interanual",
@@ -71590,11 +71602,11 @@
             "web": "https://www.bcra.gob.ar/tipo-cambio-referencia-comunicacion-a-3500-tcnpm/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-18",
-          "ultimoValor": 11.683195,
-          "variacionUltimo": 0.009997,
+          "ultimaFecha": "2026-12-21",
+          "ultimoValor": 12.094577,
+          "variacionUltimo": 0.411382,
           "frescura": "vigente",
-          "observaciones": 1690
+          "observaciones": 1691
         },
         {
           "id": "tc_minorista",
@@ -71609,11 +71621,11 @@
             "web": "https://www.bcra.gob.ar/tipo-de-cambio-minorista/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-18",
-          "ultimoValor": 1649.18,
-          "variacionUltimo": 4.49,
+          "ultimaFecha": "2026-12-21",
+          "ultimoValor": 1652.6,
+          "variacionUltimo": 3.42,
           "frescura": "vigente",
-          "observaciones": 1933
+          "observaciones": 1934
         },
         {
           "id": "tc_minorista_en_el_mes",
@@ -71628,11 +71640,11 @@
             "web": "https://www.bcra.gob.ar/tipo-de-cambio-minorista/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-18",
-          "ultimoValor": 1.017414,
-          "variacionUltimo": 0.275026,
+          "ultimaFecha": "2026-12-21",
+          "ultimoValor": 1.2269,
+          "variacionUltimo": 0.209486,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "tc_minorista_interanual",
@@ -71647,11 +71659,11 @@
             "web": "https://www.bcra.gob.ar/tipo-de-cambio-minorista/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-18",
-          "ultimoValor": 11.837626,
-          "variacionUltimo": 0.296165,
+          "ultimaFecha": "2026-12-21",
+          "ultimoValor": 12.109084,
+          "variacionUltimo": 0.271458,
           "frescura": "vigente",
-          "observaciones": 1690
+          "observaciones": 1691
         },
         {
           "id": "tc_bna",
@@ -72065,11 +72077,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 25.375,
-          "variacionUltimo": -0.3125,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 24.5,
+          "variacionUltimo": -0.875,
           "frescura": "vigente",
-          "observaciones": 531
+          "observaciones": 532
         },
         {
           "id": "tasa_badlar",
@@ -72084,11 +72096,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 23.9375,
-          "variacionUltimo": 0,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 22.8125,
+          "variacionUltimo": -1.125,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_plazo_fijo",
@@ -72103,11 +72115,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 22.71,
-          "variacionUltimo": -0.35,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 21.9,
+          "variacionUltimo": -0.81,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_personales",
@@ -72122,11 +72134,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 62.53,
-          "variacionUltimo": 0.28,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 62.09,
+          "variacionUltimo": -0.43,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_tamar_real_ex_ante",
@@ -72141,11 +72153,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 3.337704,
-          "variacionUltimo": -0.259733,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 2.511864,
+          "variacionUltimo": -0.82584,
           "frescura": "vigente",
-          "observaciones": 531
+          "observaciones": 532
         },
         {
           "id": "tasa_tamar_real_ex_post",
@@ -72160,11 +72172,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 3.337704,
-          "variacionUltimo": -0.259733,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 2.511864,
+          "variacionUltimo": -0.82584,
           "frescura": "vigente",
-          "observaciones": 531
+          "observaciones": 532
         },
         {
           "id": "tasa_badlar_real_ex_ante",
@@ -72179,11 +72191,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 1.891939,
-          "variacionUltimo": 0.056075,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 0.828937,
+          "variacionUltimo": -1.063003,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_badlar_real_ex_post",
@@ -72198,11 +72210,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 1.891939,
-          "variacionUltimo": 0.056075,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 0.828937,
+          "variacionUltimo": -1.063003,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_plazo_fijo_real_ex_ante",
@@ -72217,11 +72229,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 0.672102,
-          "variacionUltimo": -0.290848,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": -0.070491,
+          "variacionUltimo": -0.742593,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_plazo_fijo_real_ex_post",
@@ -72236,11 +72248,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 0.672102,
-          "variacionUltimo": -0.290848,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": -0.070491,
+          "variacionUltimo": -0.742593,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_tarjetas",
@@ -72293,11 +72305,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 30.34,
-          "variacionUltimo": 0.75,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 30.17,
+          "variacionUltimo": -0.16,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "tasa_documentos",
@@ -81717,11 +81729,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 12962349,
-          "variacionUltimo": 50768,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 12689630,
+          "variacionUltimo": -269374,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_documentos",
@@ -81736,11 +81748,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 29274792,
-          "variacionUltimo": 27164,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 29424825,
+          "variacionUltimo": 175070,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_comerciales",
@@ -81755,11 +81767,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 42237141,
-          "variacionUltimo": 77932,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 42114455,
+          "variacionUltimo": -94304,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_comerciales_m",
@@ -81869,11 +81881,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 10325077,
-          "variacionUltimo": 30179,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 10362857,
+          "variacionUltimo": 37780,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_hipotecarios_m",
@@ -81964,11 +81976,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 6794717,
-          "variacionUltimo": 12246,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 6800630,
+          "variacionUltimo": 5987,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_personales",
@@ -81983,11 +81995,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 22963409,
-          "variacionUltimo": 27181,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 22986174,
+          "variacionUltimo": 22641,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_tarjetas",
@@ -82002,11 +82014,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 24173951,
-          "variacionUltimo": 588483,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 24405173,
+          "variacionUltimo": 220804,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_privados_pesos",
@@ -82021,11 +82033,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 114137432,
-          "variacionUltimo": 771752,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 114341311,
+          "variacionUltimo": 220261,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_privados_usd",
@@ -82040,11 +82052,11 @@
             "web": "https://www.bcra.gob.ar/prestamos-y-otros-activos-de-las-entidades-financieras/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 26673,
-          "variacionUltimo": 108,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 26640,
+          "variacionUltimo": -34,
           "frescura": "vigente",
-          "observaciones": 2435
+          "observaciones": 2436
         },
         {
           "id": "prestamos_adelantos_m",
@@ -82308,7 +82320,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-11-01",
           "ultimoValor": 22692940.588235,
-          "variacionUltimo": 334924.397759,
+          "variacionUltimo": 334898.112045,
           "frescura": "vigente",
           "observaciones": 120
         },
@@ -82327,7 +82339,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-11-01",
           "ultimoValor": 174820.919125,
-          "variacionUltimo": -43.267667,
+          "variacionUltimo": -43.473251,
           "frescura": "vigente",
           "observaciones": 120
         },
@@ -82346,7 +82358,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-11-01",
           "ultimoValor": -8.034835,
-          "variacionUltimo": 0.724411,
+          "variacionUltimo": 0.724304,
           "frescura": "vigente",
           "observaciones": 108
         },
@@ -82365,7 +82377,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-11-01",
           "ultimoValor": 20.480005,
-          "variacionUltimo": -0.174127,
+          "variacionUltimo": -0.174151,
           "frescura": "vigente",
           "observaciones": 120
         },
@@ -82705,11 +82717,11 @@
             "web": "https://www.bcra.gob.ar/tasas-de-interes/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 47.912943,
-          "variacionUltimo": 0.474616,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 47.376233,
+          "variacionUltimo": -0.522642,
           "frescura": "vigente",
-          "observaciones": 1932
+          "observaciones": 1933
         },
         {
           "id": "mora_privada",
@@ -87797,11 +87809,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 236773.0543,
-          "variacionUltimo": 1311.7577,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 237347.2471,
+          "variacionUltimo": 574.1928,
           "frescura": "vigente",
-          "observaciones": 5870
+          "observaciones": 5871
         },
         {
           "id": "bcra_leliq",
@@ -87816,11 +87828,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
+          "ultimaFecha": "2026-12-18",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 2164
+          "observaciones": 2165
         },
         {
           "id": "bcra_pases_pasivos",
@@ -87835,11 +87847,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
+          "ultimaFecha": "2026-12-18",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 5520
+          "observaciones": 5521
         },
         {
           "id": "bcra_nocom",
@@ -87854,11 +87866,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
+          "ultimaFecha": "2026-12-18",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1980
+          "observaciones": 1981
         },
         {
           "id": "bcra_letras_usd",
@@ -87873,11 +87885,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
+          "ultimaFecha": "2026-12-18",
           "ultimoValor": 4889.69,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 5870
+          "observaciones": 5871
         },
         {
           "id": "tc_mayorista_historico",
@@ -87892,11 +87904,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 1627.9758,
-          "variacionUltimo": -1.4324,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 1620.6107,
+          "variacionUltimo": -7.3651,
           "frescura": "vigente",
-          "observaciones": 5869
+          "observaciones": 5870
         },
         {
           "id": "pasivos_remunerados_bcra",
@@ -87911,11 +87923,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 236773.0543,
-          "variacionUltimo": 1311.7577,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 237347.2471,
+          "variacionUltimo": 574.1928,
           "frescura": "vigente",
-          "observaciones": 5870
+          "observaciones": 5871
         },
         {
           "id": "pasivos_remunerados_bcra_pesos_usd",
@@ -87930,11 +87942,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 142.407136,
-          "variacionUltimo": 1.701676,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 145.291708,
+          "variacionUltimo": 2.884572,
           "frescura": "vigente",
-          "observaciones": 5868
+          "observaciones": 5869
         },
         {
           "id": "pasivos_remunerados_bcra_usd",
@@ -87949,11 +87961,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 5032.097136,
-          "variacionUltimo": 1.701676,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 5034.981708,
+          "variacionUltimo": 2.884572,
           "frescura": "vigente",
-          "observaciones": 5868
+          "observaciones": 5869
         },
         {
           "id": "pasivos_remunerados_bcra_usd_mensual",
@@ -90058,11 +90070,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-16",
-          "ultimoValor": 51575276,
-          "variacionUltimo": -931084,
+          "ultimaFecha": "2026-12-17",
+          "ultimoValor": 51129277,
+          "variacionUltimo": -445999,
           "frescura": "vigente",
-          "observaciones": 1931
+          "observaciones": 1932
         },
         {
           "id": "bm_circulante_publico",
@@ -90077,11 +90089,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-16",
-          "ultimoValor": 28689805,
-          "variacionUltimo": 230526,
+          "ultimaFecha": "2026-12-17",
+          "ultimoValor": 28997014,
+          "variacionUltimo": 286080,
           "frescura": "vigente",
-          "observaciones": 1931
+          "observaciones": 1932
         },
         {
           "id": "bm_efectivo_entidades",
@@ -90096,11 +90108,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-16",
-          "ultimoValor": 2739871,
-          "variacionUltimo": -76936,
+          "ultimaFecha": "2026-12-17",
+          "ultimoValor": 2733430,
+          "variacionUltimo": 14688,
           "frescura": "vigente",
-          "observaciones": 1931
+          "observaciones": 1932
         },
         {
           "id": "bm_cuenta_corriente_bcra",
@@ -90115,11 +90127,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-16",
-          "ultimoValor": 20145600,
-          "variacionUltimo": -1084674,
+          "ultimaFecha": "2026-12-17",
+          "ultimoValor": 19398833,
+          "variacionUltimo": -746767,
           "frescura": "vigente",
-          "observaciones": 1931
+          "observaciones": 1932
         },
         {
           "id": "bm_factor_compras_privado",
@@ -90134,11 +90146,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 164344.5,
-          "variacionUltimo": 164344.5,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 284465.25,
+          "variacionUltimo": 120120.75,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_compras_tesoro",
@@ -90153,11 +90165,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_adelantos",
@@ -90172,11 +90184,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_utilidades",
@@ -90191,11 +90203,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_resto_tesoro",
@@ -90210,11 +90222,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 728036.3698,
-          "variacionUltimo": 728330.7699,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": -884.2825,
+          "variacionUltimo": -728920.6523,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_pases",
@@ -90229,11 +90241,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_leliq",
@@ -90248,11 +90260,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_redescuentos",
@@ -90267,11 +90279,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_intereses",
@@ -90286,11 +90298,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_lebac",
@@ -90305,11 +90317,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_lefi",
@@ -90324,11 +90336,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
+          "ultimaFecha": "2026-12-16",
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_otros",
@@ -90343,11 +90355,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": -606014.8698,
-          "variacionUltimo": -1148424.2699,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": -1214664.9675,
+          "variacionUltimo": -608650.0977,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "bm_factor_total",
@@ -90362,11 +90374,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 286366,
-          "variacionUltimo": -255749,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": -931084,
+          "variacionUltimo": -1217450,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "m2_privado_transaccional",
@@ -90381,11 +90393,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 70558566.733,
-          "variacionUltimo": 1069083.032,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 71108889.361,
+          "variacionUltimo": 549803.628,
           "frescura": "vigente",
-          "observaciones": 1444
+          "observaciones": 1445
         },
         {
           "id": "depositos_cc_privados",
@@ -90400,11 +90412,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 24777715,
-          "variacionUltimo": 1144694,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 24313078,
+          "variacionUltimo": -461771,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "depositos_ca_privados",
@@ -90419,11 +90431,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 31989605,
-          "variacionUltimo": -34335,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 33170686,
+          "variacionUltimo": 1177640,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "depositos_privados_pesos",
@@ -90438,11 +90450,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 131339839,
-          "variacionUltimo": 1552382,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 132374749,
+          "variacionUltimo": 1035615,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "m2_total",
@@ -90457,11 +90469,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 102671247,
-          "variacionUltimo": 1003751,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 102382423,
+          "variacionUltimo": -413239,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "depositos_vista_no_remunerados",
@@ -90476,11 +90488,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 42099287.733,
-          "variacionUltimo": 966646.032,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 42397955.361,
+          "variacionUltimo": 298092.628,
           "frescura": "vigente",
-          "observaciones": 1444
+          "observaciones": 1445
         },
         {
           "id": "m2_privado",
@@ -90495,11 +90507,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 85226599,
-          "variacionUltimo": 1212796,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 86194698,
+          "variacionUltimo": 967580,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "depositos_vista_remunerados_empresas",
@@ -90514,11 +90526,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 14668032.267,
-          "variacionUltimo": 143712.968,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 15085808.639,
+          "variacionUltimo": 417776.372,
           "frescura": "vigente",
-          "observaciones": 1444
+          "observaciones": 1445
         },
         {
           "id": "depositos_vista_publicos",
@@ -90533,11 +90545,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 17444648,
-          "variacionUltimo": -209045,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 16187725,
+          "variacionUltimo": -1380819,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "m3_privado",
@@ -90552,11 +90564,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 159799118,
-          "variacionUltimo": 1654819,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 161085683,
+          "variacionUltimo": 1287326,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "plazo_fijo_y_otros_privados",
@@ -90571,11 +90583,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 74572519,
-          "variacionUltimo": 442023,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 74890985,
+          "variacionUltimo": 319746,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "base_monetaria_prom",
@@ -90742,11 +90754,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informe_monetario_diario.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-17",
-          "ultimoValor": 1745915.9626,
-          "variacionUltimo": 418946.7342,
+          "ultimaFecha": "2026-12-18",
+          "ultimoValor": 1517012.9489,
+          "variacionUltimo": -228903.0137,
           "frescura": "vigente",
-          "observaciones": 344
+          "observaciones": 345
         },
         {
           "id": "tesoro_depositos_bcra",
@@ -90761,11 +90773,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-16",
-          "ultimoValor": 3635646,
-          "variacionUltimo": 434,
+          "ultimaFecha": "2026-12-17",
+          "ultimoValor": 3635492,
+          "variacionUltimo": -154,
           "frescura": "vigente",
-          "observaciones": 714
+          "observaciones": 715
         },
         {
           "id": "reservas_compras_divisas",
@@ -90780,11 +90792,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 101,
-          "variacionUltimo": 101,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 175.5,
+          "variacionUltimo": 74.5,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "reservas_fac_organismos",
@@ -90799,11 +90811,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 142.9024,
-          "variacionUltimo": 142.9024,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 80,
+          "variacionUltimo": -62.9024,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "reservas_fac_sector_publico",
@@ -90818,11 +90830,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": -32.118,
-          "variacionUltimo": -127.2193,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": -0.3127,
+          "variacionUltimo": 31.8053,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "reservas_fac_efectivo_minimo",
@@ -90837,11 +90849,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 112.4953,
-          "variacionUltimo": 27.2175,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 29.9903,
+          "variacionUltimo": -82.505,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "reservas_fac_otros",
@@ -90856,11 +90868,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 68.8627,
-          "variacionUltimo": 203.0828,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": -161.6234,
+          "variacionUltimo": -230.4861,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "reservas_var_diaria",
@@ -90875,11 +90887,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 393.1424,
-          "variacionUltimo": 346.9834,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 123.5542,
+          "variacionUltimo": -269.5882,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "base_monetaria_var_usd",
@@ -90894,11 +90906,11 @@
             "web": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 175.903106,
-          "variacionUltimo": -156.803578,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": -574.526628,
+          "variacionUltimo": -750.429734,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "credito_interno_aporte_reservas",
@@ -90913,11 +90925,11 @@
             "web": "https://www.bcra.gob.ar/reservas-internacionales-y-base-monetaria/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-15",
-          "ultimoValor": 104.743994,
-          "variacionUltimo": 476.569478,
+          "ultimaFecha": "2026-12-16",
+          "ultimoValor": 668.090528,
+          "variacionUltimo": 563.346534,
           "frescura": "vigente",
-          "observaciones": 1930
+          "observaciones": 1931
         },
         {
           "id": "base_monetaria_real_se_mensual",
@@ -91454,8 +91466,8 @@
       ]
     },
     "calendar": {
-      "generado": "2026-12-21T19:54:44.106930+00:00",
-      "indecConsultado": "2026-12-21T19:54:02.041308+00:00",
+      "generado": "2026-12-21T22:09:05.765753+00:00",
+      "indecConsultado": "2026-12-21T22:08:20.036795+00:00",
       "series": {
         "ipc_nivel_general": {
           "metodo": "oficial",
@@ -153284,7 +153296,7 @@
         }
       ],
       "amautaExtra": {
-        "generado": "2026-12-21T20:16:09.843683+00:00",
+        "generado": "2026-12-22T02:12:21.033017+00:00",
         "conteo": 123,
         "tipos": [
           "eeuu",
@@ -154496,7 +154508,7 @@
         "observaciones": 274,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-21T19:04:59.250161+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -154863,7 +154875,7 @@
           "de": "ipc_nivel_general"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-15T19:13:43.772203+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -155231,7 +155243,7 @@
         "observaciones": 177,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-15T21:04:50.983196+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -155591,7 +155603,7 @@
         "observaciones": 24,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-21T11:17:02.393637+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -155716,15 +155728,15 @@
           ]
         },
         "desestacionalizacion": "no",
-        "ultimaFecha": "2026-12-18",
-        "ultimoValor": 1622.943,
-        "variacionUltimo": 5.2637,
+        "ultimaFecha": "2026-12-21",
+        "ultimoValor": 1627.8935,
+        "variacionUltimo": 4.9505,
         "frescura": "vigente",
-        "observaciones": 1933,
+        "observaciones": 1934,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
-        "vintage": "2026-12-21T11:10:56.210137+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
+        "vintage": "2026-12-21T22:00:59.809029+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
           "1d",
@@ -162479,6 +162491,10 @@
           {
             "fecha": "2026-12-18",
             "valor": 1622.943
+          },
+          {
+            "fecha": "2026-12-21",
+            "valor": 1627.8935
           }
         ]
       },
@@ -162509,7 +162525,7 @@
         "observaciones": 443,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-18T19:08:52.762998+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -162870,15 +162886,15 @@
           ]
         },
         "desestacionalizacion": "no",
-        "ultimaFecha": "2026-12-17",
-        "ultimoValor": 25.375,
-        "variacionUltimo": -0.3125,
+        "ultimaFecha": "2026-12-18",
+        "ultimoValor": 24.5,
+        "variacionUltimo": -0.875,
         "frescura": "vigente",
-        "observaciones": 531,
+        "observaciones": 532,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
-        "vintage": "2026-12-18T20:50:42.623579+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
+        "vintage": "2026-12-21T20:30:40.961351+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
           "1d",
@@ -165009,6 +165025,10 @@
           {
             "fecha": "2026-12-17",
             "valor": 25.375
+          },
+          {
+            "fecha": "2026-12-18",
+            "valor": 24.5
           }
         ]
       },
@@ -165032,15 +165052,15 @@
           ]
         },
         "desestacionalizacion": "no",
-        "ultimaFecha": "2026-12-16",
-        "ultimoValor": 51575276,
-        "variacionUltimo": -931084,
+        "ultimaFecha": "2026-12-17",
+        "ultimoValor": 51129277,
+        "variacionUltimo": -445999,
         "frescura": "vigente",
-        "observaciones": 1931,
+        "observaciones": 1932,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
-        "vintage": "2026-12-21T11:17:12.117409+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
+        "vintage": "2026-12-21T22:04:01.302572+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
           "1d",
@@ -171787,6 +171807,10 @@
           {
             "fecha": "2026-12-16",
             "valor": 51575276
+          },
+          {
+            "fecha": "2026-12-17",
+            "valor": 51129277
           }
         ]
       },
@@ -171817,7 +171841,7 @@
         "observaciones": 131,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-17T17:33:55.247017+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -172185,7 +172209,7 @@
         "observaciones": 117,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-11-25T19:08:37.080147+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -172545,7 +172569,7 @@
         "observaciones": 178,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-09T19:14:37.915102+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -172909,7 +172933,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-09T19:03:16.284064+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173273,7 +173297,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-01T21:03:42.597875+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173448,7 +173472,7 @@
           "de": "ipip_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-01T21:03:42.622737+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173572,7 +173596,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-01T21:03:45.228695+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173744,7 +173768,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-10T19:38:06.718890+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -173923,7 +173947,7 @@
           "de": "ventas_minoristas_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-10T19:38:06.750435+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -174051,7 +174075,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-21T19:54:44.106930+00:00",
+        "generado": "2026-12-21T22:09:05.765753+00:00",
         "vintage": "2026-12-10T19:38:09.077287+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -174202,8 +174226,8 @@
       }
     },
     "sync": {
-      "attemptedAt": "2026-12-21T20:15:37.279165+00:00",
-      "catalogReceivedAt": "2026-12-21T20:15:50.684250+00:00",
+      "attemptedAt": "2026-12-22T02:11:46.437426+00:00",
+      "catalogReceivedAt": "2026-12-22T02:12:08.071924+00:00",
       "addedIds": [],
       "removedIds": [],
       "camePresent": [
@@ -174217,6 +174241,6 @@
       "cameMissing": []
     }
   },
-  "collectionStartedAt": "2026-12-21T20:15:37.279165+00:00",
+  "collectionStartedAt": "2026-12-22T02:11:46.437426+00:00",
   "retainedSeries": []
 }
