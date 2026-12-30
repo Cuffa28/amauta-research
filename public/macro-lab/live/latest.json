@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T00:39:50.178593+00:00",
+  "generatedAt": "2026-12-30T18:27:54.570373+00:00",
   "series": [
     {
       "id": "crianza0",
@@ -10,7 +10,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-30T00:39:18.082758+00:00",
+      "retrievedAt": "2026-12-30T18:27:26.994986+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -355,7 +355,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-30T00:39:18.083013+00:00",
+      "retrievedAt": "2026-12-30T18:27:26.995503+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -700,7 +700,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-30T00:39:18.083135+00:00",
+      "retrievedAt": "2026-12-30T18:27:26.995778+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1045,7 +1045,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-30T00:39:18.083254+00:00",
+      "retrievedAt": "2026-12-30T18:27:26.996066+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1390,7 +1390,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/1",
-      "retrievedAt": "2026-12-30T00:39:22.028051+00:00",
+      "retrievedAt": "2026-12-30T18:27:30.022308+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Reservas internacionales brutas; no netas ni de libre disponibilidad.",
       "points": [
         {
@@ -4359,7 +4359,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78",
-      "retrievedAt": "2026-12-30T00:39:22.603296+00:00",
+      "retrievedAt": "2026-12-30T18:27:30.314726+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Factor de variación de reservas por compra de divisas; conservar fecha de observación y metodología. No equivale a la variación total de reservas ni necesariamente al momento de concertación de la intervención.",
       "points": [
         {
@@ -7324,7 +7324,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27",
-      "retrievedAt": "2026-12-30T00:39:22.928693+00:00",
+      "retrievedAt": "2026-12-30T18:27:30.583431+00:00",
       "note": "IPC publicado por BCRA, variable 27. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -8487,7 +8487,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/28",
-      "retrievedAt": "2026-12-30T00:39:23.253196+00:00",
+      "retrievedAt": "2026-12-30T18:27:30.842412+00:00",
       "note": "IPC publicado por BCRA, variable 28. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -9651,7 +9651,7 @@
       "frequency": "D",
       "official": false,
       "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
-      "retrievedAt": "2026-12-30T00:39:23.947739+00:00",
+      "retrievedAt": "2026-12-30T18:27:31.716944+00:00",
       "note": "Referencia de riesgo país distribuida por ArgentinaDatos, que identifica a Ámbito como fuente. Servicio no oficial; no es una conexión directa al EMBI de J.P. Morgan. No se mezcla con la estimación propia de BondTerminal. Fecha de observación diaria; puede tener rezago. Datos: https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais",
       "points": [
         {
@@ -40753,6 +40753,14 @@
         {
           "date": "2026-12-25",
           "value": 791
+        },
+        {
+          "date": "2026-12-28",
+          "value": 794
+        },
+        {
+          "date": "2026-12-29",
+          "value": 803
         }
       ]
     },
@@ -40765,7 +40773,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipc_nacional?descripcion=ilike.%2Ageneral%2A&region=ilike.%2Anacional%2A&tipo_de_indicador=eq.Indice&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:25.792308+00:00",
+      "retrievedAt": "2026-12-30T18:27:33.000929+00:00",
       "dimensions": {},
       "note": "INDEC · IPC nacional · nivel general. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -41256,7 +41264,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:27.930851+00:00",
+      "retrievedAt": "2026-12-30T18:27:34.318972+00:00",
       "dimensions": {
         "codigo": "0"
       },
@@ -41745,7 +41753,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:27.931409+00:00",
+      "retrievedAt": "2026-12-30T18:27:34.319753+00:00",
       "dimensions": {
         "codigo": "100"
       },
@@ -42234,7 +42242,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:27.931914+00:00",
+      "retrievedAt": "2026-12-30T18:27:34.320514+00:00",
       "dimensions": {
         "codigo": "110"
       },
@@ -42723,7 +42731,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:27.932397+00:00",
+      "retrievedAt": "2026-12-30T18:27:34.321224+00:00",
       "dimensions": {
         "codigo": "120"
       },
@@ -43212,7 +43220,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:27.932894+00:00",
+      "retrievedAt": "2026-12-30T18:27:34.321951+00:00",
       "dimensions": {
         "codigo": "200"
       },
@@ -43701,7 +43709,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+desestacionalizada",
-      "retrievedAt": "2026-12-30T00:39:29.975978+00:00",
+      "retrievedAt": "2026-12-30T18:27:36.264509+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie desestacionalizada"
       },
@@ -44814,7 +44822,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+original",
-      "retrievedAt": "2026-12-30T00:39:29.976849+00:00",
+      "retrievedAt": "2026-12-30T18:27:36.265711+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie original"
       },
@@ -45927,7 +45935,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipi_manufacturero?descripcion=eq.IPI+Manufacturero+-+Nivel+general&tipo_de_indicador=eq.%C3%8Dndice&serie=eq.Serie+desestacionalizada&periodo=gte.201601",
-      "retrievedAt": "2026-12-30T00:39:31.504469+00:00",
+      "retrievedAt": "2026-12-30T18:27:37.367240+00:00",
       "dimensions": {},
       "note": "INDEC · Industria · desestacionalizada. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -46462,7 +46470,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.A",
-      "retrievedAt": "2026-12-30T00:39:35.605954+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.823461+00:00",
       "dimensions": {
         "codigo": "A"
       },
@@ -46951,7 +46959,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.B",
-      "retrievedAt": "2026-12-30T00:39:35.607256+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.825230+00:00",
       "dimensions": {
         "codigo": "B"
       },
@@ -47440,7 +47448,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.C",
-      "retrievedAt": "2026-12-30T00:39:35.608499+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.826970+00:00",
       "dimensions": {
         "codigo": "C"
       },
@@ -47929,7 +47937,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.D",
-      "retrievedAt": "2026-12-30T00:39:35.609742+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.828642+00:00",
       "dimensions": {
         "codigo": "D"
       },
@@ -48418,7 +48426,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.E",
-      "retrievedAt": "2026-12-30T00:39:35.610996+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.830360+00:00",
       "dimensions": {
         "codigo": "E"
       },
@@ -48907,7 +48915,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.F",
-      "retrievedAt": "2026-12-30T00:39:35.612234+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.832039+00:00",
       "dimensions": {
         "codigo": "F"
       },
@@ -49396,7 +49404,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.G",
-      "retrievedAt": "2026-12-30T00:39:35.613474+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.833783+00:00",
       "dimensions": {
         "codigo": "G"
       },
@@ -49885,7 +49893,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.H",
-      "retrievedAt": "2026-12-30T00:39:35.614714+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.835493+00:00",
       "dimensions": {
         "codigo": "H"
       },
@@ -50374,7 +50382,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.I",
-      "retrievedAt": "2026-12-30T00:39:35.615935+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.837203+00:00",
       "dimensions": {
         "codigo": "I"
       },
@@ -50863,7 +50871,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.J",
-      "retrievedAt": "2026-12-30T00:39:35.617183+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.838926+00:00",
       "dimensions": {
         "codigo": "J"
       },
@@ -51352,7 +51360,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.K",
-      "retrievedAt": "2026-12-30T00:39:35.618411+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.840645+00:00",
       "dimensions": {
         "codigo": "K"
       },
@@ -51841,7 +51849,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.L",
-      "retrievedAt": "2026-12-30T00:39:35.619643+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.842334+00:00",
       "dimensions": {
         "codigo": "L"
       },
@@ -52330,7 +52338,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.M",
-      "retrievedAt": "2026-12-30T00:39:35.620884+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.844046+00:00",
       "dimensions": {
         "codigo": "M"
       },
@@ -52819,7 +52827,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.N",
-      "retrievedAt": "2026-12-30T00:39:35.622108+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.845731+00:00",
       "dimensions": {
         "codigo": "N"
       },
@@ -53308,7 +53316,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.O",
-      "retrievedAt": "2026-12-30T00:39:35.623371+00:00",
+      "retrievedAt": "2026-12-30T18:27:40.847407+00:00",
       "dimensions": {
         "codigo": "O"
       },
@@ -53797,7 +53805,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA&tipo_de_indicador=eq.CBA&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.418049+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.309617+00:00",
       "dimensions": {
         "codigo": "CBA",
         "tipo_de_indicador": "CBA"
@@ -54291,7 +54299,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT&tipo_de_indicador=eq.CBT&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.418537+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.310256+00:00",
       "dimensions": {
         "codigo": "CBT",
         "tipo_de_indicador": "CBT"
@@ -54785,7 +54793,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.418995+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.310860+00:00",
       "dimensions": {
         "codigo": "CBA H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55279,7 +55287,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.420027+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.312262+00:00",
       "dimensions": {
         "codigo": "CBT H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55774,7 +55782,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.420321+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.312819+00:00",
       "inputs": [
         "salarios",
         "ipc"
@@ -56266,7 +56274,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.420374+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.312947+00:00",
       "inputs": [
         "salarios_reg",
         "ipc"
@@ -56758,7 +56766,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.420428+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.313070+00:00",
       "inputs": [
         "salarios_priv",
         "ipc"
@@ -57250,7 +57258,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.420477+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.313191+00:00",
       "inputs": [
         "salarios_pub",
         "ipc"
@@ -57742,7 +57750,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-30T00:39:37.420518+00:00",
+      "retrievedAt": "2026-12-30T18:27:42.313325+00:00",
       "inputs": [
         "salarios_no_reg",
         "ipc"
@@ -58232,7 +58240,7 @@
       "unit": "Pesos argentinos por dólar estadounidense",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/5",
-      "retrievedAt": "2026-12-30T00:39:23.705486+00:00",
+      "retrievedAt": "2026-12-30T18:27:31.543460+00:00",
       "note": "Tipo de cambio mayorista de referencia del BCRA (Comunicación A 3500), pesos por dólar. Fecha de observación diaria. Fuente: API Monetarias v4 del BCRA, variable 5.",
       "points": [
         {
@@ -67952,7 +67960,7 @@
   "expectations": {
     "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/rem/ultimo",
     "provider": "BCRA REM vía ArgentinaDatos",
-    "retrievedAt": "2026-12-30T00:39:37.618836+00:00",
+    "retrievedAt": "2026-12-30T18:27:42.666391+00:00",
     "rows": [
       {
         "informe": "2026-10",
@@ -71392,11 +71400,11 @@
   "monitor": {
     "provider": "Monitor Argy",
     "sourceUrl": "https://monitorargy.com",
-    "retrievedAt": "2026-12-30T00:39:37.618859+00:00",
+    "retrievedAt": "2026-12-30T18:27:42.666421+00:00",
     "attribution": "Monitor Argy (monitorargy.com), con datos de los organismos indicados en cada serie. Cálculos propios de Monitor Argy: CC BY 4.0.",
     "errors": [],
     "catalog": {
-      "generado": "2026-12-29T22:09:14.797054+00:00",
+      "generado": "2026-12-30T15:33:27.633467+00:00",
       "paneles": [
         {
           "id": "precios",
@@ -71758,7 +71766,7 @@
             "web": "https://www.bna.com.ar/Personas"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
+          "ultimaFecha": "2026-12-29",
           "ultimoValor": 1655,
           "variacionUltimo": 0,
           "frescura": "vigente",
@@ -71777,11 +71785,11 @@
             "web": "https://www.bna.com.ar/Personas"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
+          "ultimaFecha": "2026-12-29",
           "ultimoValor": 1.533742,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 2085
+          "observaciones": 2063
         },
         {
           "id": "tc_bna_interanual",
@@ -71796,7 +71804,7 @@
             "web": "https://www.bna.com.ar/Personas"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
+          "ultimaFecha": "2026-12-29",
           "ultimoValor": 12.20339,
           "variacionUltimo": 0,
           "frescura": "vigente",
@@ -71815,9 +71823,9 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 1652,
-          "variacionUltimo": -12.79,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 1652.7,
+          "variacionUltimo": 0.7,
           "frescura": "vigente",
           "observaciones": 2086
         },
@@ -71834,11 +71842,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": -0.982978,
-          "variacionUltimo": -0.766603,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": -0.941021,
+          "variacionUltimo": 0.041956,
           "frescura": "vigente",
-          "observaciones": 2085
+          "observaciones": 2063
         },
         {
           "id": "tc_mep_interanual",
@@ -71853,9 +71861,9 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 10.02331,
-          "variacionUltimo": -0.851815,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 10.06993,
+          "variacionUltimo": 0.04662,
           "frescura": "vigente",
           "observaciones": 1825
         },
@@ -71872,11 +71880,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 1743.5,
-          "variacionUltimo": -7.8,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 1741.1,
+          "variacionUltimo": -2.4,
           "frescura": "vigente",
-          "observaciones": 3649
+          "observaciones": 3650
         },
         {
           "id": "tc_ccl_en_el_mes",
@@ -71891,11 +71899,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": -0.519229,
-          "variacionUltimo": -0.445053,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": -0.656168,
+          "variacionUltimo": -0.136939,
           "frescura": "vigente",
-          "observaciones": 3627
+          "observaciones": 3628
         },
         {
           "id": "tc_ccl_interanual",
@@ -71910,11 +71918,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 14.297889,
-          "variacionUltimo": -0.526396,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 13.991096,
+          "variacionUltimo": -0.306793,
           "frescura": "vigente",
-          "observaciones": 3388
+          "observaciones": 3389
         },
         {
           "id": "tc_blue",
@@ -71929,11 +71937,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
+          "ultimaFecha": "2026-12-29",
           "ultimoValor": 1720,
-          "variacionUltimo": 15,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 4171
+          "observaciones": 4172
         },
         {
           "id": "tc_blue_en_el_mes",
@@ -71948,11 +71956,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
+          "ultimaFecha": "2026-12-29",
           "ultimoValor": 2.380952,
-          "variacionUltimo": 0.892857,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 4150
+          "observaciones": 4151
         },
         {
           "id": "tc_blue_interanual",
@@ -71967,11 +71975,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
+          "ultimaFecha": "2026-12-29",
           "ultimoValor": 12.418301,
-          "variacionUltimo": -0.870736,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 3910
+          "observaciones": 3911
         },
         {
           "id": "brecha_blue",
@@ -71986,11 +71994,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 5.521731,
-          "variacionUltimo": 0.915864,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 5.523298,
+          "variacionUltimo": 0.001567,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1936
         },
         {
           "id": "brecha_ccl",
@@ -72005,11 +72013,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 6.963453,
-          "variacionUltimo": -0.483031,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 6.817799,
+          "variacionUltimo": -0.145654,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1936
         },
         {
           "id": "brecha_mep",
@@ -72024,11 +72032,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 1.349942,
-          "variacionUltimo": -0.788944,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 1.394392,
+          "variacionUltimo": 0.04445,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1936
         },
         {
           "id": "brecha_ccl_mep",
@@ -72043,9 +72051,9 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 5.538741,
-          "variacionUltimo": 0.34229,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 5.348823,
+          "variacionUltimo": -0.189918,
           "frescura": "vigente",
           "observaciones": 2086
         },
@@ -72351,7 +72359,7 @@
           "ultimoValor": 78.59,
           "variacionUltimo": -1.39,
           "frescura": "vigente",
-          "observaciones": 69
+          "observaciones": 68
         },
         {
           "id": "tasa_hipotecarios_uva",
@@ -72370,7 +72378,7 @@
           "ultimoValor": 6.79,
           "variacionUltimo": 0.14,
           "frescura": "vigente",
-          "observaciones": 96
+          "observaciones": 95
         },
         {
           "id": "tasa_adelantos",
@@ -72408,7 +72416,7 @@
           "ultimoValor": 30.71,
           "variacionUltimo": -0.24,
           "frescura": "vigente",
-          "observaciones": 96
+          "observaciones": 95
         },
         {
           "id": "tasa_prendarios",
@@ -72427,7 +72435,7 @@
           "ultimoValor": 18.2,
           "variacionUltimo": 0.6,
           "frescura": "vigente",
-          "observaciones": 96
+          "observaciones": 95
         },
         {
           "id": "tasa_hipotecarios_fija",
@@ -72446,7 +72454,7 @@
           "ultimoValor": 31.8,
           "variacionUltimo": 0.29,
           "frescura": "vigente",
-          "observaciones": 96
+          "observaciones": 95
         },
         {
           "id": "riesgo_pais",
@@ -72461,11 +72469,11 @@
             "web": "https://argentinadatos.com/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-25",
-          "ultimoValor": 791,
-          "variacionUltimo": 0,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 803,
+          "variacionUltimo": 9,
           "frescura": "vigente",
-          "observaciones": 7134
+          "observaciones": 7136
         },
         {
           "id": "emae",
@@ -74513,11 +74521,11 @@
             "web": "https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-10-01",
-          "ultimoValor": 21.8,
-          "variacionUltimo": 0.75,
-          "frescura": "demorado",
-          "observaciones": 125
+          "ultimaFecha": "2026-11-01",
+          "ultimoValor": 23.5,
+          "variacionUltimo": 1.7,
+          "frescura": "vigente",
+          "observaciones": 126
         },
         {
           "id": "rem_ipc_nucleo_proximo_mes",
@@ -78029,8 +78037,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 75.306354,
-          "variacionUltimo": 101.128627,
+          "ultimoValor": 75.1683,
+          "variacionUltimo": 100.990574,
           "frescura": "vigente",
           "observaciones": 274
         },
@@ -78086,8 +78094,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": -5.323588,
-          "variacionUltimo": -11.593633,
+          "ultimoValor": -5.322586,
+          "variacionUltimo": -11.592631,
           "frescura": "vigente",
           "observaciones": 274
         },
@@ -78105,8 +78113,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 2326.5354,
-          "variacionUltimo": 607.8605,
+          "ultimoValor": 2326.5353,
+          "variacionUltimo": 607.8603,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -78695,7 +78703,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
           "ultimoValor": -483.4942,
-          "variacionUltimo": 41.2606,
+          "variacionUltimo": 41.2605,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -78713,8 +78721,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 17.4033,
-          "variacionUltimo": 2.6557,
+          "ultimoValor": 17.4034,
+          "variacionUltimo": 2.6558,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -78789,8 +78797,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 500.8975,
-          "variacionUltimo": -38.6049,
+          "ultimoValor": 500.8976,
+          "variacionUltimo": -38.6047,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -78923,7 +78931,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
           "ultimoValor": 12.5081,
-          "variacionUltimo": -10.0465,
+          "variacionUltimo": -10.0466,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -78980,7 +78988,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
           "ultimoValor": -1883.2658,
-          "variacionUltimo": -360.3829,
+          "variacionUltimo": -360.383,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -79037,7 +79045,7 @@
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
           "ultimoValor": -313.7391,
-          "variacionUltimo": -229.0764,
+          "variacionUltimo": -229.0765,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -79055,8 +79063,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": -342.8871,
-          "variacionUltimo": -378.7692,
+          "ultimoValor": -342.8872,
+          "variacionUltimo": -378.7694,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -79074,8 +79082,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 276.7605,
-          "variacionUltimo": 82.3899,
+          "ultimoValor": 276.7604,
+          "variacionUltimo": 82.3897,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -79245,8 +79253,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 4019.5321,
-          "variacionUltimo": -54.5694,
+          "ultimoValor": 4019.532,
+          "variacionUltimo": -54.5695,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -79340,8 +79348,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-10-01",
-          "ultimoValor": 2067.711,
-          "variacionUltimo": -614.9961,
+          "ultimoValor": 2067.7109,
+          "variacionUltimo": -614.9963,
           "frescura": "vigente",
           "observaciones": 286
         },
@@ -79586,11 +79594,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 1520.8749,
-          "variacionUltimo": 714.5686,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 2200.0355,
+          "variacionUltimo": 679.1606,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_bienes",
@@ -79605,11 +79613,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 3317.3628,
-          "variacionUltimo": 140.9421,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 3703.995,
+          "variacionUltimo": 386.6322,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_pagos_impo",
@@ -79624,11 +79632,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 6216.8062,
-          "variacionUltimo": 598.3224,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 5743.7742,
+          "variacionUltimo": -473.032,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_servicios",
@@ -79643,11 +79651,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -1061.0044,
-          "variacionUltimo": -348.786,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -883.5144,
+          "variacionUltimo": 177.49,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_servicios_egresos",
@@ -79662,11 +79670,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 2340.5642,
-          "variacionUltimo": 375.7375,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 2225.0885,
+          "variacionUltimo": -115.4757,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_ingreso_primario",
@@ -79681,11 +79689,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -721.9548,
-          "variacionUltimo": 928.6106,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -609.2941,
+          "variacionUltimo": 112.6607,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses",
@@ -79700,11 +79708,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -516.7017,
-          "variacionUltimo": 658.7,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -395.4048,
+          "variacionUltimo": 121.2969,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses_ingresos",
@@ -79719,11 +79727,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 60.1177,
-          "variacionUltimo": -27.3573,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 114.3641,
+          "variacionUltimo": 54.2464,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses_egresos",
@@ -79738,11 +79746,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 576.8194,
-          "variacionUltimo": -686.0573,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 509.7689,
+          "variacionUltimo": -67.0505,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses_fmi",
@@ -79757,11 +79765,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
+          "ultimaFecha": "2026-10-01",
           "ultimoValor": 0,
-          "variacionUltimo": -808.4,
-          "frescura": "demorado",
-          "observaciones": 285
+          "variacionUltimo": 0,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses_organismos",
@@ -79776,11 +79784,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 212.9,
-          "variacionUltimo": 151,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 203.6,
+          "variacionUltimo": -9.3,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses_otros",
@@ -79795,11 +79803,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 325.9194,
-          "variacionUltimo": -66.6573,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 276.2689,
+          "variacionUltimo": -49.6505,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_intereses_gobierno",
@@ -79814,11 +79822,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 38,
-          "variacionUltimo": 38,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 29.9,
+          "variacionUltimo": -8.1,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_utilidades",
@@ -79833,11 +79841,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -205.2531,
-          "variacionUltimo": 269.9106,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -213.8893,
+          "variacionUltimo": -8.6362,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_utilidades_ingresos",
@@ -79852,11 +79860,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 8.3299,
-          "variacionUltimo": 0.7124,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 10.7393,
+          "variacionUltimo": 2.4094,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_utilidades_egresos",
@@ -79871,11 +79879,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 213.583,
-          "variacionUltimo": -269.1982,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 224.6286,
+          "variacionUltimo": 11.0456,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_cuenta_financiera",
@@ -79890,11 +79898,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -3184.9912,
-          "variacionUltimo": -2123.7143,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 535.5564,
+          "variacionUltimo": 3720.5476,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_inversion_directa",
@@ -79909,11 +79917,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 132.0148,
-          "variacionUltimo": 727.5709,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -318.957,
+          "variacionUltimo": -450.9718,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_inversion_directa_ingresos",
@@ -79928,11 +79936,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 132.0408,
-          "variacionUltimo": 50.4537,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 116.3372,
+          "variacionUltimo": -15.7036,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_inversion_directa_egresos",
@@ -79947,11 +79955,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 0.026,
-          "variacionUltimo": -677.1172,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 435.2942,
+          "variacionUltimo": 435.2682,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_inversion_portafolio",
@@ -79966,11 +79974,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -96.1326,
-          "variacionUltimo": -80.5724,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -23.9301,
+          "variacionUltimo": 72.2025,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_prestamos",
@@ -79985,11 +79993,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 1248.3837,
-          "variacionUltimo": -48.583,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 1866.0508,
+          "variacionUltimo": 617.6671,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_prestamos_ingresos",
@@ -80004,11 +80012,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 3903.6848,
-          "variacionUltimo": -510.0153,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 3930.1001,
+          "variacionUltimo": 26.4153,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_prestamos_egresos",
@@ -80023,11 +80031,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 2655.3011,
-          "variacionUltimo": -461.4323,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 2064.0493,
+          "variacionUltimo": -591.2518,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fmi",
@@ -80042,11 +80050,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -794.2,
-          "variacionUltimo": -794.2,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 0,
+          "variacionUltimo": 794.2,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fmi_desembolsos",
@@ -80061,11 +80069,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
+          "ultimaFecha": "2026-10-01",
           "ultimoValor": 0,
           "variacionUltimo": 0,
-          "frescura": "demorado",
-          "observaciones": 285
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fmi_pagos",
@@ -80080,11 +80088,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 794.2,
-          "variacionUltimo": 794.2,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 0,
+          "variacionUltimo": -794.2,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_organismos",
@@ -80099,11 +80107,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -388.6262,
-          "variacionUltimo": -336.2277,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 91.6125,
+          "variacionUltimo": 480.2387,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_organismos_ingresos",
@@ -80118,11 +80126,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 214.6798,
-          "variacionUltimo": -157.0151,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 177.8727,
+          "variacionUltimo": -36.8071,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_organismos_egresos",
@@ -80137,11 +80145,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 603.306,
-          "variacionUltimo": 179.2126,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 86.2602,
+          "variacionUltimo": -517.0458,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fae_privado",
@@ -80156,11 +80164,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -2537.5031,
-          "variacionUltimo": 139.9789,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -3070.3343,
+          "variacionUltimo": -532.8312,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fae_privado_ventas",
@@ -80175,11 +80183,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 1014.7765,
-          "variacionUltimo": 161.0829,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 992.013,
+          "variacionUltimo": -22.7635,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fae_privado_compras",
@@ -80194,11 +80202,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 3552.2796,
-          "variacionUltimo": 21.104,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 4062.3473,
+          "variacionUltimo": 510.0677,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fae_financiero",
@@ -80213,11 +80221,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -1303.7307,
-          "variacionUltimo": -922.9963,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 1941.5627,
+          "variacionUltimo": 3245.2934,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_fae_publico",
@@ -80232,11 +80240,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -19.8646,
-          "variacionUltimo": -339.9778,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -8.41,
+          "variacionUltimo": 11.4546,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_titulos_valores",
@@ -80251,11 +80259,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -252.8672,
-          "variacionUltimo": -189.6775,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -150.6786,
+          "variacionUltimo": 102.1886,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_sector_publico_otras",
@@ -80270,11 +80278,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -97.4,
-          "variacionUltimo": -159.69,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -4.6,
+          "variacionUltimo": 92.8,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_otros_movimientos",
@@ -80289,11 +80297,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 1009.5974,
-          "variacionUltimo": 572.5481,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 526.9795,
+          "variacionUltimo": -482.6179,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_reservas_transacciones",
@@ -80308,11 +80316,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -1641.5617,
-          "variacionUltimo": -1391.7692,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 2748.1,
+          "variacionUltimo": 4389.6617,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_reservas_contable",
@@ -80327,11 +80335,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -2167.0101,
-          "variacionUltimo": -2826.5559,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 2473.7,
+          "variacionUltimo": 4640.7102,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_reservas_valuacion",
@@ -80346,11 +80354,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": -525.4484,
-          "variacionUltimo": -1434.7867,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": -274.4,
+          "variacionUltimo": 251.0485,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "bcam_tarjetas_exterior",
@@ -80365,11 +80373,11 @@
             "web": "https://www.bcra.gob.ar/estadisticas-estandarizadas-sobre-la-evolucion-del-mercado-de-cambios/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-09-01",
-          "ultimoValor": 190.2354,
-          "variacionUltimo": -18.2257,
-          "frescura": "demorado",
-          "observaciones": 285
+          "ultimaFecha": "2026-10-01",
+          "ultimoValor": 218.5246,
+          "variacionUltimo": 28.2892,
+          "frescura": "vigente",
+          "observaciones": 286
         },
         {
           "id": "ipmp",
@@ -83405,11 +83413,11 @@
             "web": "https://www.utdt.edu/ver_contenido.php?id_contenido=1351&id_item_menu=2970"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-11-01",
-          "ultimoValor": 2.035244,
-          "variacionUltimo": 0.080738,
+          "ultimaFecha": "2026-12-01",
+          "ultimoValor": 1.94,
+          "variacionUltimo": -0.095244,
           "frescura": "vigente",
-          "observaciones": 301
+          "observaciones": 302
         },
         {
           "id": "confianza_gobierno_mensual",
@@ -83424,11 +83432,11 @@
             "web": "https://www.utdt.edu/ver_contenido.php?id_contenido=1351&id_item_menu=2970"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-11-01",
-          "ultimoValor": 4.130846,
-          "variacionUltimo": 3.226544,
+          "ultimaFecha": "2026-12-01",
+          "ultimoValor": -4.679726,
+          "variacionUltimo": -8.810573,
           "frescura": "vigente",
-          "observaciones": 300
+          "observaciones": 301
         },
         {
           "id": "indice_lider",
@@ -83443,11 +83451,11 @@
             "web": "https://www.utdt.edu/ver_contenido.php?id_contenido=27169&id_item_menu=44671"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-10-01",
-          "ultimoValor": 123.102208,
-          "variacionUltimo": -0.29106,
+          "ultimaFecha": "2026-11-01",
+          "ultimoValor": 117.680781,
+          "variacionUltimo": -3.213292,
           "frescura": "vigente",
-          "observaciones": 406
+          "observaciones": 407
         },
         {
           "id": "indice_lider_interanual",
@@ -83462,11 +83470,11 @@
             "web": "https://www.utdt.edu/ver_contenido.php?id_contenido=27169&id_item_menu=44671"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-10-01",
-          "ultimoValor": -4.556374,
-          "variacionUltimo": -6.040578,
+          "ultimaFecha": "2026-11-01",
+          "ultimoValor": -5.88535,
+          "variacionUltimo": 0.187121,
           "frescura": "vigente",
-          "observaciones": 394
+          "observaciones": 395
         },
         {
           "id": "indice_lider_mensual",
@@ -83481,11 +83489,11 @@
             "web": "https://www.utdt.edu/ver_contenido.php?id_contenido=27169&id_item_menu=44671"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-10-01",
-          "ultimoValor": -0.23588,
-          "variacionUltimo": -0.383352,
+          "ultimaFecha": "2026-11-01",
+          "ultimoValor": -2.65794,
+          "variacionUltimo": -1.632666,
           "frescura": "vigente",
-          "observaciones": 405
+          "observaciones": 406
         },
         {
           "id": "exportaciones_desest",
@@ -90511,11 +90519,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-28",
-          "ultimoValor": 1743.5,
-          "variacionUltimo": -7.8,
+          "ultimaFecha": "2026-12-29",
+          "ultimoValor": 1741.1,
+          "variacionUltimo": -2.4,
           "frescura": "vigente",
-          "observaciones": 4171
+          "observaciones": 4172
         },
         {
           "id": "tc_financiero_fin_de_mes",
@@ -90531,8 +90539,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-12-01",
-          "ultimoValor": 1743.5,
-          "variacionUltimo": -9.1,
+          "ultimoValor": 1741.1,
+          "variacionUltimo": -11.5,
           "frescura": "vigente",
           "observaciones": 192
         },
@@ -90550,8 +90558,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-01-01",
-          "ultimoValor": 1743.5,
-          "variacionUltimo": 220.2,
+          "ultimoValor": 1741.1,
+          "variacionUltimo": 217.8,
           "frescura": "vigente",
           "observaciones": 16
         },
@@ -90588,8 +90596,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-01-01",
-          "ultimoValor": 135.0305,
-          "variacionUltimo": 71.1472,
+          "ultimoValor": 132.6305,
+          "variacionUltimo": 68.7472,
           "frescura": "vigente",
           "observaciones": 16
         },
@@ -90702,8 +90710,8 @@
           },
           "desestacionalizacion": "no",
           "ultimaFecha": "2026-01-01",
-          "ultimoValor": 660257.285545,
-          "variacionUltimo": 170720.196478,
+          "ultimoValor": 648522.029545,
+          "variacionUltimo": 158984.940478,
           "frescura": "vigente",
           "observaciones": 16
         },
@@ -93826,8 +93834,8 @@
       ]
     },
     "calendar": {
-      "generado": "2026-12-29T22:09:14.797054+00:00",
-      "indecConsultado": "2026-12-29T22:08:20.202905+00:00",
+      "generado": "2026-12-30T15:33:27.633467+00:00",
+      "indecConsultado": "2026-12-30T15:32:44.426477+00:00",
       "series": {
         "ipc_nivel_general": {
           "metodo": "oficial",
@@ -104396,853 +104404,6 @@
           "url": "https://www.indec.gob.ar/uploads/informesdeprensa/super_12_26020AB6A3C5.pdf"
         },
         {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "base_monetaria",
-            "base_monetaria_prom",
-            "base_monetaria_prom_var_mensual"
-          ],
-          "titulo": "Base monetaria",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_activo_total"
-          ],
-          "titulo": "Balance del BCRA: activo total",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_adelantos"
-          ],
-          "titulo": "Balance del BCRA: adelantos transitorios al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_aportes_organismos"
-          ],
-          "titulo": "Balance del BCRA: aportes a organismos internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_base_monetaria"
-          ],
-          "titulo": "Balance del BCRA: base monetaria",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_depositos_gobierno"
-          ],
-          "titulo": "Balance del BCRA: depósitos del gobierno",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_encajes_usd"
-          ],
-          "titulo": "Balance del BCRA: encajes en dólares",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_letras_intransferibles"
-          ],
-          "titulo": "Balance del BCRA: Letras Intransferibles del Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_otros_activos"
-          ],
-          "titulo": "Balance del BCRA: otros activos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_otros_pasivos"
-          ],
-          "titulo": "Balance del BCRA: otros pasivos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_pases_activos"
-          ],
-          "titulo": "Balance del BCRA: pases activos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_pases_pasivos"
-          ],
-          "titulo": "Balance del BCRA: pases pasivos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_patrimonio_neto"
-          ],
-          "titulo": "Balance del BCRA: patrimonio neto",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_reservas"
-          ],
-          "titulo": "Balance del BCRA: reservas internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_tipo_cambio"
-          ],
-          "titulo": "Balance del BCRA: tipo de cambio del balance",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_titulos_bcra"
-          ],
-          "titulo": "Balance del BCRA: Títulos del BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_bal_titulos_publicos_total",
-            "bcra_bal_titulos_publicos"
-          ],
-          "titulo": "Balance del BCRA: títulos públicos (con las Letras Intransferibles)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_lebac_pesos",
-            "pasivos_remunerados_bcra",
-            "pasivos_remunerados_bcra_pesos_usd",
-            "pasivos_remunerados_bcra_usd",
-            "pasivos_remunerados_bcra_usd_mensual",
-            "pasivos_bcra_ars",
-            "pasivos_bcra_pbi",
-            "pasivos_bcra_pbi_dif_mensual",
-            "pasivos_bcra_pbi_dif_interanual"
-          ],
-          "titulo": "LEBAC, NOBAC y letras del BCRA en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_leliq"
-          ],
-          "titulo": "LELIQ y NOTALIQ",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_letras_usd",
-            "bcra_letras_usd_fin_de_mes",
-            "bcra_letras_usd_anual",
-            "bcra_letras_usd_brecha_ars_anual"
-          ],
-          "titulo": "LEBAC en dólares, LEDIV y BOPREAL",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_nocom"
-          ],
-          "titulo": "NOCOM",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_pases_pasivos"
-          ],
-          "titulo": "Pases pasivos del BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bcra_repo_saldo"
-          ],
-          "titulo": "Operaciones de corto plazo del BCRA (REPO)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_circulante_publico",
-            "m2_privado",
-            "depositos_vista_remunerados_empresas",
-            "m3_privado",
-            "plazo_fijo_y_otros_privados",
-            "m2_privado_prom",
-            "m2_privado_prom_var_mensual",
-            "m3_privado_prom",
-            "m3_privado_prom_var_mensual"
-          ],
-          "titulo": "Circulante en poder del público",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_cuenta_corriente_bcra"
-          ],
-          "titulo": "Cuenta corriente de los bancos en el BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_efectivo_entidades"
-          ],
-          "titulo": "Efectivo en entidades financieras",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_adelantos"
-          ],
-          "titulo": "Base monetaria, factor: adelantos transitorios al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_compras_privado"
-          ],
-          "titulo": "Base monetaria, factor: compras de divisas al sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_compras_tesoro"
-          ],
-          "titulo": "Base monetaria, factor: compras de divisas al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_intereses"
-          ],
-          "titulo": "Base monetaria, factor: intereses, primas y remuneración de cuentas corrientes",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_lebac"
-          ],
-          "titulo": "Base monetaria, factor: LEBAC y NOBAC",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_lefi"
-          ],
-          "titulo": "Base monetaria, factor: LEFI",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_leliq"
-          ],
-          "titulo": "Base monetaria, factor: LELIQ y NOTALIQ",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_otros"
-          ],
-          "titulo": "Base monetaria, factor: otros factores",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_pases"
-          ],
-          "titulo": "Base monetaria, factor: pases",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_redescuentos"
-          ],
-          "titulo": "Base monetaria, factor: redescuentos y adelantos a bancos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_resto_tesoro"
-          ],
-          "titulo": "Base monetaria, factor: resto de operaciones con el Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_total",
-            "base_monetaria_var_usd"
-          ],
-          "titulo": "Variación diaria de la base monetaria",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "bm_factor_utilidades"
-          ],
-          "titulo": "Base monetaria, factor: transferencia de utilidades al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "depositos_ca_privados"
-          ],
-          "titulo": "Depósitos en caja de ahorros del sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "depositos_cc_privados"
-          ],
-          "titulo": "Depósitos en cuenta corriente del sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "depositos_privados_pesos_m",
-            "depositos_privados_pesos"
-          ],
-          "titulo": "Depósitos en pesos del sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "itcrm",
-            "itcrm_en_el_mes",
-            "itcrm_interanual",
-            "itcrm_var_anio",
-            "itcrm_presidencias"
-          ],
-          "titulo": "Tipo de cambio real multilateral",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "m2_privado_transaccional",
-            "depositos_vista_no_remunerados",
-            "m2_privado_transaccional_prom",
-            "m2_privado_transaccional_prom_var_mensual"
-          ],
-          "titulo": "M2 privado transaccional",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "m2_total",
-            "depositos_vista_publicos"
-          ],
-          "titulo": "M2",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_adelantos",
-            "prestamos_comerciales",
-            "prestamos_comerciales_m",
-            "prestamos_comerciales_real",
-            "prestamos_comerciales_real_interanual",
-            "prestamos_comerciales_real_desest",
-            "prestamos_comerciales_real_desest_mensual",
-            "prestamos_adelantos_m",
-            "prestamos_adelantos_real",
-            "prestamos_adelantos_real_interanual",
-            "prestamos_adelantos_peso"
-          ],
-          "titulo": "Préstamos en adelantos en cuenta",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_documentos",
-            "prestamos_documentos_m",
-            "prestamos_documentos_real",
-            "prestamos_documentos_real_interanual",
-            "prestamos_documentos_peso"
-          ],
-          "titulo": "Préstamos en documentos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_hipotecarios",
-            "prestamos_hipotecarios_m",
-            "prestamos_hipotecarios_real",
-            "prestamos_hipotecarios_real_mensual",
-            "prestamos_hipotecarios_real_interanual",
-            "prestamos_hipotecarios_peso"
-          ],
-          "titulo": "Préstamos hipotecarios en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_personales",
-            "prestamos_personales_m",
-            "prestamos_personales_real",
-            "prestamos_personales_real_interanual",
-            "prestamos_personales_peso"
-          ],
-          "titulo": "Préstamos personales en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_prendarios",
-            "prestamos_prendarios_m",
-            "prestamos_prendarios_real",
-            "prestamos_prendarios_real_interanual",
-            "prestamos_prendarios_peso"
-          ],
-          "titulo": "Préstamos prendarios en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_privados_pesos",
-            "prestamos_privados_pesos_m",
-            "prestamos_privados_pesos_real",
-            "prestamos_privados_pesos_real_interanual",
-            "prestamos_privados_pesos_usd_m",
-            "prestamos_total_usd_m",
-            "prestamos_total_usd_mensual",
-            "prestamos_depositos"
-          ],
-          "titulo": "Préstamos al sector privado en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_privados_usd",
-            "prestamos_privados_usd_m",
-            "prestamos_privados_usd_mensual",
-            "prestamos_privados_usd_interanual"
-          ],
-          "titulo": "Préstamos al sector privado en dólares",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "prestamos_tarjetas",
-            "prestamos_tarjetas_m",
-            "prestamos_tarjetas_real",
-            "prestamos_tarjetas_real_interanual",
-            "prestamos_tarjetas_real_desest",
-            "prestamos_tarjetas_real_desest_mensual",
-            "prestamos_tarjetas_peso"
-          ],
-          "titulo": "Préstamos con tarjeta de crédito en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas"
-          ],
-          "titulo": "Reservas internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas_compras_divisas"
-          ],
-          "titulo": "Compras de dólares del BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas_fac_efectivo_minimo"
-          ],
-          "titulo": "Reservas, factor: efectivo mínimo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas_fac_organismos"
-          ],
-          "titulo": "Reservas, factor: organismos internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas_fac_otros"
-          ],
-          "titulo": "Reservas, factor: otros",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas_fac_sector_publico"
-          ],
-          "titulo": "Reservas, factor: otras operaciones del sector público",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "reservas_var_diaria",
-            "credito_interno_aporte_reservas"
-          ],
-          "titulo": "Variación diaria de las reservas",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "riesgo_pais"
-          ],
-          "titulo": "Riesgo país",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tasa_adelantos"
-          ],
-          "titulo": "Tasa de adelantos en cuenta corriente",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tasa_badlar",
-            "tasa_badlar_real_ex_ante",
-            "tasa_badlar_real_ex_post"
-          ],
-          "titulo": "Tasa BADLAR (bancos privados)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tasa_personales",
-            "tasa_personales_real_ex_ante"
-          ],
-          "titulo": "Tasa de préstamos personales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tasa_plazo_fijo",
-            "tasa_plazo_fijo_real_ex_ante",
-            "tasa_plazo_fijo_real_ex_post"
-          ],
-          "titulo": "Tasa de plazo fijo a 30 días",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tasa_tamar",
-            "tasa_tamar_real_ex_ante",
-            "tasa_tamar_real_ex_post"
-          ],
-          "titulo": "Tasa TAMAR (bancos privados)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_blue",
-            "tc_blue_en_el_mes",
-            "tc_blue_interanual",
-            "brecha_blue"
-          ],
-          "titulo": "Dólar blue",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_bna",
-            "tc_bna_en_el_mes",
-            "tc_bna_interanual"
-          ],
-          "titulo": "Dólar BNA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_ccl",
-            "tc_ccl_en_el_mes",
-            "tc_ccl_interanual",
-            "brecha_ccl",
-            "brecha_ccl_mep",
-            "tc_financiero",
-            "tc_financiero_fin_de_mes",
-            "tc_financiero_anual",
-            "brecha_cambiaria_anual"
-          ],
-          "titulo": "Dólar contado con liquidación",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_mayorista",
-            "tc_mayorista_en_el_mes",
-            "tc_mayorista_interanual"
-          ],
-          "titulo": "Tipo de cambio mayorista",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_mayorista_promedio_mensual",
-            "tc_mayorista_promedio_trimestral",
-            "tc_mayorista_historico",
-            "tc_mayorista_fin_de_mes",
-            "tc_mayorista_anual"
-          ],
-          "titulo": "Tipo de cambio mayorista (desde 2003)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_mep",
-            "tc_mep_en_el_mes",
-            "tc_mep_interanual",
-            "brecha_mep"
-          ],
-          "titulo": "Dólar MEP",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tc_minorista",
-            "tc_minorista_en_el_mes",
-            "tc_minorista_interanual"
-          ],
-          "titulo": "Tipo de cambio minorista",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-29",
-          "hora": null,
-          "series": [
-            "tesoro_depositos_bcra"
-          ],
-          "titulo": "Depósitos del Tesoro en el BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
           "fecha": "2026-12-30",
           "hora": null,
           "series": [
@@ -105973,426 +105134,6 @@
             "base_monetaria_prom_var_mensual"
           ],
           "titulo": "Base monetaria",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_bienes"
-          ],
-          "titulo": "Bienes (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_cuenta_corriente"
-          ],
-          "titulo": "Cuenta corriente cambiaria, saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_cuenta_financiera"
-          ],
-          "titulo": "Cuenta financiera cambiaria, saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fae_financiero"
-          ],
-          "titulo": "Formación de activos externos del sector financiero (PGC)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fae_privado"
-          ],
-          "titulo": "Formación de activos externos del sector privado no financiero, saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fae_privado_compras"
-          ],
-          "titulo": "Compra de billetes y divisas del sector privado no financiero",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fae_privado_ventas"
-          ],
-          "titulo": "Venta de billetes y divisas del sector privado no financiero",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fae_publico"
-          ],
-          "titulo": "Formación de activos externos del sector público",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fmi"
-          ],
-          "titulo": "Operaciones con el FMI, saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fmi_desembolsos"
-          ],
-          "titulo": "Desembolsos del FMI",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_fmi_pagos"
-          ],
-          "titulo": "Pagos de capital al FMI",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_ingreso_primario"
-          ],
-          "titulo": "Ingreso primario (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses"
-          ],
-          "titulo": "Intereses (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses_egresos"
-          ],
-          "titulo": "Intereses, egresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses_fmi"
-          ],
-          "titulo": "Pagos de intereses al FMI",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses_gobierno"
-          ],
-          "titulo": "Otros pagos de intereses del Gobierno Nacional",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses_ingresos"
-          ],
-          "titulo": "Intereses, ingresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses_organismos"
-          ],
-          "titulo": "Pagos de intereses a otros organismos internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_intereses_otros"
-          ],
-          "titulo": "Otros pagos de intereses (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_inversion_directa"
-          ],
-          "titulo": "Inversión directa de no residentes (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_inversion_directa_egresos"
-          ],
-          "titulo": "Inversión directa de no residentes, egresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_inversion_directa_ingresos"
-          ],
-          "titulo": "Inversión directa de no residentes, ingresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_inversion_portafolio"
-          ],
-          "titulo": "Inversión de portafolio de no residentes (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_organismos"
-          ],
-          "titulo": "Préstamos de otros organismos internacionales y bilaterales, saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_organismos_egresos"
-          ],
-          "titulo": "Préstamos de otros organismos internacionales y bilaterales, pagos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_organismos_ingresos"
-          ],
-          "titulo": "Préstamos de otros organismos internacionales y bilaterales, desembolsos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_otros_movimientos"
-          ],
-          "titulo": "Otros movimientos netos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_pagos_impo"
-          ],
-          "titulo": "Pagos por importaciones de bienes (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_prestamos"
-          ],
-          "titulo": "Préstamos financieros y líneas de crédito (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_prestamos_egresos"
-          ],
-          "titulo": "Préstamos financieros y líneas de crédito, egresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_prestamos_ingresos"
-          ],
-          "titulo": "Préstamos financieros y líneas de crédito, ingresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_reservas_contable"
-          ],
-          "titulo": "Variación contable de reservas internacionales del BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_reservas_transacciones"
-          ],
-          "titulo": "Variación de reservas internacionales por transacciones",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_reservas_valuacion"
-          ],
-          "titulo": "Ajuste de reservas por tipo de pase y valuación",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_sector_publico_otras"
-          ],
-          "titulo": "Otras operaciones del sector público nacional, saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_servicios"
-          ],
-          "titulo": "Servicios (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_servicios_egresos"
-          ],
-          "titulo": "Servicios, egresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_tarjetas_exterior"
-          ],
-          "titulo": "Pago en moneda extranjera de saldos de tarjetas usadas en el exterior",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_titulos_valores"
-          ],
-          "titulo": "Compra-venta de títulos valores (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_utilidades"
-          ],
-          "titulo": "Utilidades, dividendos y otras rentas (balance cambiario), saldo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_utilidades_egresos"
-          ],
-          "titulo": "Utilidades, dividendos y otras rentas, egresos (balance cambiario)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcam_utilidades_ingresos"
-          ],
-          "titulo": "Utilidades, dividendos y otras rentas, ingresos (balance cambiario)",
           "metodo": "estimada",
           "url": null
         },
@@ -158683,6 +157424,853 @@
           "url": null
         },
         {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "base_monetaria",
+            "base_monetaria_prom",
+            "base_monetaria_prom_var_mensual"
+          ],
+          "titulo": "Base monetaria",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_activo_total"
+          ],
+          "titulo": "Balance del BCRA: activo total",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_adelantos"
+          ],
+          "titulo": "Balance del BCRA: adelantos transitorios al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_aportes_organismos"
+          ],
+          "titulo": "Balance del BCRA: aportes a organismos internacionales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_base_monetaria"
+          ],
+          "titulo": "Balance del BCRA: base monetaria",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_depositos_gobierno"
+          ],
+          "titulo": "Balance del BCRA: depósitos del gobierno",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_encajes_usd"
+          ],
+          "titulo": "Balance del BCRA: encajes en dólares",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_letras_intransferibles"
+          ],
+          "titulo": "Balance del BCRA: Letras Intransferibles del Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_otros_activos"
+          ],
+          "titulo": "Balance del BCRA: otros activos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_otros_pasivos"
+          ],
+          "titulo": "Balance del BCRA: otros pasivos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_pases_activos"
+          ],
+          "titulo": "Balance del BCRA: pases activos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_pases_pasivos"
+          ],
+          "titulo": "Balance del BCRA: pases pasivos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_patrimonio_neto"
+          ],
+          "titulo": "Balance del BCRA: patrimonio neto",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_reservas"
+          ],
+          "titulo": "Balance del BCRA: reservas internacionales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_tipo_cambio"
+          ],
+          "titulo": "Balance del BCRA: tipo de cambio del balance",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_titulos_bcra"
+          ],
+          "titulo": "Balance del BCRA: Títulos del BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_bal_titulos_publicos_total",
+            "bcra_bal_titulos_publicos"
+          ],
+          "titulo": "Balance del BCRA: títulos públicos (con las Letras Intransferibles)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_lebac_pesos",
+            "pasivos_remunerados_bcra",
+            "pasivos_remunerados_bcra_pesos_usd",
+            "pasivos_remunerados_bcra_usd",
+            "pasivos_remunerados_bcra_usd_mensual",
+            "pasivos_bcra_ars",
+            "pasivos_bcra_pbi",
+            "pasivos_bcra_pbi_dif_mensual",
+            "pasivos_bcra_pbi_dif_interanual"
+          ],
+          "titulo": "LEBAC, NOBAC y letras del BCRA en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_leliq"
+          ],
+          "titulo": "LELIQ y NOTALIQ",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_letras_usd",
+            "bcra_letras_usd_fin_de_mes",
+            "bcra_letras_usd_anual",
+            "bcra_letras_usd_brecha_ars_anual"
+          ],
+          "titulo": "LEBAC en dólares, LEDIV y BOPREAL",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_nocom"
+          ],
+          "titulo": "NOCOM",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_pases_pasivos"
+          ],
+          "titulo": "Pases pasivos del BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bcra_repo_saldo"
+          ],
+          "titulo": "Operaciones de corto plazo del BCRA (REPO)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_circulante_publico",
+            "m2_privado",
+            "depositos_vista_remunerados_empresas",
+            "m3_privado",
+            "plazo_fijo_y_otros_privados",
+            "m2_privado_prom",
+            "m2_privado_prom_var_mensual",
+            "m3_privado_prom",
+            "m3_privado_prom_var_mensual"
+          ],
+          "titulo": "Circulante en poder del público",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_cuenta_corriente_bcra"
+          ],
+          "titulo": "Cuenta corriente de los bancos en el BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_efectivo_entidades"
+          ],
+          "titulo": "Efectivo en entidades financieras",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_adelantos"
+          ],
+          "titulo": "Base monetaria, factor: adelantos transitorios al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_compras_privado"
+          ],
+          "titulo": "Base monetaria, factor: compras de divisas al sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_compras_tesoro"
+          ],
+          "titulo": "Base monetaria, factor: compras de divisas al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_intereses"
+          ],
+          "titulo": "Base monetaria, factor: intereses, primas y remuneración de cuentas corrientes",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_lebac"
+          ],
+          "titulo": "Base monetaria, factor: LEBAC y NOBAC",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_lefi"
+          ],
+          "titulo": "Base monetaria, factor: LEFI",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_leliq"
+          ],
+          "titulo": "Base monetaria, factor: LELIQ y NOTALIQ",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_otros"
+          ],
+          "titulo": "Base monetaria, factor: otros factores",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_pases"
+          ],
+          "titulo": "Base monetaria, factor: pases",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_redescuentos"
+          ],
+          "titulo": "Base monetaria, factor: redescuentos y adelantos a bancos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_resto_tesoro"
+          ],
+          "titulo": "Base monetaria, factor: resto de operaciones con el Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_total",
+            "base_monetaria_var_usd"
+          ],
+          "titulo": "Variación diaria de la base monetaria",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "bm_factor_utilidades"
+          ],
+          "titulo": "Base monetaria, factor: transferencia de utilidades al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "depositos_ca_privados"
+          ],
+          "titulo": "Depósitos en caja de ahorros del sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "depositos_cc_privados"
+          ],
+          "titulo": "Depósitos en cuenta corriente del sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "depositos_privados_pesos_m",
+            "depositos_privados_pesos"
+          ],
+          "titulo": "Depósitos en pesos del sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "itcrm",
+            "itcrm_en_el_mes",
+            "itcrm_interanual",
+            "itcrm_var_anio",
+            "itcrm_presidencias"
+          ],
+          "titulo": "Tipo de cambio real multilateral",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "m2_privado_transaccional",
+            "depositos_vista_no_remunerados",
+            "m2_privado_transaccional_prom",
+            "m2_privado_transaccional_prom_var_mensual"
+          ],
+          "titulo": "M2 privado transaccional",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "m2_total",
+            "depositos_vista_publicos"
+          ],
+          "titulo": "M2",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_adelantos",
+            "prestamos_comerciales",
+            "prestamos_comerciales_m",
+            "prestamos_comerciales_real",
+            "prestamos_comerciales_real_interanual",
+            "prestamos_comerciales_real_desest",
+            "prestamos_comerciales_real_desest_mensual",
+            "prestamos_adelantos_m",
+            "prestamos_adelantos_real",
+            "prestamos_adelantos_real_interanual",
+            "prestamos_adelantos_peso"
+          ],
+          "titulo": "Préstamos en adelantos en cuenta",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_documentos",
+            "prestamos_documentos_m",
+            "prestamos_documentos_real",
+            "prestamos_documentos_real_interanual",
+            "prestamos_documentos_peso"
+          ],
+          "titulo": "Préstamos en documentos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_hipotecarios",
+            "prestamos_hipotecarios_m",
+            "prestamos_hipotecarios_real",
+            "prestamos_hipotecarios_real_mensual",
+            "prestamos_hipotecarios_real_interanual",
+            "prestamos_hipotecarios_peso"
+          ],
+          "titulo": "Préstamos hipotecarios en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_personales",
+            "prestamos_personales_m",
+            "prestamos_personales_real",
+            "prestamos_personales_real_interanual",
+            "prestamos_personales_peso"
+          ],
+          "titulo": "Préstamos personales en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_prendarios",
+            "prestamos_prendarios_m",
+            "prestamos_prendarios_real",
+            "prestamos_prendarios_real_interanual",
+            "prestamos_prendarios_peso"
+          ],
+          "titulo": "Préstamos prendarios en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_privados_pesos",
+            "prestamos_privados_pesos_m",
+            "prestamos_privados_pesos_real",
+            "prestamos_privados_pesos_real_interanual",
+            "prestamos_privados_pesos_usd_m",
+            "prestamos_total_usd_m",
+            "prestamos_total_usd_mensual",
+            "prestamos_depositos"
+          ],
+          "titulo": "Préstamos al sector privado en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_privados_usd",
+            "prestamos_privados_usd_m",
+            "prestamos_privados_usd_mensual",
+            "prestamos_privados_usd_interanual"
+          ],
+          "titulo": "Préstamos al sector privado en dólares",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "prestamos_tarjetas",
+            "prestamos_tarjetas_m",
+            "prestamos_tarjetas_real",
+            "prestamos_tarjetas_real_interanual",
+            "prestamos_tarjetas_real_desest",
+            "prestamos_tarjetas_real_desest_mensual",
+            "prestamos_tarjetas_peso"
+          ],
+          "titulo": "Préstamos con tarjeta de crédito en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas"
+          ],
+          "titulo": "Reservas internacionales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas_compras_divisas"
+          ],
+          "titulo": "Compras de dólares del BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas_fac_efectivo_minimo"
+          ],
+          "titulo": "Reservas, factor: efectivo mínimo",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas_fac_organismos"
+          ],
+          "titulo": "Reservas, factor: organismos internacionales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas_fac_otros"
+          ],
+          "titulo": "Reservas, factor: otros",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas_fac_sector_publico"
+          ],
+          "titulo": "Reservas, factor: otras operaciones del sector público",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "reservas_var_diaria",
+            "credito_interno_aporte_reservas"
+          ],
+          "titulo": "Variación diaria de las reservas",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "riesgo_pais"
+          ],
+          "titulo": "Riesgo país",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tasa_adelantos"
+          ],
+          "titulo": "Tasa de adelantos en cuenta corriente",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tasa_badlar",
+            "tasa_badlar_real_ex_ante",
+            "tasa_badlar_real_ex_post"
+          ],
+          "titulo": "Tasa BADLAR (bancos privados)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tasa_personales",
+            "tasa_personales_real_ex_ante"
+          ],
+          "titulo": "Tasa de préstamos personales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tasa_plazo_fijo",
+            "tasa_plazo_fijo_real_ex_ante",
+            "tasa_plazo_fijo_real_ex_post"
+          ],
+          "titulo": "Tasa de plazo fijo a 30 días",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tasa_tamar",
+            "tasa_tamar_real_ex_ante",
+            "tasa_tamar_real_ex_post"
+          ],
+          "titulo": "Tasa TAMAR (bancos privados)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_blue",
+            "tc_blue_en_el_mes",
+            "tc_blue_interanual",
+            "brecha_blue"
+          ],
+          "titulo": "Dólar blue",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_bna",
+            "tc_bna_en_el_mes",
+            "tc_bna_interanual"
+          ],
+          "titulo": "Dólar BNA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_ccl",
+            "tc_ccl_en_el_mes",
+            "tc_ccl_interanual",
+            "brecha_ccl",
+            "brecha_ccl_mep",
+            "tc_financiero",
+            "tc_financiero_fin_de_mes",
+            "tc_financiero_anual",
+            "brecha_cambiaria_anual"
+          ],
+          "titulo": "Dólar contado con liquidación",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_mayorista",
+            "tc_mayorista_en_el_mes",
+            "tc_mayorista_interanual"
+          ],
+          "titulo": "Tipo de cambio mayorista",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_mayorista_promedio_mensual",
+            "tc_mayorista_promedio_trimestral",
+            "tc_mayorista_historico",
+            "tc_mayorista_fin_de_mes",
+            "tc_mayorista_anual"
+          ],
+          "titulo": "Tipo de cambio mayorista (desde 2003)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_mep",
+            "tc_mep_en_el_mes",
+            "tc_mep_interanual",
+            "brecha_mep"
+          ],
+          "titulo": "Dólar MEP",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tc_minorista",
+            "tc_minorista_en_el_mes",
+            "tc_minorista_interanual"
+          ],
+          "titulo": "Tipo de cambio minorista",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": null,
+          "series": [
+            "tesoro_depositos_bcra"
+          ],
+          "titulo": "Depósitos del Tesoro en el BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
           "fecha": "2027-03-31",
           "hora": null,
           "series": [],
@@ -158972,7 +158560,7 @@
           "fecha": "2028-12-15",
           "hora": null,
           "series": [],
-          "titulo": "Vencimiento TXMD8 · bono CER",
+          "titulo": "Vencimiento TZXD8 · bono CER",
           "metodo": "oficial",
           "url": "https://www.argentina.gob.ar/economia/finanzas/deuda-publica",
           "tipo": "vencimiento",
@@ -158983,7 +158571,7 @@
           "fecha": "2028-12-15",
           "hora": null,
           "series": [],
-          "titulo": "Vencimiento TZXD8 · bono CER",
+          "titulo": "Vencimiento TXMD8 · bono CER",
           "metodo": "oficial",
           "url": "https://www.argentina.gob.ar/economia/finanzas/deuda-publica",
           "tipo": "vencimiento",
@@ -159049,7 +158637,7 @@
           "fecha": "2034-01-02",
           "hora": null,
           "series": [],
-          "titulo": "Vencimiento DICP · bono CER",
+          "titulo": "Vencimiento DIP0 · bono CER",
           "metodo": "oficial",
           "url": "https://www.argentina.gob.ar/economia/finanzas/deuda-publica",
           "tipo": "vencimiento",
@@ -159060,7 +158648,7 @@
           "fecha": "2034-01-02",
           "hora": null,
           "series": [],
-          "titulo": "Vencimiento DIP0 · bono CER",
+          "titulo": "Vencimiento DICP · bono CER",
           "metodo": "oficial",
           "url": "https://www.argentina.gob.ar/economia/finanzas/deuda-publica",
           "tipo": "vencimiento",
@@ -159113,7 +158701,7 @@
         }
       ],
       "amautaExtra": {
-        "generado": "2026-12-30T00:39:50.178555+00:00",
+        "generado": "2026-12-30T18:27:54.570330+00:00",
         "conteo": 123,
         "tipos": [
           "eeuu",
@@ -159126,7 +158714,7 @@
       }
     },
     "outlook": {
-      "generado": "2026-12-29T20:35:31.785122+00:00",
+      "generado": "2026-12-30T15:20:17.495575+00:00",
       "meses": [
         "2026-01-01",
         "2026-02-01",
@@ -160190,18 +159778,19 @@
               "desest": "no",
               "invertir": false,
               "frescura": "vigente",
-              "ultimaFecha": "2026-10-01",
+              "ultimaFecha": "2026-11-01",
               "valores": {
-                "2026-01-01": -1.936464,
-                "2026-02-01": -0.430966,
-                "2026-03-01": 2.796408,
-                "2026-04-01": -1.960759,
-                "2026-05-01": 0.609671,
-                "2026-06-01": -0.176395,
-                "2026-07-01": -1.60519,
-                "2026-08-01": 0.110879,
-                "2026-09-01": 0.147472,
-                "2026-10-01": -0.23588
+                "2026-01-01": -1.968924,
+                "2026-02-01": -0.402464,
+                "2026-03-01": 2.536892,
+                "2026-04-01": -1.899191,
+                "2026-05-01": 0.553782,
+                "2026-06-01": -0.408047,
+                "2026-07-01": -1.596789,
+                "2026-08-01": -0.265696,
+                "2026-09-01": -0.387537,
+                "2026-10-01": -1.025274,
+                "2026-11-01": -2.65794
               }
             },
             {
@@ -160216,7 +159805,7 @@
               "desest": "no",
               "invertir": false,
               "frescura": "vigente",
-              "ultimaFecha": "2026-11-01",
+              "ultimaFecha": "2026-12-01",
               "valores": {
                 "2026-01-01": -2.752751,
                 "2026-02-01": -0.562074,
@@ -160228,7 +159817,8 @@
                 "2026-08-01": 6.362595,
                 "2026-09-01": -5.912169,
                 "2026-10-01": 0.904302,
-                "2026-11-01": 4.130846
+                "2026-11-01": 4.130846,
+                "2026-12-01": -4.679726
               }
             },
             {
@@ -160291,7 +159881,7 @@
         "observaciones": 274,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-21T19:04:59.250161+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -160658,7 +160248,7 @@
           "de": "ipc_nivel_general"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-15T19:13:43.772203+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -161026,7 +160616,7 @@
         "observaciones": 177,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-15T21:04:50.983196+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -161386,7 +160976,7 @@
         "observaciones": 24,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-21T11:17:02.393637+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -161518,7 +161108,7 @@
         "observaciones": 1936,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-29T20:30:34.357813+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -168328,7 +167918,7 @@
         "observaciones": 443,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-18T19:08:52.762998+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -168696,7 +168286,7 @@
         "observaciones": 537,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-29T20:30:51.966101+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -170882,7 +170472,7 @@
         "observaciones": 1934,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-29T20:34:24.043042+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -177684,7 +177274,7 @@
         "observaciones": 131,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-17T17:33:55.247017+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -178052,7 +177642,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-28T19:06:40.649525+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -178416,7 +178006,7 @@
         "observaciones": 178,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-09T19:14:37.915102+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -178780,7 +178370,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-09T19:03:16.284064+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179144,7 +178734,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-01T21:03:42.597875+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179319,7 +178909,7 @@
           "de": "ipip_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-01T21:03:42.622737+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179443,7 +179033,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-01T21:03:45.228695+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179615,7 +179205,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-10T19:38:06.718890+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179794,7 +179384,7 @@
           "de": "ventas_minoristas_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-10T19:38:06.750435+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179922,7 +179512,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-29T22:09:14.797054+00:00",
+        "generado": "2026-12-30T15:33:27.633467+00:00",
         "vintage": "2026-12-10T19:38:09.077287+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -180073,8 +179663,8 @@
       }
     },
     "sync": {
-      "attemptedAt": "2026-12-30T00:39:16.420440+00:00",
-      "catalogReceivedAt": "2026-12-30T00:39:37.618859+00:00",
+      "attemptedAt": "2026-12-30T18:27:25.842576+00:00",
+      "catalogReceivedAt": "2026-12-30T18:27:42.666421+00:00",
       "addedIds": [],
       "removedIds": [],
       "camePresent": [
@@ -180088,6 +179678,6 @@
       "cameMissing": []
     }
   },
-  "collectionStartedAt": "2026-12-30T00:39:16.420440+00:00",
+  "collectionStartedAt": "2026-12-30T18:27:25.842576+00:00",
   "retainedSeries": []
 }
