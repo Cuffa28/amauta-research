@@ -49,6 +49,12 @@ MODO: ACTIVO
 2. Consultar `public.research_market_calendar` (proyecto `jfjqydgqzlwnyngcmzwu`): si hoy
    no corresponde edición, terminar sin mensaje. Si falta alguna fecha de los próximos
    15 días, avisarlo en la entrega: el publicador bloquea sin calendario.
+   Las filas con `note` que empieza en "Provisorio" se cargaron con feriados nacionales,
+   no con el calendario de BYMA: si BYMA ya publicó el año, avisarlo en la entrega para
+   reverificarlas (días sin negociación o sin liquidación).
+   Para la agenda, `public.research_treasury_auctions` tiene las licitaciones del Tesoro
+   con su llamado y su liquidación. `status = 'cronograma'` es la fecha prevista; se
+   confirma con el llamado oficial, que trae los títulos y la hora de cierre.
 3. Determinar la última rueda real y la fecha de publicación. Separar negociación de
    liquidación.
 4. **Primera apertura de la semana**: es la edición cuya fecha de publicación anterior
