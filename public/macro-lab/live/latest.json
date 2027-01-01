@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T18:46:49.290532+00:00",
+  "generatedAt": "2027-01-01T00:37:48.886841+00:00",
   "series": [
     {
       "id": "crianza0",
@@ -10,7 +10,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-31T18:46:22.760788+00:00",
+      "retrievedAt": "2027-01-01T00:37:16.626978+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -355,7 +355,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-31T18:46:22.761081+00:00",
+      "retrievedAt": "2027-01-01T00:37:16.627237+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -700,7 +700,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-31T18:46:22.761243+00:00",
+      "retrievedAt": "2027-01-01T00:37:16.627357+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1045,7 +1045,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2026-12-31T18:46:22.761398+00:00",
+      "retrievedAt": "2027-01-01T00:37:16.627494+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1390,85 +1390,9 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/1",
-      "retrievedAt": "2026-12-31T18:46:25.505831+00:00",
+      "retrievedAt": "2027-01-01T00:37:21.578938+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Reservas internacionales brutas; no netas ni de libre disponibilidad.",
       "points": [
-        {
-          "date": "2023-12-01",
-          "value": 21428.0
-        },
-        {
-          "date": "2023-12-04",
-          "value": 21329.0
-        },
-        {
-          "date": "2023-12-05",
-          "value": 21345.0
-        },
-        {
-          "date": "2023-12-06",
-          "value": 21168.0
-        },
-        {
-          "date": "2023-12-07",
-          "value": 21209.0
-        },
-        {
-          "date": "2023-12-11",
-          "value": 21017.0
-        },
-        {
-          "date": "2023-12-12",
-          "value": 20920.0
-        },
-        {
-          "date": "2023-12-13",
-          "value": 21133.0
-        },
-        {
-          "date": "2023-12-14",
-          "value": 21499.0
-        },
-        {
-          "date": "2023-12-15",
-          "value": 21451.0
-        },
-        {
-          "date": "2023-12-18",
-          "value": 21477.0
-        },
-        {
-          "date": "2023-12-19",
-          "value": 22663.0
-        },
-        {
-          "date": "2023-12-20",
-          "value": 22758.0
-        },
-        {
-          "date": "2023-12-21",
-          "value": 22209.0
-        },
-        {
-          "date": "2023-12-22",
-          "value": 22581.0
-        },
-        {
-          "date": "2023-12-26",
-          "value": 22571.0
-        },
-        {
-          "date": "2023-12-27",
-          "value": 22763.0
-        },
-        {
-          "date": "2023-12-28",
-          "value": 23125.0
-        },
-        {
-          "date": "2023-12-29",
-          "value": 23073.0
-        },
         {
           "date": "2024-01-02",
           "value": 23470.0
@@ -4363,85 +4287,9 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78",
-      "retrievedAt": "2026-12-31T18:46:25.781114+00:00",
+      "retrievedAt": "2027-01-01T00:37:21.913069+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Factor de variación de reservas por compra de divisas; conservar fecha de observación y metodología. No equivale a la variación total de reservas ni necesariamente al momento de concertación de la intervención.",
       "points": [
-        {
-          "date": "2023-12-01",
-          "value": -102.0838
-        },
-        {
-          "date": "2023-12-04",
-          "value": -85.3762
-        },
-        {
-          "date": "2023-12-05",
-          "value": -74.73
-        },
-        {
-          "date": "2023-12-06",
-          "value": -149.0654
-        },
-        {
-          "date": "2023-12-07",
-          "value": -400.75
-        },
-        {
-          "date": "2023-12-11",
-          "value": 23.9111
-        },
-        {
-          "date": "2023-12-12",
-          "value": 9.2158
-        },
-        {
-          "date": "2023-12-13",
-          "value": 285.8
-        },
-        {
-          "date": "2023-12-14",
-          "value": 235.95
-        },
-        {
-          "date": "2023-12-15",
-          "value": 207.21
-        },
-        {
-          "date": "2023-12-18",
-          "value": 215.2276
-        },
-        {
-          "date": "2023-12-19",
-          "value": 179.5298
-        },
-        {
-          "date": "2023-12-20",
-          "value": 171.08
-        },
-        {
-          "date": "2023-12-21",
-          "value": 269.0
-        },
-        {
-          "date": "2023-12-22",
-          "value": 333.3
-        },
-        {
-          "date": "2023-12-26",
-          "value": 186.5543
-        },
-        {
-          "date": "2023-12-27",
-          "value": 204.8507
-        },
-        {
-          "date": "2023-12-28",
-          "value": 304.65
-        },
-        {
-          "date": "2023-12-29",
-          "value": 269.6
-        },
         {
           "date": "2024-01-02",
           "value": 88.5
@@ -7332,7 +7180,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27",
-      "retrievedAt": "2026-12-31T18:46:26.031569+00:00",
+      "retrievedAt": "2027-01-01T00:37:22.231778+00:00",
       "note": "IPC publicado por BCRA, variable 27. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -8495,7 +8343,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/28",
-      "retrievedAt": "2026-12-31T18:46:26.264811+00:00",
+      "retrievedAt": "2027-01-01T00:37:22.578810+00:00",
       "note": "IPC publicado por BCRA, variable 28. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -9659,7 +9507,7 @@
       "frequency": "D",
       "official": false,
       "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
-      "retrievedAt": "2026-12-31T18:46:26.945357+00:00",
+      "retrievedAt": "2027-01-01T00:37:23.480502+00:00",
       "note": "Referencia de riesgo país distribuida por ArgentinaDatos, que identifica a Ámbito como fuente. Servicio no oficial; no es una conexión directa al EMBI de J.P. Morgan. No se mezcla con la estimación propia de BondTerminal. Fecha de observación diaria; puede tener rezago. Datos: https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais",
       "points": [
         {
@@ -40785,7 +40633,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipc_nacional?descripcion=ilike.%2Ageneral%2A&region=ilike.%2Anacional%2A&tipo_de_indicador=eq.Indice&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:28.311558+00:00",
+      "retrievedAt": "2027-01-01T00:37:25.190575+00:00",
       "dimensions": {},
       "note": "INDEC · IPC nacional · nivel general. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -41276,7 +41124,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:29.903255+00:00",
+      "retrievedAt": "2027-01-01T00:37:26.844944+00:00",
       "dimensions": {
         "codigo": "0"
       },
@@ -41765,7 +41613,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:29.903984+00:00",
+      "retrievedAt": "2027-01-01T00:37:26.845510+00:00",
       "dimensions": {
         "codigo": "100"
       },
@@ -42254,7 +42102,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:29.904679+00:00",
+      "retrievedAt": "2027-01-01T00:37:26.846007+00:00",
       "dimensions": {
         "codigo": "110"
       },
@@ -42743,7 +42591,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:29.905346+00:00",
+      "retrievedAt": "2027-01-01T00:37:26.846509+00:00",
       "dimensions": {
         "codigo": "120"
       },
@@ -43232,7 +43080,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:29.906020+00:00",
+      "retrievedAt": "2027-01-01T00:37:26.846996+00:00",
       "dimensions": {
         "codigo": "200"
       },
@@ -43721,7 +43569,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+desestacionalizada",
-      "retrievedAt": "2026-12-31T18:46:31.475130+00:00",
+      "retrievedAt": "2027-01-01T00:37:28.676991+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie desestacionalizada"
       },
@@ -44834,7 +44682,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+original",
-      "retrievedAt": "2026-12-31T18:46:31.476260+00:00",
+      "retrievedAt": "2027-01-01T00:37:28.677848+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie original"
       },
@@ -45947,7 +45795,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipi_manufacturero?descripcion=eq.IPI+Manufacturero+-+Nivel+general&tipo_de_indicador=eq.%C3%8Dndice&serie=eq.Serie+desestacionalizada&periodo=gte.201601",
-      "retrievedAt": "2026-12-31T18:46:32.522280+00:00",
+      "retrievedAt": "2027-01-01T00:37:30.108310+00:00",
       "dimensions": {},
       "note": "INDEC · Industria · desestacionalizada. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -46482,7 +46330,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.A",
-      "retrievedAt": "2026-12-31T18:46:35.522621+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.066495+00:00",
       "dimensions": {
         "codigo": "A"
       },
@@ -46971,7 +46819,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.B",
-      "retrievedAt": "2026-12-31T18:46:35.524415+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.068385+00:00",
       "dimensions": {
         "codigo": "B"
       },
@@ -47460,7 +47308,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.C",
-      "retrievedAt": "2026-12-31T18:46:35.526164+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.070533+00:00",
       "dimensions": {
         "codigo": "C"
       },
@@ -47949,7 +47797,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.D",
-      "retrievedAt": "2026-12-31T18:46:35.527910+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.071837+00:00",
       "dimensions": {
         "codigo": "D"
       },
@@ -48438,7 +48286,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.E",
-      "retrievedAt": "2026-12-31T18:46:35.529684+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.073129+00:00",
       "dimensions": {
         "codigo": "E"
       },
@@ -48927,7 +48775,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.F",
-      "retrievedAt": "2026-12-31T18:46:35.531424+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.074394+00:00",
       "dimensions": {
         "codigo": "F"
       },
@@ -49416,7 +49264,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.G",
-      "retrievedAt": "2026-12-31T18:46:35.533184+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.075684+00:00",
       "dimensions": {
         "codigo": "G"
       },
@@ -49905,7 +49753,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.H",
-      "retrievedAt": "2026-12-31T18:46:35.534935+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.076942+00:00",
       "dimensions": {
         "codigo": "H"
       },
@@ -50394,7 +50242,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.I",
-      "retrievedAt": "2026-12-31T18:46:35.536685+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.078197+00:00",
       "dimensions": {
         "codigo": "I"
       },
@@ -50883,7 +50731,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.J",
-      "retrievedAt": "2026-12-31T18:46:35.538434+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.079469+00:00",
       "dimensions": {
         "codigo": "J"
       },
@@ -51372,7 +51220,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.K",
-      "retrievedAt": "2026-12-31T18:46:35.540181+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.080729+00:00",
       "dimensions": {
         "codigo": "K"
       },
@@ -51861,7 +51709,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.L",
-      "retrievedAt": "2026-12-31T18:46:35.541924+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.081991+00:00",
       "dimensions": {
         "codigo": "L"
       },
@@ -52350,7 +52198,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.M",
-      "retrievedAt": "2026-12-31T18:46:35.543689+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.083260+00:00",
       "dimensions": {
         "codigo": "M"
       },
@@ -52839,7 +52687,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.N",
-      "retrievedAt": "2026-12-31T18:46:35.545424+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.084520+00:00",
       "dimensions": {
         "codigo": "N"
       },
@@ -53328,7 +53176,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.O",
-      "retrievedAt": "2026-12-31T18:46:35.547170+00:00",
+      "retrievedAt": "2027-01-01T00:37:34.085772+00:00",
       "dimensions": {
         "codigo": "O"
       },
@@ -53817,7 +53665,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA&tipo_de_indicador=eq.CBA&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.209489+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.131466+00:00",
       "dimensions": {
         "codigo": "CBA",
         "tipo_de_indicador": "CBA"
@@ -54311,7 +54159,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT&tipo_de_indicador=eq.CBT&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.210148+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.131972+00:00",
       "dimensions": {
         "codigo": "CBT",
         "tipo_de_indicador": "CBT"
@@ -54805,7 +54653,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.210777+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.132423+00:00",
       "dimensions": {
         "codigo": "CBA H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55299,7 +55147,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.212073+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.133517+00:00",
       "dimensions": {
         "codigo": "CBT H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55794,7 +55642,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.212462+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.133854+00:00",
       "inputs": [
         "salarios",
         "ipc"
@@ -56286,7 +56134,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.212529+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.133913+00:00",
       "inputs": [
         "salarios_reg",
         "ipc"
@@ -56778,7 +56626,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.212585+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.133965+00:00",
       "inputs": [
         "salarios_priv",
         "ipc"
@@ -57270,7 +57118,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.212659+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.134014+00:00",
       "inputs": [
         "salarios_pub",
         "ipc"
@@ -57762,7 +57610,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2026-12-31T18:46:37.212713+00:00",
+      "retrievedAt": "2027-01-01T00:37:36.134058+00:00",
       "inputs": [
         "salarios_no_reg",
         "ipc"
@@ -58252,7 +58100,7 @@
       "unit": "Pesos argentinos por dólar estadounidense",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/5",
-      "retrievedAt": "2026-12-31T18:46:26.767415+00:00",
+      "retrievedAt": "2027-01-01T00:37:23.230431+00:00",
       "note": "Tipo de cambio mayorista de referencia del BCRA (Comunicación A 3500), pesos por dólar. Fecha de observación diaria. Fuente: API Monetarias v4 del BCRA, variable 5.",
       "points": [
         {
@@ -67976,7 +67824,7 @@
   "expectations": {
     "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/rem/ultimo",
     "provider": "BCRA REM vía ArgentinaDatos",
-    "retrievedAt": "2026-12-31T18:46:37.535683+00:00",
+    "retrievedAt": "2027-01-01T00:37:36.349286+00:00",
     "rows": [
       {
         "informe": "2026-10",
@@ -71416,11 +71264,11 @@
   "monitor": {
     "provider": "Monitor Argy",
     "sourceUrl": "https://monitorargy.com",
-    "retrievedAt": "2026-12-31T18:46:37.535707+00:00",
+    "retrievedAt": "2027-01-01T00:37:36.349312+00:00",
     "attribution": "Monitor Argy (monitorargy.com), con datos de los organismos indicados en cada serie. Cálculos propios de Monitor Argy: CC BY 4.0.",
     "errors": [],
     "catalog": {
-      "generado": "2026-12-31T11:54:53.361808+00:00",
+      "generado": "2027-01-01T00:14:53.293982+00:00",
       "paneles": [
         {
           "id": "precios",
@@ -71653,7 +71501,7 @@
           "ultimoValor": 52765,
           "variacionUltimo": -213,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1934
         },
         {
           "id": "tc_mayorista",
@@ -71672,7 +71520,7 @@
           "ultimoValor": 1628.805,
           "variacionUltimo": -1.1668,
           "frescura": "vigente",
-          "observaciones": 1937
+          "observaciones": 1936
         },
         {
           "id": "tc_mayorista_en_el_mes",
@@ -71710,7 +71558,7 @@
           "ultimoValor": 11.606575,
           "variacionUltimo": -0.425392,
           "frescura": "vigente",
-          "observaciones": 1694
+          "observaciones": 1693
         },
         {
           "id": "tc_minorista",
@@ -71729,7 +71577,7 @@
           "ultimoValor": 1655.73,
           "variacionUltimo": -0.52,
           "frescura": "vigente",
-          "observaciones": 1937
+          "observaciones": 1936
         },
         {
           "id": "tc_minorista_en_el_mes",
@@ -71767,7 +71615,7 @@
           "ultimoValor": 11.9281,
           "variacionUltimo": -0.191286,
           "frescura": "vigente",
-          "observaciones": 1694
+          "observaciones": 1693
         },
         {
           "id": "tc_bna",
@@ -72014,7 +71862,7 @@
           "ultimoValor": 5.291916,
           "variacionUltimo": -0.231382,
           "frescura": "vigente",
-          "observaciones": 1937
+          "observaciones": 1936
         },
         {
           "id": "brecha_ccl",
@@ -72033,7 +71881,7 @@
           "ultimoValor": 7.477568,
           "variacionUltimo": 0.659769,
           "frescura": "vigente",
-          "observaciones": 1937
+          "observaciones": 1936
         },
         {
           "id": "brecha_mep",
@@ -72052,7 +71900,7 @@
           "ultimoValor": 2.375668,
           "variacionUltimo": 0.981276,
           "frescura": "vigente",
-          "observaciones": 1937
+          "observaciones": 1936
         },
         {
           "id": "brecha_ccl_mep",
@@ -72204,7 +72052,7 @@
           "ultimoValor": 24.5,
           "variacionUltimo": 1.5,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_plazo_fijo",
@@ -72223,7 +72071,7 @@
           "ultimoValor": 23.13,
           "variacionUltimo": 1.44,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_personales",
@@ -72242,7 +72090,7 @@
           "ultimoValor": 61.2,
           "variacionUltimo": -3.41,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_tamar_real_ex_ante",
@@ -72299,7 +72147,7 @@
           "ultimoValor": 3.134495,
           "variacionUltimo": 1.562219,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_badlar_real_ex_post",
@@ -72318,7 +72166,7 @@
           "ultimoValor": 3.134495,
           "variacionUltimo": 1.562219,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_plazo_fijo_real_ex_ante",
@@ -72337,7 +72185,7 @@
           "ultimoValor": 1.757947,
           "variacionUltimo": 1.483903,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_plazo_fijo_real_ex_post",
@@ -72356,7 +72204,7 @@
           "ultimoValor": 1.757947,
           "variacionUltimo": 1.483903,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_tarjetas",
@@ -72413,7 +72261,7 @@
           "ultimoValor": 29.27,
           "variacionUltimo": 0.38,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "tasa_documentos",
@@ -85105,7 +84953,7 @@
           "ultimoValor": 47.020686,
           "variacionUltimo": -4.76149,
           "frescura": "vigente",
-          "observaciones": 1936
+          "observaciones": 1935
         },
         {
           "id": "mora_privada",
@@ -92458,7 +92306,7 @@
           "ultimoValor": 52988822,
           "variacionUltimo": 1714735,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1934
         },
         {
           "id": "bm_circulante_publico",
@@ -92477,7 +92325,7 @@
           "ultimoValor": 30535405,
           "variacionUltimo": 89391,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1934
         },
         {
           "id": "bm_efectivo_entidades",
@@ -92496,7 +92344,7 @@
           "ultimoValor": 3068530,
           "variacionUltimo": 169901,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1934
         },
         {
           "id": "bm_cuenta_corriente_bcra",
@@ -92515,7 +92363,7 @@
           "ultimoValor": 19384887,
           "variacionUltimo": 1455443,
           "frescura": "vigente",
-          "observaciones": 1935
+          "observaciones": 1934
         },
         {
           "id": "bm_factor_compras_privado",
@@ -92534,7 +92382,7 @@
           "ultimoValor": 0,
           "variacionUltimo": -34690.2,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_compras_tesoro",
@@ -92553,7 +92401,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 553420,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_adelantos",
@@ -92572,7 +92420,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_utilidades",
@@ -92591,7 +92439,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_resto_tesoro",
@@ -92610,7 +92458,7 @@
           "ultimoValor": 1178.8515,
           "variacionUltimo": 1865.6789,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_pases",
@@ -92629,7 +92477,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_leliq",
@@ -92648,7 +92496,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_redescuentos",
@@ -92667,7 +92515,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_intereses",
@@ -92686,7 +92534,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_lebac",
@@ -92705,7 +92553,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_lefi",
@@ -92724,7 +92572,7 @@
           "ultimoValor": 0,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_otros",
@@ -92743,7 +92591,7 @@
           "ultimoValor": -264034.8515,
           "variacionUltimo": -401564.4789,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "bm_factor_total",
@@ -92762,7 +92610,7 @@
           "ultimoValor": -262856,
           "variacionUltimo": 119031,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "m2_privado_transaccional",
@@ -92800,7 +92648,7 @@
           "ultimoValor": 25285429,
           "variacionUltimo": -55388,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "depositos_ca_privados",
@@ -92819,7 +92667,7 @@
           "ultimoValor": 38613160,
           "variacionUltimo": 326001,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "depositos_privados_pesos",
@@ -92838,7 +92686,7 @@
           "ultimoValor": 138122091,
           "variacionUltimo": -189469,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "m2_total",
@@ -92857,7 +92705,7 @@
           "ultimoValor": 111431761,
           "variacionUltimo": 2365425,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "depositos_vista_no_remunerados",
@@ -92895,7 +92743,7 @@
           "ultimoValor": 94344603,
           "variacionUltimo": 330101,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "depositos_vista_remunerados_empresas",
@@ -92933,7 +92781,7 @@
           "ultimoValor": 17087158,
           "variacionUltimo": 2035324,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "m3_privado",
@@ -92952,7 +92800,7 @@
           "ultimoValor": 168568105,
           "variacionUltimo": -129981,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "plazo_fijo_y_otros_privados",
@@ -92971,7 +92819,7 @@
           "ultimoValor": 74223502,
           "variacionUltimo": -460082,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "base_monetaria_prom",
@@ -93180,7 +93028,7 @@
           "ultimoValor": 0,
           "variacionUltimo": -21.3,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "reservas_fac_organismos",
@@ -93199,7 +93047,7 @@
           "ultimoValor": -192.5861,
           "variacionUltimo": -453.3351,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "reservas_fac_sector_publico",
@@ -93218,7 +93066,7 @@
           "ultimoValor": 249.9431,
           "variacionUltimo": 258.4189,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "reservas_fac_efectivo_minimo",
@@ -93237,7 +93085,7 @@
           "ultimoValor": 132.4147,
           "variacionUltimo": -92.2332,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "reservas_fac_otros",
@@ -93256,7 +93104,7 @@
           "ultimoValor": 112.8368,
           "variacionUltimo": 50.5669,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "reservas_var_diaria",
@@ -93275,7 +93123,7 @@
           "ultimoValor": 302.6086,
           "variacionUltimo": -257.8824,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "base_monetaria_var_usd",
@@ -93294,7 +93142,7 @@
           "ultimoValor": -161.268503,
           "variacionUltimo": 73.130051,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "credito_interno_aporte_reservas",
@@ -93313,7 +93161,7 @@
           "ultimoValor": 331.462403,
           "variacionUltimo": -238.779251,
           "frescura": "vigente",
-          "observaciones": 1934
+          "observaciones": 1933
         },
         {
           "id": "base_monetaria_real_se_mensual",
@@ -93850,8 +93698,8 @@
       ]
     },
     "calendar": {
-      "generado": "2026-12-31T00:45:07.697489+00:00",
-      "indecConsultado": "2026-12-31T00:44:19.901353+00:00",
+      "generado": "2027-01-01T00:14:53.293982+00:00",
+      "indecConsultado": "2026-12-31T22:08:32.527006+00:00",
       "series": {
         "ipc_nivel_general": {
           "metodo": "oficial",
@@ -99721,18 +99569,6 @@
       },
       "eventos": [
         {
-          "fecha": "2026-01-01",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Año nuevo",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-01-14",
           "hora": null,
           "series": [],
@@ -99805,30 +99641,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-02-16",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Carnaval",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-02-17",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Carnaval",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-02-25",
           "hora": null,
           "series": [],
@@ -99877,30 +99689,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-03-23",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Puente turístico no laborable",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "puente",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-03-24",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día Nacional de la Memoria por la Verdad y la Justicia",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-03-27",
           "hora": null,
           "series": [],
@@ -99922,30 +99710,6 @@
           "tipo": "liquidacion",
           "licitacion": "2026-03-27",
           "organismo": "Tesoro",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-04-02",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día del Veterano y de los Caídos en la Guerra de Malvinas",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-04-03",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Viernes Santo",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
           "origen": "amauta"
         },
         {
@@ -99997,18 +99761,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-05-01",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día del Trabajador",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-05-13",
           "hora": null,
           "series": [],
@@ -100030,18 +99782,6 @@
           "tipo": "liquidacion",
           "licitacion": "2026-05-13",
           "organismo": "Tesoro",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-05-25",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día de la Revolución de Mayo",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
           "origen": "amauta"
         },
         {
@@ -100093,30 +99833,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-06-15",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Paso a la Inmortalidad del General Martín Güemes (17/6)",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "trasladable",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-06-20",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Paso a la Inmortalidad del General Manuel Belgrano",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-06-26",
           "hora": null,
           "series": [],
@@ -100138,30 +99854,6 @@
           "tipo": "liquidacion",
           "licitacion": "2026-06-26",
           "organismo": "Tesoro",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-07-09",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día de la Independencia",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-07-10",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Puente turístico no laborable",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "puente",
-          "organismo": "Nacional",
           "origen": "amauta"
         },
         {
@@ -100237,18 +99929,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-08-17",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Paso a la Inmortalidad del Gral. José de San Martín",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "trasladable",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-08-27",
           "hora": null,
           "series": [],
@@ -100321,18 +100001,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-10-12",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día del Respeto a la Diversidad Cultural",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "trasladable",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-10-14",
           "hora": null,
           "series": [],
@@ -100381,592 +100049,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-11-03",
-          "hora": "16:00",
-          "series": [
-            "cantidades_expo",
-            "cantidades_expo_trimestral",
-            "cantidades_expo_interanual"
-          ],
-          "titulo": "Índices de precios y cantidades del comercio exterior. Tercer trimestre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipcext_11_260C47AFE7FE.pdf"
-        },
-        {
-          "fecha": "2026-11-03",
-          "hora": "16:00",
-          "series": [
-            "cantidades_impo",
-            "cantidades_impo_trimestral",
-            "cantidades_impo_interanual"
-          ],
-          "titulo": "Índices de precios y cantidades del comercio exterior. Tercer trimestre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipcext_11_260C47AFE7FE.pdf"
-        },
-        {
-          "fecha": "2026-11-03",
-          "hora": "16:00",
-          "series": [
-            "precios_expo",
-            "precios_expo_trimestral",
-            "precios_expo_interanual"
-          ],
-          "titulo": "Índices de precios y cantidades del comercio exterior. Tercer trimestre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipcext_11_260C47AFE7FE.pdf"
-        },
-        {
-          "fecha": "2026-11-03",
-          "hora": "16:00",
-          "series": [
-            "terminos_intercambio",
-            "terminos_intercambio_trimestral",
-            "terminos_intercambio_interanual"
-          ],
-          "titulo": "Índices de precios y cantidades del comercio exterior. Tercer trimestre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipcext_11_260C47AFE7FE.pdf"
-        },
-        {
-          "fecha": "2026-11-05",
-          "hora": "16:00",
-          "series": [
-            "ipi_pesquero",
-            "ipi_pesquero_interanual"
-          ],
-          "titulo": "Índice de producción industrial pesquero (IPI pesquero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_11_26310DF18E1B.pdf"
-        },
-        {
-          "fecha": "2026-11-05",
-          "hora": "16:00",
-          "series": [
-            "ipi_pesquero_desest",
-            "ipi_pesquero_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial pesquero (IPI pesquero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_11_26310DF18E1B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "gas",
-            "gas_interanual",
-            "gas_desest",
-            "gas_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "gas_no_convencional"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi",
-            "ipi_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_alimentos",
-            "ipi_alimentos_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_alimentos_desest",
-            "ipi_alimentos_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_automotores",
-            "ipi_automotores_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_automotores_desest",
-            "ipi_automotores_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_caucho_plastico",
-            "ipi_caucho_plastico_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_caucho_plastico_desest",
-            "ipi_caucho_plastico_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_desest",
-            "ipi_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_madera_papel_edicion",
-            "ipi_madera_papel_edicion_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_madera_papel_edicion_desest",
-            "ipi_madera_papel_edicion_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_maquinaria_equipo",
-            "ipi_maquinaria_equipo_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_maquinaria_equipo_desest",
-            "ipi_maquinaria_equipo_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_metalicas_basicas",
-            "ipi_metalicas_basicas_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_metalicas_basicas_desest",
-            "ipi_metalicas_basicas_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_minerales_no_metalicos",
-            "ipi_minerales_no_metalicos_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_minerales_no_metalicos_desest",
-            "ipi_minerales_no_metalicos_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_minero",
-            "ipi_minero_interanual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_minero_desest",
-            "ipi_minero_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_muebles_otras",
-            "ipi_muebles_otras_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_muebles_otras_desest",
-            "ipi_muebles_otras_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_otro_transporte",
-            "ipi_otro_transporte_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_otro_transporte_desest",
-            "ipi_otro_transporte_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_otros_equipos",
-            "ipi_otros_equipos_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_otros_equipos_desest",
-            "ipi_otros_equipos_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_prendas_cuero_calzado",
-            "ipi_prendas_cuero_calzado_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_prendas_cuero_calzado_desest",
-            "ipi_prendas_cuero_calzado_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_productos_metal",
-            "ipi_productos_metal_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_productos_metal_desest",
-            "ipi_productos_metal_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_quimicos",
-            "ipi_quimicos_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_quimicos_desest",
-            "ipi_quimicos_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_refinacion_petroleo",
-            "ipi_refinacion_petroleo_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_refinacion_petroleo_desest",
-            "ipi_refinacion_petroleo_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_tabaco",
-            "ipi_tabaco_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_tabaco_desest",
-            "ipi_tabaco_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_textiles",
-            "ipi_textiles_interanual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "ipi_textiles_desest",
-            "ipi_textiles_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "isac",
-            "isac_interanual"
-          ],
-          "titulo": "Indicadores de coyuntura de la actividad de la construcción. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_11_26F4E69BED3F.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "isac_desest",
-            "isac_desest_mensual"
-          ],
-          "titulo": "Indicadores de coyuntura de la actividad de la construcción. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_11_26F4E69BED3F.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "litio",
-            "litio_mensual",
-            "litio_interanual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "molienda_oleaginosas",
-            "molienda_oleaginosas_interanual",
-            "molienda_oleaginosas_desest",
-            "molienda_oleaginosas_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "oro_plata",
-            "oro_plata_interanual",
-            "oro_plata_desest",
-            "oro_plata_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "petroleo",
-            "petroleo_interanual",
-            "petroleo_desest",
-            "petroleo_desest_mensual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-06",
-          "hora": "16:00",
-          "series": [
-            "petroleo_no_convencional",
-            "petroleo_no_convencional_mensual",
-            "petroleo_no_convencional_interanual"
-          ],
-          "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf"
-        },
-        {
-          "fecha": "2026-11-09",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Visita del papa León XIV",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-11-11",
           "hora": null,
           "series": [],
@@ -100977,364 +100059,6 @@
           "fechaLiquidacion": "2026-11-13",
           "organismo": "Tesoro",
           "origen": "amauta"
-        },
-        {
-          "fecha": "2026-11-11",
-          "hora": "16:00",
-          "series": [
-            "issp",
-            "issp_interanual"
-          ],
-          "titulo": "Indicador sintético de servicios públicos (ISSP). Agosto de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/issp_11_26413980E871.pdf"
-        },
-        {
-          "fecha": "2026-11-11",
-          "hora": "16:00",
-          "series": [
-            "issp_desest",
-            "issp_desest_mensual"
-          ],
-          "titulo": "Indicador sintético de servicios públicos (ISSP). Agosto de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/issp_11_26413980E871.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "cba",
-            "cba_mensual",
-            "cba_real_ipc",
-            "cba_real_ipc_interanual",
-            "cba_real_ipc_mensual",
-            "cba_real_salarios",
-            "cba_real_salarios_mensual"
-          ],
-          "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7C2106.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "cbt",
-            "cbt_mensual",
-            "cbt_interanual",
-            "cbt_real_ipc",
-            "cbt_real_ipc_interanual",
-            "cbt_real_ipc_mensual",
-            "cbt_real_salarios",
-            "cbt_real_salarios_mensual"
-          ],
-          "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7C2106.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_alimentos",
-            "ipc_alimentos_mensual",
-            "ipc_alimentos_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_alquileres_gba",
-            "ipc_alquileres_gba_mensual",
-            "ipc_alquileres_gba_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_bebidas_tabaco",
-            "ipc_bebidas_tabaco_mensual",
-            "ipc_bebidas_tabaco_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_bienes",
-            "ipc_bienes_mensual",
-            "ipc_bienes_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_bienes_servicios_varios",
-            "ipc_bienes_servicios_varios_mensual",
-            "ipc_bienes_servicios_varios_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_comunicacion",
-            "ipc_comunicacion_mensual",
-            "ipc_comunicacion_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_cuyo",
-            "ipc_cuyo_mensual",
-            "ipc_cuyo_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_educacion",
-            "ipc_educacion_mensual",
-            "ipc_educacion_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_equipamiento_hogar",
-            "ipc_equipamiento_hogar_mensual",
-            "ipc_equipamiento_hogar_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_estacional",
-            "ipc_estacional_mensual",
-            "ipc_estacional_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_gba",
-            "ipc_gba_mensual",
-            "ipc_gba_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_nivel_general",
-            "ipc_mensual",
-            "ipc_mensual_mm3",
-            "ipc_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_noreste",
-            "ipc_noreste_mensual",
-            "ipc_noreste_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_noroeste",
-            "ipc_noroeste_mensual",
-            "ipc_noroeste_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_nucleo",
-            "ipc_nucleo_interanual",
-            "ipc_nucleo_mensual",
-            "ipc_nucleo_mensual_mm3",
-            "ipc_nucleo_mensual_mm12"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_pampeana",
-            "ipc_pampeana_mensual",
-            "ipc_pampeana_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_patagonia",
-            "ipc_patagonia_mensual",
-            "ipc_patagonia_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_prendas",
-            "ipc_prendas_mensual",
-            "ipc_prendas_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_recreacion",
-            "ipc_recreacion_mensual",
-            "ipc_recreacion_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_regulados",
-            "ipc_regulados_interanual",
-            "ipc_regulados_mensual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_restaurantes",
-            "ipc_restaurantes_mensual",
-            "ipc_restaurantes_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_salud",
-            "ipc_salud_mensual",
-            "ipc_salud_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_servicios",
-            "ipc_servicios_mensual",
-            "ipc_servicios_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_transporte",
-            "ipc_transporte_mensual",
-            "ipc_transporte_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
-        },
-        {
-          "fecha": "2026-11-12",
-          "hora": "16:00",
-          "series": [
-            "ipc_vivienda",
-            "ipc_vivienda_mensual",
-            "ipc_vivienda_interanual"
-          ],
-          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf"
         },
         {
           "fecha": "2026-11-13",
@@ -101349,699 +100073,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-11-13",
-          "hora": "16:00",
-          "series": [
-            "capacidad_instalada"
-          ],
-          "titulo": "Utilización de la capacidad instalada en la industria (UCII). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/capacidad_11_263FB01AE89B.pdf"
-        },
-        {
-          "fecha": "2026-11-13",
-          "hora": "16:00",
-          "series": [
-            "salarios_nivel_general",
-            "salarios_nivel_general_real",
-            "salarios_nivel_general_real_mensual",
-            "salarios_nivel_general_real_interanual"
-          ],
-          "titulo": "Índice de salarios. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf"
-        },
-        {
-          "fecha": "2026-11-13",
-          "hora": "16:00",
-          "series": [
-            "salarios_no_registrados",
-            "salarios_no_registrados_real",
-            "salarios_no_registrados_real_mensual",
-            "salarios_no_registrados_real_interanual"
-          ],
-          "titulo": "Índice de salarios. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf"
-        },
-        {
-          "fecha": "2026-11-13",
-          "hora": "16:00",
-          "series": [
-            "salarios_privados",
-            "salarios_privados_real",
-            "salarios_privados_real_interanual",
-            "salarios_privados_real_mensual"
-          ],
-          "titulo": "Índice de salarios. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf"
-        },
-        {
-          "fecha": "2026-11-13",
-          "hora": "16:00",
-          "series": [
-            "salarios_publicos",
-            "salarios_publicos_real",
-            "salarios_publicos_real_interanual",
-            "salarios_publicos_real_mensual"
-          ],
-          "titulo": "Índice de salarios. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf"
-        },
-        {
-          "fecha": "2026-11-13",
-          "hora": "16:00",
-          "series": [
-            "salarios_registrados",
-            "salarios_registrados_real",
-            "salarios_registrados_real_mensual",
-            "salarios_registrados_real_interanual"
-          ],
-          "titulo": "Índice de salarios. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf"
-        },
-        {
-          "fecha": "2026-11-16",
-          "hora": "16:00",
-          "series": [
-            "crianza_1_3",
-            "crianza_1_3_mensual",
-            "crianza_1_3_interanual"
-          ],
-          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_11_26F9D722BE15.pdf"
-        },
-        {
-          "fecha": "2026-11-16",
-          "hora": "16:00",
-          "series": [
-            "crianza_4_5",
-            "crianza_4_5_mensual",
-            "crianza_4_5_interanual"
-          ],
-          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_11_26F9D722BE15.pdf"
-        },
-        {
-          "fecha": "2026-11-16",
-          "hora": "16:00",
-          "series": [
-            "crianza_6_12",
-            "crianza_6_12_mensual",
-            "crianza_6_12_interanual"
-          ],
-          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_11_26F9D722BE15.pdf"
-        },
-        {
-          "fecha": "2026-11-16",
-          "hora": "16:00",
-          "series": [
-            "crianza_menor_1",
-            "crianza_menor_1_mensual",
-            "crianza_menor_1_interanual"
-          ],
-          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_11_26F9D722BE15.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "icc",
-            "icc_interanual",
-            "icc_mensual"
-          ],
-          "titulo": "Índice del costo de la construcción (ICC). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_11_266E108A19A1.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "icc_mano_de_obra",
-            "icc_mano_de_obra_mensual",
-            "icc_mano_de_obra_interanual"
-          ],
-          "titulo": "Índice del costo de la construcción (ICC). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_11_266E108A19A1.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "icc_materiales",
-            "icc_materiales_mensual",
-            "icc_materiales_interanual"
-          ],
-          "titulo": "Índice del costo de la construcción (ICC). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_11_266E108A19A1.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "ipib",
-            "ipib_mensual",
-            "ipib_interanual"
-          ],
-          "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "ipim",
-            "ipim_interanual",
-            "ipim_mensual"
-          ],
-          "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "ipim_importados",
-            "ipim_importados_mensual",
-            "ipim_importados_interanual"
-          ],
-          "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "ipim_manufacturados",
-            "ipim_manufacturados_mensual",
-            "ipim_manufacturados_interanual"
-          ],
-          "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "ipim_primarios",
-            "ipim_primarios_mensual",
-            "ipim_primarios_interanual"
-          ],
-          "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf"
-        },
-        {
-          "fecha": "2026-11-17",
-          "hora": "16:00",
-          "series": [
-            "ipp",
-            "ipp_mensual",
-            "ipp_interanual"
-          ],
-          "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "confianza_industria"
-          ],
-          "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas noviembre de 2026- enero de 2027",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_11_2637A2322143.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "confianza_supermercados"
-          ],
-          "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas noviembre de 2026-enero de 2027",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_11_26471E9BC53F.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expectativa_produccion_industria"
-          ],
-          "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas noviembre de 2026- enero de 2027",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_11_2637A2322143.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expectativa_ventas_supermercados"
-          ],
-          "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas noviembre de 2026-enero de 2027",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_11_26471E9BC53F.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_brasil",
-            "expo_brasil_mensual",
-            "expo_brasil_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_china",
-            "expo_china_mensual",
-            "expo_china_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_combustibles",
-            "expo_combustibles_mensual",
-            "expo_combustibles_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_eeuu",
-            "expo_eeuu_mensual",
-            "expo_eeuu_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_moa",
-            "expo_moa_mensual",
-            "expo_moa_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_moi",
-            "expo_moi_mensual",
-            "expo_moi_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_primarios",
-            "expo_primarios_mensual",
-            "expo_primarios_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "expo_ue",
-            "expo_ue_mensual",
-            "expo_ue_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "exportaciones",
-            "exportaciones_interanual",
-            "expo_efecto_precio",
-            "expo_efecto_cantidad"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "exportaciones_desest",
-            "exportaciones_desest_mensual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "ica_cantidades_expo",
-            "ica_cantidades_expo_interanual",
-            "ica_cantidades_expo_desest",
-            "ica_cantidades_expo_desest_mensual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "ica_cantidades_impo",
-            "ica_cantidades_impo_interanual",
-            "ica_cantidades_impo_desest",
-            "ica_cantidades_impo_desest_mensual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "ica_precios_expo",
-            "ica_precios_expo_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "ica_precios_impo",
-            "ica_precios_impo_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_brasil",
-            "impo_brasil_mensual",
-            "impo_brasil_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_capital",
-            "impo_capital_interanual",
-            "impo_capital_desest",
-            "impo_capital_desest_mensual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_china",
-            "impo_china_mensual",
-            "impo_china_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_combustibles",
-            "impo_combustibles_mensual",
-            "impo_combustibles_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_consumo",
-            "impo_consumo_interanual",
-            "impo_consumo_desest",
-            "impo_consumo_desest_mensual",
-            "impo_consumo_vehiculos"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_eeuu",
-            "impo_eeuu_mensual",
-            "impo_eeuu_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_intermedios",
-            "impo_intermedios_interanual",
-            "impo_intermedios_desest",
-            "impo_intermedios_desest_mensual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_piezas",
-            "impo_piezas_mensual",
-            "impo_piezas_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_resto"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_ue",
-            "impo_ue_mensual",
-            "impo_ue_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "impo_vehiculos",
-            "impo_vehiculos_mensual",
-            "impo_vehiculos_interanual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "importaciones",
-            "importaciones_interanual",
-            "impo_efecto_precio",
-            "impo_efecto_cantidad"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "importaciones_desest",
-            "importaciones_desest_mensual"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-19",
-          "hora": "16:00",
-          "series": [
-            "saldo_comercial"
-          ],
-          "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf"
-        },
-        {
-          "fecha": "2026-11-23",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día de la Soberanía Nacional (20/11)",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "trasladable",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-11-24",
-          "hora": "16:00",
-          "series": [
-            "emae",
-            "emae_interanual"
-          ],
-          "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf"
-        },
-        {
-          "fecha": "2026-11-24",
-          "hora": "16:00",
-          "series": [
-            "emae_agro",
-            "emae_agro_interanual",
-            "emae_agro_desest",
-            "emae_agro_desest_mensual"
-          ],
-          "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf"
-        },
-        {
-          "fecha": "2026-11-24",
-          "hora": "16:00",
-          "series": [
-            "emae_construccion",
-            "emae_construccion_interanual",
-            "emae_construccion_desest",
-            "emae_construccion_desest_mensual"
-          ],
-          "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf"
-        },
-        {
-          "fecha": "2026-11-24",
-          "hora": "16:00",
-          "series": [
-            "emae_desest",
-            "emae_desest_mensual"
-          ],
-          "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf"
-        },
-        {
-          "fecha": "2026-11-24",
-          "hora": "16:00",
-          "series": [
-            "emae_industria",
-            "emae_industria_interanual",
-            "emae_industria_desest",
-            "emae_industria_desest_mensual"
-          ],
-          "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf"
-        },
-        {
-          "fecha": "2026-11-24",
-          "hora": "16:00",
-          "series": [
-            "emae_mineria",
-            "emae_mineria_interanual",
-            "emae_mineria_desest",
-            "emae_mineria_desest_mensual"
-          ],
-          "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf"
-        },
-        {
           "fecha": "2026-11-25",
           "hora": "10:30",
           "series": [],
@@ -102051,83 +100082,6 @@
           "tipo": "eeuu",
           "organismo": "BEA",
           "origen": "amauta"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "electrodomesticos",
-            "electrodomesticos_interanual"
-          ],
-          "titulo": "Encuesta de comercios de electrodomésticos y artículos para el hogar. Tercer trimestre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/electro_11_265443C13A2C.pdf"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "mayoristas",
-            "mayoristas_interanual"
-          ],
-          "titulo": "Encuesta de autoservicios mayoristas. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_11_260629402B2A.pdf"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "mayoristas_desest",
-            "mayoristas_desest_mensual"
-          ],
-          "titulo": "Encuesta de autoservicios mayoristas. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_11_260629402B2A.pdf"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "shoppings",
-            "shoppings_interanual"
-          ],
-          "titulo": "Encuesta nacional de centros de compras. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/com_11_26E8D320D603.pdf"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "shoppings_desest",
-            "shoppings_desest_mensual"
-          ],
-          "titulo": "Encuesta nacional de centros de compras. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/com_11_26E8D320D603.pdf"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "supermercados",
-            "supermercados_interanual"
-          ],
-          "titulo": "Encuesta de supermercados. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/super_11_261C1C518934.pdf"
-        },
-        {
-          "fecha": "2026-11-25",
-          "hora": "16:00",
-          "series": [
-            "supermercados_desest",
-            "supermercados_desest_mensual"
-          ],
-          "titulo": "Encuesta de supermercados. Septiembre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/super_11_261C1C518934.pdf"
         },
         {
           "fecha": "2026-11-26",
@@ -102142,66 +100096,6 @@
           "origen": "amauta"
         },
         {
-          "fecha": "2026-11-27",
-          "hora": "16:00",
-          "series": [
-            "maquinaria_agricola",
-            "maquinaria_agricola_interanual"
-          ],
-          "titulo": "Informe de la industria de maquinaria agrícola. Tercer trimestre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/maq_agricola_11_26C136AAED15.pdf"
-        },
-        {
-          "fecha": "2026-11-27",
-          "hora": "16:00",
-          "series": [
-            "turistas_no_residentes",
-            "turistas_no_residentes_mensual",
-            "turistas_no_residentes_interanual",
-            "turismo_saldo"
-          ],
-          "titulo": "Estadísticas de turismo internacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_11_26A0994DC2F7.pdf"
-        },
-        {
-          "fecha": "2026-11-27",
-          "hora": "16:00",
-          "series": [
-            "turistas_no_residentes_aereo_desest",
-            "turistas_no_residentes_aereo_desest_interanual",
-            "turistas_no_residentes_aereo_desest_mensual"
-          ],
-          "titulo": "Estadísticas de turismo internacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_11_26A0994DC2F7.pdf"
-        },
-        {
-          "fecha": "2026-11-27",
-          "hora": "16:00",
-          "series": [
-            "turistas_residentes",
-            "turistas_residentes_mensual",
-            "turistas_residentes_interanual"
-          ],
-          "titulo": "Estadísticas de turismo internacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_11_26A0994DC2F7.pdf"
-        },
-        {
-          "fecha": "2026-11-27",
-          "hora": "16:00",
-          "series": [
-            "turistas_residentes_aereo_desest",
-            "turistas_residentes_aereo_desest_interanual",
-            "turistas_residentes_aereo_desest_mensual"
-          ],
-          "titulo": "Estadísticas de turismo internacional. Octubre de 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_11_26A0994DC2F7.pdf"
-        },
-        {
           "fecha": "2026-11-30",
           "hora": null,
           "series": [],
@@ -102212,42 +100106,6 @@
           "licitacion": "2026-11-26",
           "organismo": "Tesoro",
           "origen": "amauta"
-        },
-        {
-          "fecha": "2026-11-30",
-          "hora": "16:00",
-          "series": [
-            "dotacion_apn",
-            "dotacion_apn_mensual",
-            "dotacion_apn_interanual"
-          ],
-          "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Octubre 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_11_26472425F7B7.pdf"
-        },
-        {
-          "fecha": "2026-11-30",
-          "hora": "16:00",
-          "series": [
-            "dotacion_empresas_estado",
-            "dotacion_empresas_estado_mensual",
-            "dotacion_empresas_estado_interanual"
-          ],
-          "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Octubre 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_11_26472425F7B7.pdf"
-        },
-        {
-          "fecha": "2026-11-30",
-          "hora": "16:00",
-          "series": [
-            "dotacion_estado",
-            "dotacion_estado_interanual",
-            "dotacion_estado_mensual"
-          ],
-          "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Octubre 2026",
-          "metodo": "oficial",
-          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_11_26472425F7B7.pdf"
         },
         {
           "fecha": "2026-12-04",
@@ -102292,30 +100150,6 @@
           "titulo": "Índice de producción industrial pesquero (IPI pesquero). Octubre de 2026",
           "metodo": "oficial",
           "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_12_26235E7F29D2.pdf"
-        },
-        {
-          "fecha": "2026-12-07",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Puente turístico no laborable",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "puente",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
-          "fecha": "2026-12-08",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Día de la Inmaculada Concepción de María",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
         },
         {
           "fecha": "2026-12-09",
@@ -104342,18 +102176,6 @@
           "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_12_26AB895A813D.pdf"
         },
         {
-          "fecha": "2026-12-25",
-          "hora": null,
-          "series": [],
-          "titulo": "Feriado — Navidad",
-          "metodo": "oficial",
-          "url": "https://www.argentina.gob.ar/interior/feriados",
-          "tipo": "feriado",
-          "subtipo": "inamovible",
-          "organismo": "Nacional",
-          "origen": "amauta"
-        },
-        {
           "fecha": "2026-12-28",
           "hora": "16:00",
           "series": [
@@ -104454,692 +102276,6 @@
           "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Noviembre de 2026",
           "metodo": "oficial",
           "url": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_12_2613B683799B.pdf"
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "base_monetaria",
-            "base_monetaria_prom",
-            "base_monetaria_prom_var_mensual"
-          ],
-          "titulo": "Base monetaria",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcra_lebac_pesos",
-            "pasivos_remunerados_bcra",
-            "pasivos_remunerados_bcra_pesos_usd",
-            "pasivos_remunerados_bcra_usd",
-            "pasivos_remunerados_bcra_usd_mensual",
-            "pasivos_bcra_ars",
-            "pasivos_bcra_pbi",
-            "pasivos_bcra_pbi_dif_mensual",
-            "pasivos_bcra_pbi_dif_interanual"
-          ],
-          "titulo": "LEBAC, NOBAC y letras del BCRA en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcra_leliq"
-          ],
-          "titulo": "LELIQ y NOTALIQ",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcra_letras_usd",
-            "bcra_letras_usd_fin_de_mes",
-            "bcra_letras_usd_anual",
-            "bcra_letras_usd_brecha_ars_anual"
-          ],
-          "titulo": "LEBAC en dólares, LEDIV y BOPREAL",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcra_nocom"
-          ],
-          "titulo": "NOCOM",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcra_pases_pasivos"
-          ],
-          "titulo": "Pases pasivos del BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bcra_repo_saldo"
-          ],
-          "titulo": "Operaciones de corto plazo del BCRA (REPO)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_circulante_publico",
-            "m2_privado",
-            "depositos_vista_remunerados_empresas",
-            "m3_privado",
-            "plazo_fijo_y_otros_privados",
-            "m2_privado_prom",
-            "m2_privado_prom_var_mensual",
-            "m3_privado_prom",
-            "m3_privado_prom_var_mensual"
-          ],
-          "titulo": "Circulante en poder del público",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_cuenta_corriente_bcra"
-          ],
-          "titulo": "Cuenta corriente de los bancos en el BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_efectivo_entidades"
-          ],
-          "titulo": "Efectivo en entidades financieras",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_adelantos"
-          ],
-          "titulo": "Base monetaria, factor: adelantos transitorios al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_compras_privado"
-          ],
-          "titulo": "Base monetaria, factor: compras de divisas al sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_compras_tesoro"
-          ],
-          "titulo": "Base monetaria, factor: compras de divisas al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_intereses"
-          ],
-          "titulo": "Base monetaria, factor: intereses, primas y remuneración de cuentas corrientes",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_lebac"
-          ],
-          "titulo": "Base monetaria, factor: LEBAC y NOBAC",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_lefi"
-          ],
-          "titulo": "Base monetaria, factor: LEFI",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_leliq"
-          ],
-          "titulo": "Base monetaria, factor: LELIQ y NOTALIQ",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_otros"
-          ],
-          "titulo": "Base monetaria, factor: otros factores",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_pases"
-          ],
-          "titulo": "Base monetaria, factor: pases",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_redescuentos"
-          ],
-          "titulo": "Base monetaria, factor: redescuentos y adelantos a bancos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_resto_tesoro"
-          ],
-          "titulo": "Base monetaria, factor: resto de operaciones con el Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_total",
-            "base_monetaria_var_usd"
-          ],
-          "titulo": "Variación diaria de la base monetaria",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "bm_factor_utilidades"
-          ],
-          "titulo": "Base monetaria, factor: transferencia de utilidades al Tesoro",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "depositos_ca_privados"
-          ],
-          "titulo": "Depósitos en caja de ahorros del sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "depositos_cc_privados"
-          ],
-          "titulo": "Depósitos en cuenta corriente del sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "depositos_privados_pesos_m",
-            "depositos_privados_pesos"
-          ],
-          "titulo": "Depósitos en pesos del sector privado",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "itcrm",
-            "itcrm_en_el_mes",
-            "itcrm_interanual",
-            "itcrm_var_anio",
-            "itcrm_presidencias"
-          ],
-          "titulo": "Tipo de cambio real multilateral",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "m2_privado_transaccional",
-            "depositos_vista_no_remunerados",
-            "m2_privado_transaccional_prom",
-            "m2_privado_transaccional_prom_var_mensual"
-          ],
-          "titulo": "M2 privado transaccional",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "m2_total",
-            "depositos_vista_publicos"
-          ],
-          "titulo": "M2",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_adelantos",
-            "prestamos_comerciales",
-            "prestamos_comerciales_m",
-            "prestamos_comerciales_real",
-            "prestamos_comerciales_real_interanual",
-            "prestamos_comerciales_real_desest",
-            "prestamos_comerciales_real_desest_mensual",
-            "prestamos_adelantos_m",
-            "prestamos_adelantos_real",
-            "prestamos_adelantos_real_interanual",
-            "prestamos_adelantos_peso"
-          ],
-          "titulo": "Préstamos en adelantos en cuenta",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_documentos",
-            "prestamos_documentos_m",
-            "prestamos_documentos_real",
-            "prestamos_documentos_real_interanual",
-            "prestamos_documentos_peso"
-          ],
-          "titulo": "Préstamos en documentos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_hipotecarios",
-            "prestamos_hipotecarios_m",
-            "prestamos_hipotecarios_real",
-            "prestamos_hipotecarios_real_mensual",
-            "prestamos_hipotecarios_real_interanual",
-            "prestamos_hipotecarios_peso"
-          ],
-          "titulo": "Préstamos hipotecarios en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_personales",
-            "prestamos_personales_m",
-            "prestamos_personales_real",
-            "prestamos_personales_real_interanual",
-            "prestamos_personales_peso"
-          ],
-          "titulo": "Préstamos personales en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_prendarios",
-            "prestamos_prendarios_m",
-            "prestamos_prendarios_real",
-            "prestamos_prendarios_real_interanual",
-            "prestamos_prendarios_peso"
-          ],
-          "titulo": "Préstamos prendarios en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_privados_pesos",
-            "prestamos_privados_pesos_m",
-            "prestamos_privados_pesos_real",
-            "prestamos_privados_pesos_real_interanual",
-            "prestamos_privados_pesos_usd_m",
-            "prestamos_total_usd_m",
-            "prestamos_total_usd_mensual",
-            "prestamos_depositos"
-          ],
-          "titulo": "Préstamos al sector privado en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_privados_usd",
-            "prestamos_privados_usd_m",
-            "prestamos_privados_usd_mensual",
-            "prestamos_privados_usd_interanual"
-          ],
-          "titulo": "Préstamos al sector privado en dólares",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "prestamos_tarjetas",
-            "prestamos_tarjetas_m",
-            "prestamos_tarjetas_real",
-            "prestamos_tarjetas_real_interanual",
-            "prestamos_tarjetas_real_desest",
-            "prestamos_tarjetas_real_desest_mensual",
-            "prestamos_tarjetas_peso"
-          ],
-          "titulo": "Préstamos con tarjeta de crédito en pesos",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas"
-          ],
-          "titulo": "Reservas internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas_compras_divisas"
-          ],
-          "titulo": "Compras de dólares del BCRA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas_fac_efectivo_minimo"
-          ],
-          "titulo": "Reservas, factor: efectivo mínimo",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas_fac_organismos"
-          ],
-          "titulo": "Reservas, factor: organismos internacionales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas_fac_otros"
-          ],
-          "titulo": "Reservas, factor: otros",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas_fac_sector_publico"
-          ],
-          "titulo": "Reservas, factor: otras operaciones del sector público",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "reservas_var_diaria",
-            "credito_interno_aporte_reservas"
-          ],
-          "titulo": "Variación diaria de las reservas",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "riesgo_pais"
-          ],
-          "titulo": "Riesgo país",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tasa_adelantos"
-          ],
-          "titulo": "Tasa de adelantos en cuenta corriente",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tasa_badlar",
-            "tasa_badlar_real_ex_ante",
-            "tasa_badlar_real_ex_post"
-          ],
-          "titulo": "Tasa BADLAR (bancos privados)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tasa_personales",
-            "tasa_personales_real_ex_ante"
-          ],
-          "titulo": "Tasa de préstamos personales",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tasa_plazo_fijo",
-            "tasa_plazo_fijo_real_ex_ante",
-            "tasa_plazo_fijo_real_ex_post"
-          ],
-          "titulo": "Tasa de plazo fijo a 30 días",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tasa_tamar",
-            "tasa_tamar_real_ex_ante",
-            "tasa_tamar_real_ex_post"
-          ],
-          "titulo": "Tasa TAMAR (bancos privados)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_blue",
-            "tc_blue_en_el_mes",
-            "tc_blue_interanual",
-            "brecha_blue"
-          ],
-          "titulo": "Dólar blue",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_bna",
-            "tc_bna_en_el_mes",
-            "tc_bna_interanual"
-          ],
-          "titulo": "Dólar BNA",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_ccl",
-            "tc_ccl_en_el_mes",
-            "tc_ccl_interanual",
-            "brecha_ccl",
-            "brecha_ccl_mep",
-            "tc_financiero",
-            "tc_financiero_fin_de_mes",
-            "tc_financiero_anual",
-            "brecha_cambiaria_anual"
-          ],
-          "titulo": "Dólar contado con liquidación",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_mayorista",
-            "tc_mayorista_en_el_mes",
-            "tc_mayorista_interanual"
-          ],
-          "titulo": "Tipo de cambio mayorista",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_mayorista_promedio_mensual",
-            "tc_mayorista_promedio_trimestral",
-            "tc_mayorista_historico",
-            "tc_mayorista_fin_de_mes",
-            "tc_mayorista_anual"
-          ],
-          "titulo": "Tipo de cambio mayorista (desde 2003)",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_mep",
-            "tc_mep_en_el_mes",
-            "tc_mep_interanual",
-            "brecha_mep"
-          ],
-          "titulo": "Dólar MEP",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tc_minorista",
-            "tc_minorista_en_el_mes",
-            "tc_minorista_interanual"
-          ],
-          "titulo": "Tipo de cambio minorista",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2026-12-31",
-          "hora": null,
-          "series": [
-            "tesoro_depositos_bcra"
-          ],
-          "titulo": "Depósitos del Tesoro en el BCRA",
-          "metodo": "estimada",
-          "url": null
         },
         {
           "fecha": "2027-01-01",
@@ -105447,20 +102583,6 @@
             "itcrm_presidencias"
           ],
           "titulo": "Tipo de cambio real multilateral",
-          "metodo": "estimada",
-          "url": null
-        },
-        {
-          "fecha": "2027-01-04",
-          "hora": null,
-          "series": [
-            "liquidacion_agro",
-            "liquidacion_agro_mensual",
-            "liquidacion_agro_interanual",
-            "liquidacion_agro_desest",
-            "liquidacion_agro_desest_mensual"
-          ],
-          "titulo": "Liquidación de divisas del agro (CIARA-CEC)",
           "metodo": "estimada",
           "url": null
         },
@@ -158718,6 +155840,732 @@
           "origen": "amauta"
         },
         {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "base_monetaria",
+            "base_monetaria_prom",
+            "base_monetaria_prom_var_mensual"
+          ],
+          "titulo": "Base monetaria",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bcra_lebac_pesos",
+            "pasivos_remunerados_bcra",
+            "pasivos_remunerados_bcra_pesos_usd",
+            "pasivos_remunerados_bcra_usd",
+            "pasivos_remunerados_bcra_usd_mensual",
+            "pasivos_bcra_ars",
+            "pasivos_bcra_pbi",
+            "pasivos_bcra_pbi_dif_mensual",
+            "pasivos_bcra_pbi_dif_interanual"
+          ],
+          "titulo": "LEBAC, NOBAC y letras del BCRA en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bcra_leliq"
+          ],
+          "titulo": "LELIQ y NOTALIQ",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bcra_letras_usd",
+            "bcra_letras_usd_fin_de_mes",
+            "bcra_letras_usd_anual",
+            "bcra_letras_usd_brecha_ars_anual"
+          ],
+          "titulo": "LEBAC en dólares, LEDIV y BOPREAL",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bcra_nocom"
+          ],
+          "titulo": "NOCOM",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bcra_pases_pasivos"
+          ],
+          "titulo": "Pases pasivos del BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bcra_repo_saldo"
+          ],
+          "titulo": "Operaciones de corto plazo del BCRA (REPO)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_circulante_publico",
+            "m2_privado",
+            "depositos_vista_remunerados_empresas",
+            "m3_privado",
+            "plazo_fijo_y_otros_privados",
+            "m2_privado_prom",
+            "m2_privado_prom_var_mensual",
+            "m3_privado_prom",
+            "m3_privado_prom_var_mensual"
+          ],
+          "titulo": "Circulante en poder del público",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_cuenta_corriente_bcra"
+          ],
+          "titulo": "Cuenta corriente de los bancos en el BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_efectivo_entidades"
+          ],
+          "titulo": "Efectivo en entidades financieras",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_adelantos"
+          ],
+          "titulo": "Base monetaria, factor: adelantos transitorios al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_compras_privado"
+          ],
+          "titulo": "Base monetaria, factor: compras de divisas al sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_compras_tesoro"
+          ],
+          "titulo": "Base monetaria, factor: compras de divisas al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_intereses"
+          ],
+          "titulo": "Base monetaria, factor: intereses, primas y remuneración de cuentas corrientes",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_lebac"
+          ],
+          "titulo": "Base monetaria, factor: LEBAC y NOBAC",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_lefi"
+          ],
+          "titulo": "Base monetaria, factor: LEFI",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_leliq"
+          ],
+          "titulo": "Base monetaria, factor: LELIQ y NOTALIQ",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_otros"
+          ],
+          "titulo": "Base monetaria, factor: otros factores",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_pases"
+          ],
+          "titulo": "Base monetaria, factor: pases",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_redescuentos"
+          ],
+          "titulo": "Base monetaria, factor: redescuentos y adelantos a bancos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_resto_tesoro"
+          ],
+          "titulo": "Base monetaria, factor: resto de operaciones con el Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_total",
+            "base_monetaria_var_usd"
+          ],
+          "titulo": "Variación diaria de la base monetaria",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "bm_factor_utilidades"
+          ],
+          "titulo": "Base monetaria, factor: transferencia de utilidades al Tesoro",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "depositos_ca_privados"
+          ],
+          "titulo": "Depósitos en caja de ahorros del sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "depositos_cc_privados"
+          ],
+          "titulo": "Depósitos en cuenta corriente del sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "depositos_privados_pesos_m",
+            "depositos_privados_pesos"
+          ],
+          "titulo": "Depósitos en pesos del sector privado",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "itcrm",
+            "itcrm_en_el_mes",
+            "itcrm_interanual",
+            "itcrm_var_anio",
+            "itcrm_presidencias"
+          ],
+          "titulo": "Tipo de cambio real multilateral",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "liquidacion_agro",
+            "liquidacion_agro_mensual",
+            "liquidacion_agro_interanual",
+            "liquidacion_agro_desest",
+            "liquidacion_agro_desest_mensual"
+          ],
+          "titulo": "Liquidación de divisas del agro (CIARA-CEC)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "m2_privado_transaccional",
+            "depositos_vista_no_remunerados",
+            "m2_privado_transaccional_prom",
+            "m2_privado_transaccional_prom_var_mensual"
+          ],
+          "titulo": "M2 privado transaccional",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "m2_total",
+            "depositos_vista_publicos"
+          ],
+          "titulo": "M2",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "patentamientos_autos",
+            "patentamientos_autos_interanual",
+            "patentamientos_autos_desest",
+            "patentamientos_autos_desest_mensual"
+          ],
+          "titulo": "Patentamientos de automotores",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "patentamientos_motos",
+            "patentamientos_motos_interanual",
+            "patentamientos_motos_desest",
+            "patentamientos_motos_desest_mensual"
+          ],
+          "titulo": "Patentamientos de motos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_adelantos",
+            "prestamos_comerciales",
+            "prestamos_comerciales_m",
+            "prestamos_comerciales_real",
+            "prestamos_comerciales_real_interanual",
+            "prestamos_comerciales_real_desest",
+            "prestamos_comerciales_real_desest_mensual",
+            "prestamos_adelantos_m",
+            "prestamos_adelantos_real",
+            "prestamos_adelantos_real_interanual",
+            "prestamos_adelantos_peso"
+          ],
+          "titulo": "Préstamos en adelantos en cuenta",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_documentos",
+            "prestamos_documentos_m",
+            "prestamos_documentos_real",
+            "prestamos_documentos_real_interanual",
+            "prestamos_documentos_peso"
+          ],
+          "titulo": "Préstamos en documentos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_hipotecarios",
+            "prestamos_hipotecarios_m",
+            "prestamos_hipotecarios_real",
+            "prestamos_hipotecarios_real_mensual",
+            "prestamos_hipotecarios_real_interanual",
+            "prestamos_hipotecarios_peso"
+          ],
+          "titulo": "Préstamos hipotecarios en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_personales",
+            "prestamos_personales_m",
+            "prestamos_personales_real",
+            "prestamos_personales_real_interanual",
+            "prestamos_personales_peso"
+          ],
+          "titulo": "Préstamos personales en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_prendarios",
+            "prestamos_prendarios_m",
+            "prestamos_prendarios_real",
+            "prestamos_prendarios_real_interanual",
+            "prestamos_prendarios_peso"
+          ],
+          "titulo": "Préstamos prendarios en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_privados_pesos",
+            "prestamos_privados_pesos_m",
+            "prestamos_privados_pesos_real",
+            "prestamos_privados_pesos_real_interanual",
+            "prestamos_privados_pesos_usd_m",
+            "prestamos_total_usd_m",
+            "prestamos_total_usd_mensual",
+            "prestamos_depositos"
+          ],
+          "titulo": "Préstamos al sector privado en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_privados_usd",
+            "prestamos_privados_usd_m",
+            "prestamos_privados_usd_mensual",
+            "prestamos_privados_usd_interanual"
+          ],
+          "titulo": "Préstamos al sector privado en dólares",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "prestamos_tarjetas",
+            "prestamos_tarjetas_m",
+            "prestamos_tarjetas_real",
+            "prestamos_tarjetas_real_interanual",
+            "prestamos_tarjetas_real_desest",
+            "prestamos_tarjetas_real_desest_mensual",
+            "prestamos_tarjetas_peso"
+          ],
+          "titulo": "Préstamos con tarjeta de crédito en pesos",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas"
+          ],
+          "titulo": "Reservas internacionales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas_compras_divisas"
+          ],
+          "titulo": "Compras de dólares del BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas_fac_efectivo_minimo"
+          ],
+          "titulo": "Reservas, factor: efectivo mínimo",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas_fac_organismos"
+          ],
+          "titulo": "Reservas, factor: organismos internacionales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas_fac_otros"
+          ],
+          "titulo": "Reservas, factor: otros",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas_fac_sector_publico"
+          ],
+          "titulo": "Reservas, factor: otras operaciones del sector público",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "reservas_var_diaria",
+            "credito_interno_aporte_reservas"
+          ],
+          "titulo": "Variación diaria de las reservas",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "riesgo_pais"
+          ],
+          "titulo": "Riesgo país",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tasa_adelantos"
+          ],
+          "titulo": "Tasa de adelantos en cuenta corriente",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tasa_badlar",
+            "tasa_badlar_real_ex_ante",
+            "tasa_badlar_real_ex_post"
+          ],
+          "titulo": "Tasa BADLAR (bancos privados)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tasa_personales",
+            "tasa_personales_real_ex_ante"
+          ],
+          "titulo": "Tasa de préstamos personales",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tasa_plazo_fijo",
+            "tasa_plazo_fijo_real_ex_ante",
+            "tasa_plazo_fijo_real_ex_post"
+          ],
+          "titulo": "Tasa de plazo fijo a 30 días",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tasa_tamar",
+            "tasa_tamar_real_ex_ante",
+            "tasa_tamar_real_ex_post"
+          ],
+          "titulo": "Tasa TAMAR (bancos privados)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_blue",
+            "tc_blue_en_el_mes",
+            "tc_blue_interanual",
+            "brecha_blue"
+          ],
+          "titulo": "Dólar blue",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_bna",
+            "tc_bna_en_el_mes",
+            "tc_bna_interanual"
+          ],
+          "titulo": "Dólar BNA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_ccl",
+            "tc_ccl_en_el_mes",
+            "tc_ccl_interanual",
+            "brecha_ccl",
+            "brecha_ccl_mep",
+            "tc_financiero",
+            "tc_financiero_fin_de_mes",
+            "tc_financiero_anual",
+            "brecha_cambiaria_anual"
+          ],
+          "titulo": "Dólar contado con liquidación",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_mayorista",
+            "tc_mayorista_en_el_mes",
+            "tc_mayorista_interanual"
+          ],
+          "titulo": "Tipo de cambio mayorista",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_mayorista_promedio_mensual",
+            "tc_mayorista_promedio_trimestral",
+            "tc_mayorista_historico",
+            "tc_mayorista_fin_de_mes",
+            "tc_mayorista_anual"
+          ],
+          "titulo": "Tipo de cambio mayorista (desde 2003)",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_mep",
+            "tc_mep_en_el_mes",
+            "tc_mep_interanual",
+            "brecha_mep"
+          ],
+          "titulo": "Dólar MEP",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tc_minorista",
+            "tc_minorista_en_el_mes",
+            "tc_minorista_interanual"
+          ],
+          "titulo": "Tipo de cambio minorista",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-04-01",
+          "hora": null,
+          "series": [
+            "tesoro_depositos_bcra"
+          ],
+          "titulo": "Depósitos del Tesoro en el BCRA",
+          "metodo": "estimada",
+          "url": null
+        },
+        {
           "fecha": "2027-04-02",
           "hora": null,
           "series": [],
@@ -159137,8 +156985,8 @@
         }
       ],
       "amautaExtra": {
-        "generado": "2026-12-31T18:46:49.290497+00:00",
-        "conteo": 123,
+        "generado": "2027-01-01T00:37:48.886812+00:00",
+        "conteo": 103,
         "tipos": [
           "eeuu",
           "feriado",
@@ -160317,7 +158165,7 @@
         "observaciones": 274,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-21T19:04:59.250161+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -160684,7 +158532,7 @@
           "de": "ipc_nivel_general"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-15T19:13:43.772203+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -161052,7 +158900,7 @@
         "observaciones": 177,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-15T21:04:50.983196+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -161412,7 +159260,7 @@
         "observaciones": 24,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-21T11:17:02.393637+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -161541,11 +159389,11 @@
         "ultimoValor": 1628.805,
         "variacionUltimo": -1.1668,
         "frescura": "vigente",
-        "observaciones": 1937,
+        "observaciones": 1936,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
-        "vintage": "2026-12-30T21:50:26.336595+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "vintage": "2027-01-01T00:10:26.193456+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
           "1d",
@@ -168358,7 +166206,7 @@
         "observaciones": 443,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-18T19:08:52.762998+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -168726,7 +166574,7 @@
         "observaciones": 538,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-30T21:50:27.540838+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -170913,11 +168761,11 @@
         "ultimoValor": 52988822,
         "variacionUltimo": 1714735,
         "frescura": "vigente",
-        "observaciones": 1935,
+        "observaciones": 1934,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
-        "vintage": "2026-12-30T21:13:33.330720+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "vintage": "2027-01-01T00:13:50.910875+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
           "1d",
@@ -177722,7 +175570,7 @@
         "observaciones": 131,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-17T17:33:55.247017+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -178090,7 +175938,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-28T19:06:40.649525+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -178454,7 +176302,7 @@
         "observaciones": 178,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-09T19:14:37.915102+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -178818,7 +176666,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-09T19:03:16.284064+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179182,7 +177030,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-01T21:03:42.597875+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179357,7 +177205,7 @@
           "de": "ipip_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-01T21:03:42.622737+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179481,7 +177329,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-01T21:03:45.228695+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179653,7 +177501,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-10T19:38:06.718890+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179832,7 +177680,7 @@
           "de": "ventas_minoristas_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-10T19:38:06.750435+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -179960,7 +177808,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2026-12-31T11:54:53.361808+00:00",
+        "generado": "2027-01-01T00:14:53.293982+00:00",
         "vintage": "2026-12-10T19:38:09.077287+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -180111,8 +177959,8 @@
       }
     },
     "sync": {
-      "attemptedAt": "2026-12-31T18:46:21.420752+00:00",
-      "catalogReceivedAt": "2026-12-31T18:46:37.535707+00:00",
+      "attemptedAt": "2027-01-01T00:37:14.971757+00:00",
+      "catalogReceivedAt": "2027-01-01T00:37:36.349312+00:00",
       "addedIds": [],
       "removedIds": [],
       "camePresent": [
@@ -180126,6 +177974,6 @@
       "cameMissing": []
     }
   },
-  "collectionStartedAt": "2026-12-31T18:46:21.420752+00:00",
+  "collectionStartedAt": "2027-01-01T00:37:14.971757+00:00",
   "retainedSeries": []
 }
