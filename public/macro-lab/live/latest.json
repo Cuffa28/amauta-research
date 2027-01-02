@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T18:52:41.406695+00:00",
+  "generatedAt": "2027-01-02T00:44:12.220357+00:00",
   "series": [
     {
       "id": "crianza0",
@@ -10,7 +10,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2027-01-01T18:52:17.047728+00:00",
+      "retrievedAt": "2027-01-02T00:43:45.197327+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -355,7 +355,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2027-01-01T18:52:17.048132+00:00",
+      "retrievedAt": "2027-01-02T00:43:45.197609+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -700,7 +700,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2027-01-01T18:52:17.048427+00:00",
+      "retrievedAt": "2027-01-02T00:43:45.197769+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1045,7 +1045,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/canasta-crianza",
-      "retrievedAt": "2027-01-01T18:52:17.048680+00:00",
+      "retrievedAt": "2027-01-02T00:43:45.197939+00:00",
       "note": "Fuente: INDEC, canasta de crianza. Gran Buenos Aires. Bienes y servicios más valorización del cuidado. Valores nominales. La fecha es el período observado; publicación no informada por este conector.",
       "points": [
         {
@@ -1390,7 +1390,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/1",
-      "retrievedAt": "2027-01-01T18:52:19.669776+00:00",
+      "retrievedAt": "2027-01-02T00:43:47.363055+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Reservas internacionales brutas; no netas ni de libre disponibilidad.",
       "points": [
         {
@@ -4287,7 +4287,7 @@
       "unit": "En millones de USD",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78",
-      "retrievedAt": "2027-01-01T18:52:19.926757+00:00",
+      "retrievedAt": "2027-01-02T00:43:47.674151+00:00",
       "note": "Fuente: BCRA, API monetaria v4. Factor de variación de reservas por compra de divisas; conservar fecha de observación y metodología. No equivale a la variación total de reservas ni necesariamente al momento de concertación de la intervención.",
       "points": [
         {
@@ -7180,7 +7180,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27",
-      "retrievedAt": "2027-01-01T18:52:20.166812+00:00",
+      "retrievedAt": "2027-01-02T00:43:47.921441+00:00",
       "note": "IPC publicado por BCRA, variable 27. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -8343,7 +8343,7 @@
       "unit": "%",
       "frequency": "M",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/28",
-      "retrievedAt": "2027-01-01T18:52:20.429213+00:00",
+      "retrievedAt": "2027-01-02T00:43:48.154460+00:00",
       "note": "IPC publicado por BCRA, variable 28. La fecha identifica el mes observado. La cobertura y metodología cambian en la historia; 2007–2015 requiere especial cautela y no se encadena con el IPC nacional actual. Vista predeterminada desde 2017. Variación publicada, no nivel de índice.",
       "points": [
         {
@@ -9507,7 +9507,7 @@
       "frequency": "D",
       "official": false,
       "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
-      "retrievedAt": "2027-01-01T18:52:21.085585+00:00",
+      "retrievedAt": "2027-01-02T00:43:48.679380+00:00",
       "note": "Referencia de riesgo país distribuida por ArgentinaDatos, que identifica a Ámbito como fuente. Servicio no oficial; no es una conexión directa al EMBI de J.P. Morgan. No se mezcla con la estimación propia de BondTerminal. Fecha de observación diaria; puede tener rezago. Datos: https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais",
       "points": [
         {
@@ -40637,7 +40637,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipc_nacional?descripcion=ilike.%2Ageneral%2A&region=ilike.%2Anacional%2A&tipo_de_indicador=eq.Indice&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:22.316384+00:00",
+      "retrievedAt": "2027-01-02T00:43:50.045185+00:00",
       "dimensions": {},
       "note": "INDEC · IPC nacional · nivel general. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -41128,7 +41128,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:23.799336+00:00",
+      "retrievedAt": "2027-01-02T00:43:51.602716+00:00",
       "dimensions": {
         "codigo": "0"
       },
@@ -41617,7 +41617,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:23.800403+00:00",
+      "retrievedAt": "2027-01-02T00:43:51.603450+00:00",
       "dimensions": {
         "codigo": "100"
       },
@@ -42106,7 +42106,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:23.801208+00:00",
+      "retrievedAt": "2027-01-02T00:43:51.604156+00:00",
       "dimensions": {
         "codigo": "110"
       },
@@ -42595,7 +42595,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:23.801935+00:00",
+      "retrievedAt": "2027-01-02T00:43:51.604861+00:00",
       "dimensions": {
         "codigo": "120"
       },
@@ -43084,7 +43084,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:23.802623+00:00",
+      "retrievedAt": "2027-01-02T00:43:51.605517+00:00",
       "dimensions": {
         "codigo": "200"
       },
@@ -43573,7 +43573,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+desestacionalizada",
-      "retrievedAt": "2027-01-01T18:52:25.180435+00:00",
+      "retrievedAt": "2027-01-02T00:43:53.034667+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie desestacionalizada"
       },
@@ -44686,7 +44686,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.200401&tipo_de_indicador_descripcion=eq.%C3%8Dndice+serie+original",
-      "retrievedAt": "2027-01-01T18:52:25.181803+00:00",
+      "retrievedAt": "2027-01-02T00:43:53.035779+00:00",
       "dimensions": {
         "tipo_de_indicador_descripcion": "Índice serie original"
       },
@@ -45799,7 +45799,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/ipi_manufacturero?descripcion=eq.IPI+Manufacturero+-+Nivel+general&tipo_de_indicador=eq.%C3%8Dndice&serie=eq.Serie+desestacionalizada&periodo=gte.201601",
-      "retrievedAt": "2027-01-01T18:52:26.179615+00:00",
+      "retrievedAt": "2027-01-02T00:43:54.353782+00:00",
       "dimensions": {},
       "note": "INDEC · Industria · desestacionalizada. Apertura: {}. Se conserva el período observado. Revisiones y valores provisionales según la fuente.",
       "points": [
@@ -46334,7 +46334,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.A",
-      "retrievedAt": "2027-01-01T18:52:28.980966+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.399651+00:00",
       "dimensions": {
         "codigo": "A"
       },
@@ -46823,7 +46823,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.B",
-      "retrievedAt": "2027-01-01T18:52:28.982884+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.401400+00:00",
       "dimensions": {
         "codigo": "B"
       },
@@ -47312,7 +47312,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.C",
-      "retrievedAt": "2027-01-01T18:52:28.984603+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.403127+00:00",
       "dimensions": {
         "codigo": "C"
       },
@@ -47801,7 +47801,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.D",
-      "retrievedAt": "2027-01-01T18:52:28.986339+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.404838+00:00",
       "dimensions": {
         "codigo": "D"
       },
@@ -48290,7 +48290,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.E",
-      "retrievedAt": "2027-01-01T18:52:28.988059+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.406540+00:00",
       "dimensions": {
         "codigo": "E"
       },
@@ -48779,7 +48779,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.F",
-      "retrievedAt": "2027-01-01T18:52:28.989771+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.408229+00:00",
       "dimensions": {
         "codigo": "F"
       },
@@ -49268,7 +49268,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.G",
-      "retrievedAt": "2027-01-01T18:52:28.991498+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.409945+00:00",
       "dimensions": {
         "codigo": "G"
       },
@@ -49757,7 +49757,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.H",
-      "retrievedAt": "2027-01-01T18:52:28.993293+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.411636+00:00",
       "dimensions": {
         "codigo": "H"
       },
@@ -50246,7 +50246,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.I",
-      "retrievedAt": "2027-01-01T18:52:28.995036+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.413334+00:00",
       "dimensions": {
         "codigo": "I"
       },
@@ -50735,7 +50735,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.J",
-      "retrievedAt": "2027-01-01T18:52:28.996792+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.415041+00:00",
       "dimensions": {
         "codigo": "J"
       },
@@ -51224,7 +51224,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.K",
-      "retrievedAt": "2027-01-01T18:52:28.998513+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.416726+00:00",
       "dimensions": {
         "codigo": "K"
       },
@@ -51713,7 +51713,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.L",
-      "retrievedAt": "2027-01-01T18:52:29.000220+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.418433+00:00",
       "dimensions": {
         "codigo": "L"
       },
@@ -52202,7 +52202,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.M",
-      "retrievedAt": "2027-01-01T18:52:29.001960+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.420149+00:00",
       "dimensions": {
         "codigo": "M"
       },
@@ -52691,7 +52691,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.N",
-      "retrievedAt": "2027-01-01T18:52:29.003695+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.421853+00:00",
       "dimensions": {
         "codigo": "N"
       },
@@ -53180,7 +53180,7 @@
       "unit": "índice",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores?tipo_de_indicador=eq.%C3%8Dndice+base+2004%3D100&periodo=gte.201701&codigo=eq.O",
-      "retrievedAt": "2027-01-01T18:52:29.005417+00:00",
+      "retrievedAt": "2027-01-02T00:43:57.423542+00:00",
       "dimensions": {
         "codigo": "O"
       },
@@ -53669,7 +53669,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA&tipo_de_indicador=eq.CBA&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.366120+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.438556+00:00",
       "dimensions": {
         "codigo": "CBA",
         "tipo_de_indicador": "CBA"
@@ -54163,7 +54163,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT&tipo_de_indicador=eq.CBT&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.366931+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.439210+00:00",
       "dimensions": {
         "codigo": "CBT",
         "tipo_de_indicador": "CBT"
@@ -54657,7 +54657,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBA+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.367683+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.439838+00:00",
       "dimensions": {
         "codigo": "CBA H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55151,7 +55151,7 @@
       "unit": "ARS",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/valorizacion_canastas_cba_cbt?codigo=eq.CBT+H2&tipo_de_indicador=eq.Hogar+2&region=eq.GBA&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.368983+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.441091+00:00",
       "dimensions": {
         "codigo": "CBT H2",
         "tipo_de_indicador": "Hogar 2"
@@ -55646,7 +55646,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.0&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.369429+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.441478+00:00",
       "inputs": [
         "salarios",
         "ipc"
@@ -56138,7 +56138,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.100&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.369498+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.441541+00:00",
       "inputs": [
         "salarios_reg",
         "ipc"
@@ -56630,7 +56630,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.110&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.369560+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.441598+00:00",
       "inputs": [
         "salarios_priv",
         "ipc"
@@ -57122,7 +57122,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.120&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.369621+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.441653+00:00",
       "inputs": [
         "salarios_pub",
         "ipc"
@@ -57614,7 +57614,7 @@
       "unit": "índice real base común=100",
       "frequency": "M",
       "sourceUrl": "https://api.indec.gob.ar/v1/indice_salarios?tipo_de_indicador=eq.Indice&codigo=eq.200&periodo=gte.201701",
-      "retrievedAt": "2027-01-01T18:52:30.369679+00:00",
+      "retrievedAt": "2027-01-02T00:44:00.441706+00:00",
       "inputs": [
         "salarios_no_reg",
         "ipc"
@@ -58104,7 +58104,7 @@
       "unit": "Pesos argentinos por dólar estadounidense",
       "frequency": "D",
       "sourceUrl": "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/5",
-      "retrievedAt": "2027-01-01T18:52:20.925809+00:00",
+      "retrievedAt": "2027-01-02T00:43:48.494761+00:00",
       "note": "Tipo de cambio mayorista de referencia del BCRA (Comunicación A 3500), pesos por dólar. Fecha de observación diaria. Fuente: API Monetarias v4 del BCRA, variable 5.",
       "points": [
         {
@@ -67828,7 +67828,7 @@
   "expectations": {
     "sourceUrl": "https://api.argentinadatos.com/v1/finanzas/rem/ultimo",
     "provider": "BCRA REM vía ArgentinaDatos",
-    "retrievedAt": "2027-01-01T18:52:30.513969+00:00",
+    "retrievedAt": "2027-01-02T00:44:00.573632+00:00",
     "rows": [
       {
         "informe": "2026-10",
@@ -71268,11 +71268,11 @@
   "monitor": {
     "provider": "Monitor Argy",
     "sourceUrl": "https://monitorargy.com",
-    "retrievedAt": "2027-01-01T18:52:30.513995+00:00",
+    "retrievedAt": "2027-01-02T00:44:00.573653+00:00",
     "attribution": "Monitor Argy (monitorargy.com), con datos de los organismos indicados en cada serie. Cálculos propios de Monitor Argy: CC BY 4.0.",
     "errors": [],
     "catalog": {
-      "generado": "2027-01-01T00:14:53.293982+00:00",
+      "generado": "2027-01-01T22:09:30.053817+00:00",
       "paneles": [
         {
           "id": "precios",
@@ -71504,7 +71504,7 @@
           "ultimaFecha": "2026-12-28",
           "ultimoValor": 52765,
           "variacionUltimo": -213,
-          "frescura": "vigente",
+          "frescura": "demorado",
           "observaciones": 1934
         },
         {
@@ -71634,7 +71634,7 @@
             "web": "https://www.bna.com.ar/Personas"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 1655,
           "variacionUltimo": 0,
           "frescura": "vigente",
@@ -71653,11 +71653,11 @@
             "web": "https://www.bna.com.ar/Personas"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 1.533742,
           "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 2064
+          "observaciones": 2065
         },
         {
           "id": "tc_bna_interanual",
@@ -71672,9 +71672,9 @@
             "web": "https://www.bna.com.ar/Personas"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 11.824324,
-          "variacionUltimo": -0.379066,
+          "variacionUltimo": 0,
           "frescura": "vigente",
           "observaciones": 1825
         },
@@ -71691,9 +71691,9 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 1667.5,
-          "variacionUltimo": 14.8,
+          "variacionUltimo": 0,
           "frescura": "vigente",
           "observaciones": 2086
         },
@@ -71710,11 +71710,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": -0.053944,
-          "variacionUltimo": 0.887077,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 2064
+          "observaciones": 2065
         },
         {
           "id": "tc_mep_interanual",
@@ -71729,9 +71729,9 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 11.055611,
-          "variacionUltimo": 0.985681,
+          "variacionUltimo": 0,
           "frescura": "vigente",
           "observaciones": 1825
         },
@@ -71748,11 +71748,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 1750.6,
-          "variacionUltimo": 9.5,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 3651
+          "observaciones": 3652
         },
         {
           "id": "tc_ccl_en_el_mes",
@@ -71767,11 +71767,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": -0.114116,
-          "variacionUltimo": 0.542052,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 3629
+          "observaciones": 3630
         },
         {
           "id": "tc_ccl_interanual",
@@ -71786,11 +71786,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 14.921552,
-          "variacionUltimo": 0.930456,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 3390
+          "observaciones": 3391
         },
         {
           "id": "tc_blue",
@@ -71805,11 +71805,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 1715,
-          "variacionUltimo": -5,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 4173
+          "observaciones": 4174
         },
         {
           "id": "tc_blue_en_el_mes",
@@ -71824,11 +71824,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 2.083333,
-          "variacionUltimo": -0.297619,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 4152
+          "observaciones": 4153
         },
         {
           "id": "tc_blue_interanual",
@@ -71843,11 +71843,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 12.091503,
-          "variacionUltimo": -0.326797,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 3912
+          "observaciones": 3913
         },
         {
           "id": "brecha_blue",
@@ -71919,9 +71919,9 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 4.983508,
-          "variacionUltimo": -0.365315,
+          "variacionUltimo": 0,
           "frescura": "vigente",
           "observaciones": 2086
         },
@@ -72337,11 +72337,11 @@
             "web": "https://argentinadatos.com/"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 801,
-          "variacionUltimo": -2,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 7137
+          "observaciones": 7138
         },
         {
           "id": "emae",
@@ -90387,11 +90387,11 @@
             "web": "https://argentinadatos.com"
           },
           "desestacionalizacion": "no",
-          "ultimaFecha": "2026-12-30",
+          "ultimaFecha": "2026-12-31",
           "ultimoValor": 1750.6,
-          "variacionUltimo": 9.5,
+          "variacionUltimo": 0,
           "frescura": "vigente",
-          "observaciones": 4173
+          "observaciones": 4174
         },
         {
           "id": "tc_financiero_fin_de_mes",
@@ -93702,8 +93702,8 @@
       ]
     },
     "calendar": {
-      "generado": "2027-01-01T00:14:53.293982+00:00",
-      "indecConsultado": "2026-12-31T22:08:32.527006+00:00",
+      "generado": "2027-01-01T22:09:30.053817+00:00",
+      "indecConsultado": "2027-01-01T22:08:40.505098+00:00",
       "series": {
         "ipc_nivel_general": {
           "metodo": "oficial",
@@ -141497,6 +141497,28 @@
           "url": null
         },
         {
+          "fecha": "2027-03-04",
+          "hora": "16:00",
+          "series": [
+            "ipi_pesquero",
+            "ipi_pesquero_interanual"
+          ],
+          "titulo": "Índice de producción industrial pesquero (IPI pesquero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-04",
+          "hora": "16:00",
+          "series": [
+            "ipi_pesquero_desest",
+            "ipi_pesquero_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial pesquero (IPI pesquero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-05",
           "hora": null,
           "series": [
@@ -142270,6 +142292,101 @@
           "tipo": "eeuu",
           "organismo": "BLS",
           "origen": "amauta"
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "gas",
+            "gas_interanual",
+            "gas_desest",
+            "gas_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "gas_no_convencional"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "ipi_minero",
+            "ipi_minero_interanual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "ipi_minero_desest",
+            "ipi_minero_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "litio",
+            "litio_mensual",
+            "litio_interanual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "oro_plata",
+            "oro_plata_interanual",
+            "oro_plata_desest",
+            "oro_plata_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "petroleo",
+            "petroleo_interanual",
+            "petroleo_desest",
+            "petroleo_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-05",
+          "hora": "16:00",
+          "series": [
+            "petroleo_no_convencional",
+            "petroleo_no_convencional_mensual",
+            "petroleo_no_convencional_interanual"
+          ],
+          "titulo": "Índice de producción industrial minero (IPI minero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
         },
         {
           "fecha": "2027-03-08",
@@ -143744,6 +143861,415 @@
           "url": null
         },
         {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi",
+            "ipi_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_alimentos",
+            "ipi_alimentos_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_alimentos_desest",
+            "ipi_alimentos_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_automotores",
+            "ipi_automotores_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_automotores_desest",
+            "ipi_automotores_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_caucho_plastico",
+            "ipi_caucho_plastico_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_caucho_plastico_desest",
+            "ipi_caucho_plastico_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_desest",
+            "ipi_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_madera_papel_edicion",
+            "ipi_madera_papel_edicion_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_madera_papel_edicion_desest",
+            "ipi_madera_papel_edicion_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_maquinaria_equipo",
+            "ipi_maquinaria_equipo_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_maquinaria_equipo_desest",
+            "ipi_maquinaria_equipo_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_metalicas_basicas",
+            "ipi_metalicas_basicas_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_metalicas_basicas_desest",
+            "ipi_metalicas_basicas_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_minerales_no_metalicos",
+            "ipi_minerales_no_metalicos_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_minerales_no_metalicos_desest",
+            "ipi_minerales_no_metalicos_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_muebles_otras",
+            "ipi_muebles_otras_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_muebles_otras_desest",
+            "ipi_muebles_otras_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_otro_transporte",
+            "ipi_otro_transporte_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_otro_transporte_desest",
+            "ipi_otro_transporte_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_otros_equipos",
+            "ipi_otros_equipos_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_otros_equipos_desest",
+            "ipi_otros_equipos_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_prendas_cuero_calzado",
+            "ipi_prendas_cuero_calzado_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_prendas_cuero_calzado_desest",
+            "ipi_prendas_cuero_calzado_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_productos_metal",
+            "ipi_productos_metal_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_productos_metal_desest",
+            "ipi_productos_metal_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_quimicos",
+            "ipi_quimicos_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_quimicos_desest",
+            "ipi_quimicos_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_refinacion_petroleo",
+            "ipi_refinacion_petroleo_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_refinacion_petroleo_desest",
+            "ipi_refinacion_petroleo_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_tabaco",
+            "ipi_tabaco_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_tabaco_desest",
+            "ipi_tabaco_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_textiles",
+            "ipi_textiles_interanual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "ipi_textiles_desest",
+            "ipi_textiles_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "isac",
+            "isac_interanual"
+          ],
+          "titulo": "Indicadores de coyuntura de la actividad de la construcción (ISAC). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "isac_desest",
+            "isac_desest_mensual"
+          ],
+          "titulo": "Indicadores de coyuntura de la actividad de la construcción (ISAC). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-09",
+          "hora": "16:00",
+          "series": [
+            "molienda_oleaginosas",
+            "molienda_oleaginosas_interanual",
+            "molienda_oleaginosas_desest",
+            "molienda_oleaginosas_desest_mensual"
+          ],
+          "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-10",
           "hora": null,
           "series": [
@@ -144600,6 +145126,39 @@
           "tipo": "eeuu",
           "organismo": "BLS",
           "origen": "amauta"
+        },
+        {
+          "fecha": "2027-03-10",
+          "hora": "16:00",
+          "series": [
+            "accesos_internet",
+            "accesos_internet_interanual"
+          ],
+          "titulo": "Accesos a internet. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-10",
+          "hora": "16:00",
+          "series": [
+            "issp",
+            "issp_interanual"
+          ],
+          "titulo": "Indicador sintético de servicios públicos (ISSP). Diciembre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-10",
+          "hora": "16:00",
+          "series": [
+            "issp_desest",
+            "issp_desest_mensual"
+          ],
+          "titulo": "Indicador sintético de servicios públicos (ISSP). Diciembre de 2026",
+          "metodo": "oficial",
+          "url": null
         },
         {
           "fecha": "2027-03-11",
@@ -146246,6 +146805,342 @@
           "url": null
         },
         {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "cba",
+            "cba_mensual",
+            "cba_real_ipc",
+            "cba_real_ipc_interanual",
+            "cba_real_ipc_mensual",
+            "cba_real_salarios",
+            "cba_real_salarios_mensual"
+          ],
+          "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "cbt",
+            "cbt_mensual",
+            "cbt_interanual",
+            "cbt_real_ipc",
+            "cbt_real_ipc_interanual",
+            "cbt_real_ipc_mensual",
+            "cbt_real_salarios",
+            "cbt_real_salarios_mensual"
+          ],
+          "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_alimentos",
+            "ipc_alimentos_mensual",
+            "ipc_alimentos_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_alquileres_gba",
+            "ipc_alquileres_gba_mensual",
+            "ipc_alquileres_gba_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_bebidas_tabaco",
+            "ipc_bebidas_tabaco_mensual",
+            "ipc_bebidas_tabaco_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_bienes",
+            "ipc_bienes_mensual",
+            "ipc_bienes_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_bienes_servicios_varios",
+            "ipc_bienes_servicios_varios_mensual",
+            "ipc_bienes_servicios_varios_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_comunicacion",
+            "ipc_comunicacion_mensual",
+            "ipc_comunicacion_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_cuyo",
+            "ipc_cuyo_mensual",
+            "ipc_cuyo_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_educacion",
+            "ipc_educacion_mensual",
+            "ipc_educacion_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_equipamiento_hogar",
+            "ipc_equipamiento_hogar_mensual",
+            "ipc_equipamiento_hogar_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_estacional",
+            "ipc_estacional_mensual",
+            "ipc_estacional_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_gba",
+            "ipc_gba_mensual",
+            "ipc_gba_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_nivel_general",
+            "ipc_mensual",
+            "ipc_mensual_mm3",
+            "ipc_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_noreste",
+            "ipc_noreste_mensual",
+            "ipc_noreste_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_noroeste",
+            "ipc_noroeste_mensual",
+            "ipc_noroeste_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_nucleo",
+            "ipc_nucleo_interanual",
+            "ipc_nucleo_mensual",
+            "ipc_nucleo_mensual_mm3",
+            "ipc_nucleo_mensual_mm12"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_pampeana",
+            "ipc_pampeana_mensual",
+            "ipc_pampeana_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_patagonia",
+            "ipc_patagonia_mensual",
+            "ipc_patagonia_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_prendas",
+            "ipc_prendas_mensual",
+            "ipc_prendas_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_recreacion",
+            "ipc_recreacion_mensual",
+            "ipc_recreacion_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_regulados",
+            "ipc_regulados_interanual",
+            "ipc_regulados_mensual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_restaurantes",
+            "ipc_restaurantes_mensual",
+            "ipc_restaurantes_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_salud",
+            "ipc_salud_mensual",
+            "ipc_salud_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_servicios",
+            "ipc_servicios_mensual",
+            "ipc_servicios_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_transporte",
+            "ipc_transporte_mensual",
+            "ipc_transporte_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-12",
+          "hora": "16:00",
+          "series": [
+            "ipc_vivienda",
+            "ipc_vivienda_mensual",
+            "ipc_vivienda_interanual"
+          ],
+          "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-15",
           "hora": null,
           "series": [
@@ -147748,6 +148643,129 @@
           "url": null
         },
         {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "capacidad_instalada"
+          ],
+          "titulo": "Utilización de la capacidad instalada en la industria (UCII). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "crianza_1_3",
+            "crianza_1_3_mensual",
+            "crianza_1_3_interanual"
+          ],
+          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "crianza_4_5",
+            "crianza_4_5_mensual",
+            "crianza_4_5_interanual"
+          ],
+          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "crianza_6_12",
+            "crianza_6_12_mensual",
+            "crianza_6_12_interanual"
+          ],
+          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "crianza_menor_1",
+            "crianza_menor_1_mensual",
+            "crianza_menor_1_interanual"
+          ],
+          "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "salarios_nivel_general",
+            "salarios_nivel_general_real",
+            "salarios_nivel_general_real_mensual",
+            "salarios_nivel_general_real_interanual"
+          ],
+          "titulo": "Índice de salarios. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "salarios_no_registrados",
+            "salarios_no_registrados_real",
+            "salarios_no_registrados_real_mensual",
+            "salarios_no_registrados_real_interanual"
+          ],
+          "titulo": "Índice de salarios. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "salarios_privados",
+            "salarios_privados_real",
+            "salarios_privados_real_interanual",
+            "salarios_privados_real_mensual"
+          ],
+          "titulo": "Índice de salarios. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "salarios_publicos",
+            "salarios_publicos_real",
+            "salarios_publicos_real_interanual",
+            "salarios_publicos_real_mensual"
+          ],
+          "titulo": "Índice de salarios. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-16",
+          "hora": "16:00",
+          "series": [
+            "salarios_registrados",
+            "salarios_registrados_real",
+            "salarios_registrados_real_mensual",
+            "salarios_registrados_real_interanual"
+          ],
+          "titulo": "Índice de salarios. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-17",
           "hora": null,
           "series": [
@@ -148443,6 +149461,114 @@
           "tipo": "fomc",
           "organismo": "Fed",
           "origen": "amauta"
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "icc",
+            "icc_interanual",
+            "icc_mensual"
+          ],
+          "titulo": "Índice del costo de la construcción (ICC). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "icc_mano_de_obra",
+            "icc_mano_de_obra_mensual",
+            "icc_mano_de_obra_interanual"
+          ],
+          "titulo": "Índice del costo de la construcción (ICC). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "icc_materiales",
+            "icc_materiales_mensual",
+            "icc_materiales_interanual"
+          ],
+          "titulo": "Índice del costo de la construcción (ICC). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "ipib",
+            "ipib_mensual",
+            "ipib_interanual"
+          ],
+          "titulo": "Sistema de índices de precios mayoristas (SIPM). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "ipim",
+            "ipim_interanual",
+            "ipim_mensual"
+          ],
+          "titulo": "Sistema de índices de precios mayoristas (SIPM). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "ipim_importados",
+            "ipim_importados_mensual",
+            "ipim_importados_interanual"
+          ],
+          "titulo": "Sistema de índices de precios mayoristas (SIPM). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "ipim_manufacturados",
+            "ipim_manufacturados_mensual",
+            "ipim_manufacturados_interanual"
+          ],
+          "titulo": "Sistema de índices de precios mayoristas (SIPM). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "ipim_primarios",
+            "ipim_primarios_mensual",
+            "ipim_primarios_interanual"
+          ],
+          "titulo": "Sistema de índices de precios mayoristas (SIPM). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-17",
+          "hora": "16:00",
+          "series": [
+            "ipp",
+            "ipp_mensual",
+            "ipp_interanual"
+          ],
+          "titulo": "Sistema de índices de precios mayoristas (SIPM). Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
         },
         {
           "fecha": "2027-03-18",
@@ -149419,6 +150545,204 @@
           "url": null
         },
         {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "desocupacion"
+          ],
+          "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi",
+            "pbi_interanual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_consumo_privado",
+            "pbi_consumo_privado_interanual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_consumo_privado_desest",
+            "pbi_consumo_privado_desest_trimestral"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_consumo_publico",
+            "pbi_consumo_publico_interanual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_consumo_publico_desest",
+            "pbi_consumo_publico_desest_trimestral"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_desest",
+            "pbi_desest_trimestral"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_exportaciones",
+            "pbi_exportaciones_interanual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_exportaciones_desest",
+            "pbi_exportaciones_desest_trimestral"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_importaciones",
+            "pbi_importaciones_interanual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_importaciones_desest",
+            "pbi_importaciones_desest_trimestral"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_inversion",
+            "pbi_inversion_interanual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_inversion_desest",
+            "pbi_inversion_desest_trimestral"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "pbi_usd",
+            "pbi_usd_4t",
+            "pbi_nominal",
+            "pbi_nominal_4t",
+            "pbi_nominal_mensual",
+            "pbi_nominal_12m",
+            "pbi_nominal_12m_anual"
+          ],
+          "titulo": "Informe de avance del nivel de actividad. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "tasa_actividad"
+          ],
+          "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "tasa_empleo"
+          ],
+          "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "tasa_empleo_informal"
+          ],
+          "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-18",
+          "hora": "16:00",
+          "series": [
+            "tasa_subocupacion"
+          ],
+          "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-19",
           "hora": null,
           "series": [
@@ -150281,6 +151605,342 @@
           "url": null
         },
         {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_brasil",
+            "expo_brasil_mensual",
+            "expo_brasil_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_china",
+            "expo_china_mensual",
+            "expo_china_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_combustibles",
+            "expo_combustibles_mensual",
+            "expo_combustibles_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_eeuu",
+            "expo_eeuu_mensual",
+            "expo_eeuu_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_moa",
+            "expo_moa_mensual",
+            "expo_moa_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_moi",
+            "expo_moi_mensual",
+            "expo_moi_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_primarios",
+            "expo_primarios_mensual",
+            "expo_primarios_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "expo_ue",
+            "expo_ue_mensual",
+            "expo_ue_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "exportaciones",
+            "exportaciones_interanual",
+            "expo_efecto_precio",
+            "expo_efecto_cantidad"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "exportaciones_desest",
+            "exportaciones_desest_mensual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "ica_cantidades_expo",
+            "ica_cantidades_expo_interanual",
+            "ica_cantidades_expo_desest",
+            "ica_cantidades_expo_desest_mensual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "ica_cantidades_impo",
+            "ica_cantidades_impo_interanual",
+            "ica_cantidades_impo_desest",
+            "ica_cantidades_impo_desest_mensual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "ica_precios_expo",
+            "ica_precios_expo_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "ica_precios_impo",
+            "ica_precios_impo_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_brasil",
+            "impo_brasil_mensual",
+            "impo_brasil_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_capital",
+            "impo_capital_interanual",
+            "impo_capital_desest",
+            "impo_capital_desest_mensual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_china",
+            "impo_china_mensual",
+            "impo_china_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_combustibles",
+            "impo_combustibles_mensual",
+            "impo_combustibles_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_consumo",
+            "impo_consumo_interanual",
+            "impo_consumo_desest",
+            "impo_consumo_desest_mensual",
+            "impo_consumo_vehiculos"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_eeuu",
+            "impo_eeuu_mensual",
+            "impo_eeuu_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_intermedios",
+            "impo_intermedios_interanual",
+            "impo_intermedios_desest",
+            "impo_intermedios_desest_mensual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_piezas",
+            "impo_piezas_mensual",
+            "impo_piezas_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_resto"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_ue",
+            "impo_ue_mensual",
+            "impo_ue_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "impo_vehiculos",
+            "impo_vehiculos_mensual",
+            "impo_vehiculos_interanual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "importaciones",
+            "importaciones_interanual",
+            "impo_efecto_precio",
+            "impo_efecto_cantidad"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "importaciones_desest",
+            "importaciones_desest_mensual"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-19",
+          "hora": "16:00",
+          "series": [
+            "saldo_comercial"
+          ],
+          "titulo": "Intercambio comercial argentino (ICA). Bienes. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-22",
           "hora": null,
           "series": [
@@ -150967,6 +152627,72 @@
           "url": null
         },
         {
+          "fecha": "2027-03-22",
+          "hora": "16:00",
+          "series": [
+            "mayoristas",
+            "mayoristas_interanual"
+          ],
+          "titulo": "Encuesta de autoservicios mayoristas. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-22",
+          "hora": "16:00",
+          "series": [
+            "mayoristas_desest",
+            "mayoristas_desest_mensual"
+          ],
+          "titulo": "Encuesta de autoservicios mayoristas. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-22",
+          "hora": "16:00",
+          "series": [
+            "shoppings",
+            "shoppings_interanual"
+          ],
+          "titulo": "Encuesta nacional de centros de compras. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-22",
+          "hora": "16:00",
+          "series": [
+            "shoppings_desest",
+            "shoppings_desest_mensual"
+          ],
+          "titulo": "Encuesta nacional de centros de compras. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-22",
+          "hora": "16:00",
+          "series": [
+            "supermercados",
+            "supermercados_interanual"
+          ],
+          "titulo": "Encuesta de supermercados. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-22",
+          "hora": "16:00",
+          "series": [
+            "supermercados_desest",
+            "supermercados_desest_mensual"
+          ],
+          "titulo": "Encuesta de supermercados. Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-23",
           "hora": null,
           "series": [
@@ -151650,6 +153376,263 @@
           ],
           "titulo": "Depósitos del Tesoro en el BCRA",
           "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_activos_reserva"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_bienes"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_cuenta_capital"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_cuenta_financiera"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_errores_omisiones"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_ingreso_primario"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_ingreso_secundario"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_inversion_cartera"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_inversion_directa"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_otra_inversion"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "bp_servicios"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "cuenta_corriente",
+            "cuenta_corriente_4t",
+            "cuenta_corriente_pbi"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "deuda_externa",
+            "deuda_externa_interanual",
+            "deuda_externa_pbi"
+          ],
+          "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "emae",
+            "emae_interanual"
+          ],
+          "titulo": "Estimador mensual de actividad económica (EMAE). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "emae_agro",
+            "emae_agro_interanual",
+            "emae_agro_desest",
+            "emae_agro_desest_mensual"
+          ],
+          "titulo": "Estimador mensual de actividad económica (EMAE). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "emae_construccion",
+            "emae_construccion_interanual",
+            "emae_construccion_desest",
+            "emae_construccion_desest_mensual"
+          ],
+          "titulo": "Estimador mensual de actividad económica (EMAE). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "emae_desest",
+            "emae_desest_mensual"
+          ],
+          "titulo": "Estimador mensual de actividad económica (EMAE). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "emae_industria",
+            "emae_industria_interanual",
+            "emae_industria_desest",
+            "emae_industria_desest_mensual"
+          ],
+          "titulo": "Estimador mensual de actividad económica (EMAE). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "emae_mineria",
+            "emae_mineria_interanual",
+            "emae_mineria_desest",
+            "emae_mineria_desest_mensual"
+          ],
+          "titulo": "Estimador mensual de actividad económica (EMAE). Enero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "turistas_no_residentes",
+            "turistas_no_residentes_mensual",
+            "turistas_no_residentes_interanual",
+            "turismo_saldo"
+          ],
+          "titulo": "Estadísticas de turismo internacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "turistas_no_residentes_aereo_desest",
+            "turistas_no_residentes_aereo_desest_interanual",
+            "turistas_no_residentes_aereo_desest_mensual"
+          ],
+          "titulo": "Estadísticas de turismo internacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "turistas_residentes",
+            "turistas_residentes_mensual",
+            "turistas_residentes_interanual"
+          ],
+          "titulo": "Estadísticas de turismo internacional. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-23",
+          "hora": "16:00",
+          "series": [
+            "turistas_residentes_aereo_desest",
+            "turistas_residentes_aereo_desest_interanual",
+            "turistas_residentes_aereo_desest_mensual"
+          ],
+          "titulo": "Estadísticas de turismo internacional. Febrero de 2027",
+          "metodo": "oficial",
           "url": null
         },
         {
@@ -153076,6 +155059,17 @@
           "url": null
         },
         {
+          "fecha": "2027-03-29",
+          "hora": "16:00",
+          "series": [
+            "farmaceutica",
+            "farmaceutica_interanual"
+          ],
+          "titulo": "Industria farmacéutica en la Argentina. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-03-30",
           "hora": null,
           "series": [
@@ -153920,6 +155914,28 @@
           ],
           "titulo": "Depósitos del Tesoro en el BCRA",
           "metodo": "estimada",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": "16:00",
+          "series": [
+            "ise",
+            "ise_interanual"
+          ],
+          "titulo": "Indicadores del sector energético. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-30",
+          "hora": "16:00",
+          "series": [
+            "ise_desest",
+            "ise_desest_mensual"
+          ],
+          "titulo": "Indicadores del sector energético. Cuarto trimestre de 2026",
+          "metodo": "oficial",
           "url": null
         },
         {
@@ -155844,6 +157860,93 @@
           "origen": "amauta"
         },
         {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "dotacion_apn",
+            "dotacion_apn_mensual",
+            "dotacion_apn_interanual"
+          ],
+          "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "dotacion_empresas_estado",
+            "dotacion_empresas_estado_mensual",
+            "dotacion_empresas_estado_interanual"
+          ],
+          "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "dotacion_estado",
+            "dotacion_estado_interanual",
+            "dotacion_estado_mensual"
+          ],
+          "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Febrero de 2027",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "indigencia_hogares"
+          ],
+          "titulo": "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos. Segundo semestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "indigencia_personas"
+          ],
+          "titulo": "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos. Segundo semestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "maquinaria_agricola",
+            "maquinaria_agricola_interanual"
+          ],
+          "titulo": "Informe de la industria de maquinaria agrícola. Cuarto trimestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "pobreza_hogares"
+          ],
+          "titulo": "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos. Segundo semestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
+          "fecha": "2027-03-31",
+          "hora": "16:00",
+          "series": [
+            "pobreza_personas"
+          ],
+          "titulo": "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos. Segundo semestre de 2026",
+          "metodo": "oficial",
+          "url": null
+        },
+        {
           "fecha": "2027-04-01",
           "hora": null,
           "series": [
@@ -156989,7 +159092,7 @@
         }
       ],
       "amautaExtra": {
-        "generado": "2027-01-01T18:52:41.406653+00:00",
+        "generado": "2027-01-02T00:44:12.220323+00:00",
         "conteo": 103,
         "tipos": [
           "eeuu",
@@ -158169,7 +160272,7 @@
         "observaciones": 274,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-21T19:04:59.250161+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -158536,7 +160639,7 @@
           "de": "ipc_nivel_general"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-15T19:13:43.772203+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -158904,7 +161007,7 @@
         "observaciones": 177,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-15T21:04:50.983196+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -159264,7 +161367,7 @@
         "observaciones": 24,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-21T11:17:02.393637+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -159396,7 +161499,7 @@
         "observaciones": 1936,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2027-01-01T00:10:26.193456+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -166210,7 +168313,7 @@
         "observaciones": 443,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-18T19:08:52.762998+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -166578,7 +168681,7 @@
         "observaciones": 538,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-30T21:50:27.540838+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -168768,7 +170871,7 @@
         "observaciones": 1934,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2027-01-01T00:13:50.910875+00:00",
         "resolucion": "1d",
         "resolucionesDisponibles": [
@@ -175574,7 +177677,7 @@
         "observaciones": 131,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-17T17:33:55.247017+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -175942,7 +178045,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-28T19:06:40.649525+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -176306,7 +178409,7 @@
         "observaciones": 178,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-09T19:14:37.915102+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -176670,7 +178773,7 @@
         "observaciones": 118,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-09T19:03:16.284064+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177034,7 +179137,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-01T21:03:42.597875+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177209,7 +179312,7 @@
           "de": "ipip_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-01T21:03:42.622737+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177333,7 +179436,7 @@
         "observaciones": 34,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-01T21:03:45.228695+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177505,7 +179608,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-10T19:38:06.718890+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177684,7 +179787,7 @@
           "de": "ventas_minoristas_came"
         },
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-10T19:38:06.750435+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177812,7 +179915,7 @@
         "observaciones": 35,
         "derivada": null,
         "metodologiaDesestacionalizacion": null,
-        "generado": "2027-01-01T00:14:53.293982+00:00",
+        "generado": "2027-01-01T22:09:30.053817+00:00",
         "vintage": "2026-12-10T19:38:09.077287+00:00",
         "resolucion": "1m",
         "resolucionesDisponibles": [
@@ -177963,8 +180066,8 @@
       }
     },
     "sync": {
-      "attemptedAt": "2027-01-01T18:52:15.869248+00:00",
-      "catalogReceivedAt": "2027-01-01T18:52:30.513995+00:00",
+      "attemptedAt": "2027-01-02T00:43:43.895851+00:00",
+      "catalogReceivedAt": "2027-01-02T00:44:00.573653+00:00",
       "addedIds": [],
       "removedIds": [],
       "camePresent": [
@@ -177978,6 +180081,6 @@
       "cameMissing": []
     }
   },
-  "collectionStartedAt": "2027-01-01T18:52:15.869248+00:00",
+  "collectionStartedAt": "2027-01-02T00:43:43.895851+00:00",
   "retainedSeries": []
 }
